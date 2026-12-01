@@ -49,6 +49,7 @@ namespace HPlayer
         private TA.AdaptiveAnimation.CarryMotionGuard placementGuard;
         private Rigidbody[] placementBodies;
         private Quaternion placementRotation;
+        private Quaternion placementStartRotation, placementTargetRotation;
         private bool placementCancelled;
         public Vector3 PlacementPosition { get; private set; }
         public bool ExternalInteractionLocked { get; set; }
@@ -59,6 +60,7 @@ namespace HPlayer
         public event Action OnInteractionEnd;
 
         private readonly HashSet<Collider> candidates = new HashSet<Collider>();
+        private readonly RaycastHit[] survivorReachHits = new RaycastHit[8];
         private Liftable currentCandidate;
         private Liftable pendingObject;
         private SpringJoint grabJoint;
@@ -212,7 +214,13 @@ namespace HPlayer
                 (animator.IsInTransition(0) &&
                  animator.GetNextAnimatorStateInfo(0).fullPathHash == PickupStateId)) return;
 
+            if (obj.TryGetComponent<VictimAI>(out var survivor) && survivor.PickupAssist > 0f)
+            {
+                if (!survivor.CanApproachForPickup(this)) return;
+                survivor.WaitForPickupContact(this);
+            }
             pendingObject = obj;
+            GetComponent<TA.AdaptiveAnimation.SurvivorCarryAnimation>()?.PreparePickup(obj, false);
             grabEventReceived = false;
             pickupEntered = false;
             IsPickingUp = true;
@@ -242,8 +250,21 @@ namespace HPlayer
             // Cek ulang: bisa saja sudah diambil pemain lain sebelum frame kontak.
             if (!obj || !obj.isActiveAndEnabled || HeldObject || !obj.Rigidbody ||
                 !obj.CanBePickedUp() || obj.Holders.Contains(this)) return;
-            Vector3 point = obj.GetGrabPoint(handTransform.position);
-            if (Vector3.Distance(handTransform.position, point) > maxPickupReach) return;
+            if (obj.TryGetComponent<VictimAI>(out var survivor))
+            {
+                if (survivor.PickupAssist > 0f)
+                {
+                    if (!TryGetAssistedPickupDistance(survivor, false, out _)) return;
+                }
+                else
+                {
+                    Vector3 point = survivor.ClosestPickupPoint(handTransform.position);
+                    if (Vector3.Distance(handTransform.position, point) > maxPickupReach + survivor.PickupRadius ||
+                        !CanReachSurvivor(survivor, point)) return;
+                }
+            }
+            else if (Vector3.Distance(handTransform.position, obj.GetGrabPoint(handTransform.position)) > maxPickupReach)
+                return;
             PickUpObject(obj);
         }
 
@@ -301,12 +322,113 @@ namespace HPlayer
             {
                 Liftable obj = col.GetComponentInParent<Liftable>();
                 if (!obj || !obj.isActiveAndEnabled || !obj.CanBePickedUp() ||
-                    obj.Holders.Contains(this)) continue;
-                float distance = (col.ClosestPoint(handTransform.position) - handTransform.position).sqrMagnitude;
+                    obj.Holders.Contains(this) || obj.TryGetComponent<VictimAI>(out _)) continue;
+                float distance = Vector3.Distance(col.ClosestPoint(handTransform.position), handTransform.position);
                 if (distance >= nearest) continue;
                 nearest = distance;
                 currentCandidate = obj;
             }
+
+            // The navigation capsule stays upright when the visible survivor falls away from it.
+            // Use the animated body for selection and the same body for the pickup event.
+            if (!handTrigger || !handTrigger.enabled) return;
+            var survivors = VictimAI.ActiveSurvivors;
+            float nearestAssisted = float.PositiveInfinity;
+            for (int i = 0; i < survivors.Count; i++)
+            {
+                var survivor = survivors[i];
+                var obj = survivor.PickupItem;
+                if (!obj || !obj.isActiveAndEnabled || !obj.CanBePickedUp() || obj.Holders.Contains(this)) continue;
+                if (survivor.PickupAssist > 0f)
+                {
+                    if (survivor.CanApproachForPickup(this) &&
+                        TryGetAssistedPickupDistance(survivor, true, out float rescueDistance) && rescueDistance < nearestAssisted)
+                    {
+                        nearestAssisted = rescueDistance;
+                        currentCandidate = obj;
+                    }
+                    continue;
+                }
+                if (!float.IsPositiveInfinity(nearestAssisted)) continue;
+                Vector3 point = survivor.ClosestPickupPoint(handTrigger.bounds.center);
+                float radius = survivor.PickupRadius;
+                if ((point - handTrigger.ClosestPoint(point)).sqrMagnitude > radius * radius) continue;
+                if (obj is TA.AdaptiveAnimation.CooperativeCarryObject coop && !coop.CanJoin(this)) continue;
+                point = survivor.ClosestPickupPoint(handTransform.position);
+                float distance = Mathf.Max(0f, Vector3.Distance(handTransform.position, point) - radius);
+                // When a prop sits directly beside a downed survivor, favour the rescue.
+                if (survivor.currentState == VictimAI.VictimState.Downed) distance -= .12f;
+                if (distance > nearest || !CanReachSurvivor(survivor, point)) continue;
+                nearest = distance;
+                currentCandidate = obj;
+            }
+        }
+
+        private bool TryGetAssistedPickupDistance(VictimAI survivor, bool selecting, out float distance)
+        {
+            distance = float.PositiveInfinity;
+            Vector3 hand = handTransform.position;
+            Vector3 center = handTrigger ? handTrigger.bounds.center : hand;
+            Vector3 waist = transform.position + Vector3.up * .35f;
+            Vector3 chest = waist + Vector3.up * .35f;
+            float selectionReach = survivor.PickupRadius + survivor.PickupAssist;
+            // Also allow a survivor alongside the player. The normal prop trigger only
+            // covers the area directly in front, which a walking survivor quickly crosses.
+            float closeReach = Vector3.ProjectOnPlane(hand - transform.position, Vector3.up).magnitude + selectionReach;
+            var team = survivor.PickupItem as TA.AdaptiveAnimation.CooperativeCarryObject;
+            float joinReach = team ? team.SurvivorJoinDistance : 0f;
+            // The team supplies its own staging positions after contact. Select a visible
+            // part of the Badak within joining distance even if the hand faces away.
+            bool joiningTeam = joinReach > 0f;
+            Vector3 reachOrigin = joiningTeam ? waist : hand;
+            Vector3 sampleOrigin = selecting && !joiningTeam ? center : reachOrigin;
+            float reach = joiningTeam ? joinReach : maxPickupReach + survivor.PickupRadius;
+            float endClearance = joiningTeam ? 0f : .06f;
+            // Nearby furniture can obscure the closest point without covering the whole body.
+            for (int sample = 0; sample < 4; sample++)
+            {
+                Vector3 point = sample == 0 ? survivor.ClosestPickupPoint(sampleOrigin)
+                    : survivor.PickupPointAt((sample - 1) * .5f);
+                if (!joiningTeam && selecting && (point - waist).sqrMagnitude > closeReach * closeReach &&
+                    (point - handTrigger.ClosestPoint(point)).sqrMagnitude > selectionReach * selectionReach)
+                    continue;
+                float gap = Vector3.Distance(reachOrigin, point);
+                if (gap > reach || gap >= distance) continue;
+                if (!CanReachSurvivor(survivor, point, waist, endClearance) &&
+                    !CanReachSurvivor(survivor, point, chest, endClearance)) continue;
+                distance = gap;
+            }
+            return !float.IsPositiveInfinity(distance);
+        }
+
+        private bool CanReachSurvivor(VictimAI survivor, Vector3 bodyPoint) =>
+            CanReachSurvivor(survivor, bodyPoint, handTransform.position, survivor.PickupRadius);
+
+        private bool CanReachSurvivor(VictimAI survivor, Vector3 bodyPoint, Vector3 origin, float endClearance)
+        {
+            Vector3 direction = bodyPoint - origin;
+            float gap = direction.magnitude - endClearance;
+            if (gap <= 0f) return true;
+            var hits = survivorReachHits;
+            int count = Physics.RaycastNonAlloc(origin, direction.normalized, hits, gap,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            if (count == hits.Length)
+            {
+                hits = Physics.RaycastAll(origin, direction.normalized, gap, Physics.DefaultRaycastLayers,
+                    QueryTriggerInteraction.Ignore);
+                count = hits.Length;
+            }
+            for (int i = 0; i < count; i++)
+            {
+                var hitBody = hits[i].rigidbody;
+                if (hitBody == survivor.PickupItem.Rigidbody || hitBody == playerRb) continue;
+                // The other rescuer may stand between the player and Badak before
+                // either grab event has fired, especially along a wall.
+                if (hitBody && survivor.PickupItem is TA.AdaptiveAnimation.CooperativeCarryObject team &&
+                    team.SurvivorJoinDistance > 0f && hitBody.TryGetComponent<InteractionController>(out _)) continue;
+                return false;
+            }
+            return true;
         }
 
         private void PickUpObject(Liftable obj)
@@ -418,9 +540,10 @@ namespace HPlayer
             { ReleaseHeldObject(); return; }
             // A partner still supports the load: release only this player's grip.
             // The final holder continues through the normal guarded placement.
-            if (HeldObject is TA.AdaptiveAnimation.CooperativeCarryObject && HeldObject.Holders.Count > 1)
+            if (HeldObject is TA.AdaptiveAnimation.CooperativeCarryObject team && HeldObject.Holders.Count > 1)
             {
-                if (!IsPickingUp && !ExternalInteractionLocked) ReleaseHeldObject();
+                if (!IsPickingUp && !ExternalInteractionLocked && !team.TryLowerBeforeRelease(this))
+                    ReleaseHeldObject();
                 return;
             }
             if (!HeldObject || IsPickingUp || ExternalInteractionLocked || !animator ||
@@ -430,7 +553,7 @@ namespace HPlayer
                 if (holder is InteractionController partner && (partner.IsPickingUp || partner.ExternalInteractionLocked)) return;
             var owner = holders.Length > 0 ? holders[0] as InteractionController : null;
             if (!owner || !owner.TryPlanPlacement(HeldObject, out Vector3 target)) return;
-            Quaternion rotation = HeldObject.Rigidbody.rotation;
+            Quaternion rotation = owner.placementRotation;
             foreach (var holder in holders)
                 if (holder is InteractionController partner) partner.BeginPlaceLocal(target, rotation);
         }
@@ -442,12 +565,19 @@ namespace HPlayer
             pickupRequestedAt = Time.time;
             placementStart = PlacementPosition = HeldObject.Rigidbody.position;
             placementTarget = target;
-            placementRotation = rotation;
+            placementStartRotation = HeldObject.Rigidbody.rotation;
+            placementTargetRotation = rotation;
+            placementRotation = placementStartRotation;
             placementCancelled = false;
             placementWasKinematic = HeldObject.Rigidbody.isKinematic;
+            var survivorAnimation = GetComponent<TA.AdaptiveAnimation.SurvivorCarryAnimation>();
+            if (survivorAnimation) survivorAnimation.PreparePickup(HeldObject, true);
             foreach (var clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (survivorAnimation && survivorAnimation.SelectedPickup && clip != survivorAnimation.SelectedPickup) continue;
                 foreach (var evt in clip.events)
                     if (evt.functionName == "Pickup_Grab") placementContactTime = evt.time / clip.length;
+            }
             if (grabJoint) { grabJoint.spring = 0f; grabJoint.damper = 0f; }
             if (!(HeldObject is TA.AdaptiveAnimation.CooperativeCarryObject))
                 HeldObject.Rigidbody.isKinematic = true;
@@ -459,6 +589,16 @@ namespace HPlayer
         private bool TryPlanPlacement(Liftable item, out Vector3 target)
         {
             target = item.Rigidbody.position;
+            placementRotation = item.Rigidbody.rotation;
+            var shoulder = GetComponent<TA.AdaptiveAnimation.SurvivorCarryAnimation>();
+            bool flattenSurvivor = shoulder && shoulder.UsesShoulderPose && item.GetComponent<TA.AdaptiveAnimation.SurvivorGripProvider>();
+            var originalRotation = item.transform.rotation;
+            if (flattenSurvivor)
+            {
+                placementRotation = Quaternion.Euler(0f, originalRotation.eulerAngles.y, 0f);
+                item.transform.rotation = placementRotation;
+                Physics.SyncTransforms();
+            }
             var bounds = new Bounds(); bool foundShape = false;
             foreach (var col in item.GetComponentsInChildren<Collider>())
                 if (col.enabled && !col.isTrigger && col.attachedRigidbody == item.Rigidbody)
@@ -466,13 +606,17 @@ namespace HPlayer
                     if (!foundShape) { bounds = col.bounds; foundShape = true; }
                     else bounds.Encapsulate(col.bounds);
                 }
+            if (flattenSurvivor)
+            {
+                item.transform.rotation = originalRotation;
+                Physics.SyncTransforms();
+            }
             if (!foundShape) return false;
             var bodies = new List<Rigidbody> { item.Rigidbody };
             foreach (var holder in item.Holders)
                 if (holder is InteractionController actor && actor.playerRb) bodies.Add(actor.playerRb);
             placementBodies = bodies.ToArray();
             placementGuard = new TA.AdaptiveAnimation.CarryMotionGuard(placementBodies);
-            placementRotation = item.Rigidbody.rotation;
             Vector3 offset = Vector3.zero;
             if (item.SupportsStableSingleCarry)
             {
@@ -504,12 +648,24 @@ namespace HPlayer
         {
             point = item.Rigidbody.position + offset;
             float support = float.NegativeInfinity;
+            var center = bounds.center;
+            var halfWidth = Vector3.right * bounds.extents.x;
+            var halfDepth = Vector3.forward * bounds.extents.z;
+            if (item is TA.AdaptiveAnimation.CooperativeCarryObject && item.TryGetComponent<BoxCollider>(out var box))
+            {
+                // The carry box is aligned with the furniture. Its world AABB extends
+                // outside a rotated cabinet and can sample the far side of a wall.
+                center = box.transform.TransformPoint(box.center - Vector3.up * (.5f * box.size.y));
+                halfWidth = box.transform.TransformVector(Vector3.right * (.5f * box.size.x));
+                halfDepth = box.transform.TransformVector(Vector3.forward * (.5f * box.size.z));
+            }
             // The footprint must have support, not only a center ray over an edge.
             foreach (var sample in new[] { Vector2.zero, new Vector2(-.9f, -.9f), new Vector2(-.9f, .9f),
                 new Vector2(.9f, -.9f), new Vector2(.9f, .9f) })
             {
-                var origin = new Vector3(bounds.center.x + offset.x + sample.x * bounds.extents.x,
-                    bounds.max.y + .15f, bounds.center.z + offset.z + sample.y * bounds.extents.z);
+                var origin = center + offset + halfWidth * sample.x + halfDepth * sample.y;
+                // Measure the search distance from the base, including for tall cabinets.
+                origin.y = bounds.min.y + .15f;
                 float highest = float.NegativeInfinity;
                 foreach (var hit in Physics.RaycastAll(origin, Vector3.down, 5f, ~0, QueryTriggerInteraction.Ignore))
                 {
@@ -540,7 +696,9 @@ namespace HPlayer
             var state = animator.GetCurrentAnimatorStateInfo(0);
             if (state.fullPathHash != PickupStateId) return;
             float t = Mathf.Clamp01(state.normalizedTime / Mathf.Max(.01f, placementContactTime));
-            PlacementPosition = Vector3.Lerp(placementStart, placementTarget, Mathf.SmoothStep(0f, 1f, t));
+            float blend = Mathf.SmoothStep(0f, 1f, t);
+            PlacementPosition = Vector3.Lerp(placementStart, placementTarget, blend);
+            placementRotation = Quaternion.Slerp(placementStartRotation, placementTargetRotation, blend);
             ApplyPlacementPosition();
         }
 
@@ -549,9 +707,10 @@ namespace HPlayer
             if (!HeldObject || HeldObject.Holders.Count == 0 || !ReferenceEquals(HeldObject.Holders[0], this)) return;
             float fraction = PlacementFraction(PlacementPosition);
             PlacementPosition = Vector3.Lerp(HeldObject.Rigidbody.position, PlacementPosition, fraction);
-            HeldObject.transform.SetPositionAndRotation(PlacementPosition, placementRotation);
+            var safeRotation = Quaternion.Slerp(HeldObject.Rigidbody.rotation, placementRotation, fraction);
+            HeldObject.transform.SetPositionAndRotation(PlacementPosition, safeRotation);
             HeldObject.Rigidbody.position = PlacementPosition;
-            HeldObject.Rigidbody.rotation = placementRotation;
+            HeldObject.Rigidbody.rotation = safeRotation;
             Physics.SyncTransforms();
         }
 
@@ -566,8 +725,10 @@ namespace HPlayer
                 return;
             }
             PlacementPosition = placementTarget;
+            placementRotation = placementTargetRotation;
             ApplyPlacementPosition();
-            if (Vector3.Distance(item.Rigidbody.position, placementTarget) > .005f)
+            if (Vector3.Distance(item.Rigidbody.position, placementTarget) > .005f ||
+                Quaternion.Angle(item.Rigidbody.rotation, placementTargetRotation) > .5f)
             {
                 foreach (var holder in item.Holders)
                     if (holder is InteractionController partner) partner.placementCancelled = true;

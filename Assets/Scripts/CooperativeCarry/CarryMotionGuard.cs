@@ -18,6 +18,7 @@ namespace TA.AdaptiveAnimation
         private sealed class BodyState
         {
             public Rigidbody body;
+            public OverheadSurvivorGrip overhead;
             public ShapeState[] shapes;
             public Collider[] triggers;
             public bool boxOnly;
@@ -63,19 +64,24 @@ namespace TA.AdaptiveAnimation
                                 boxOnly &= collider is BoxCollider;
                             }
                         }
-                states[i] = new BodyState { body = body, shapes = shapes.ToArray(), triggers = triggers.ToArray(), boxOnly = boxOnly };
+                states[i] = new BodyState { body = body, overhead = body ? body.GetComponent<OverheadSurvivorGrip>() : null,
+                    shapes = shapes.ToArray(), triggers = triggers.ToArray(), boxOnly = boxOnly };
             }
         }
 
         public float Limit(Vector3[] targetPositions, Quaternion[] targetRotations)
-            => Limit(targetPositions, targetRotations, -1, -1);
+            => Limit(targetPositions, targetRotations, -1, -1, false);
+
+        internal float LimitDoorPassage(Vector3[] targetPositions, Quaternion[] targetRotations)
+            => Limit(targetPositions, targetRotations, -1, -1, true);
 
         // A parented item follows the holder's pivot arc, not the straight chord
         // between its old/new root positions during a sharp character turn.
         public float LimitFollowingPivot(Vector3[] targetPositions, Quaternion[] targetRotations, int follower, int pivot)
-            => Limit(targetPositions, targetRotations, follower, pivot);
+            => Limit(targetPositions, targetRotations, follower, pivot, false);
 
-        private float Limit(Vector3[] targetPositions, Quaternion[] targetRotations, int follower, int pivot)
+        private float Limit(Vector3[] targetPositions, Quaternion[] targetRotations, int follower, int pivot,
+            bool sweepSolidCapsules)
         {
             if (targetPositions == null || targetRotations == null ||
                 targetPositions.Length != states.Length || targetRotations.Length != states.Length)
@@ -89,7 +95,7 @@ namespace TA.AdaptiveAnimation
                 if (!state.body) continue;
                 state.position = state.body.position;
                 state.rotation = state.body.rotation;
-                state.radius = 0f;
+                state.radius = state.overhead ? state.overhead.WallCheckRadius : 0f;
                 // Read relative transforms each call: player child colliders may animate,
                 // and render interpolation need not equal the Rigidbody's physics pose.
                 var root = state.body.transform;
@@ -114,7 +120,7 @@ namespace TA.AdaptiveAnimation
                     (Vector3.Distance(states[follower].position, states[pivot].position) + states[follower].radius));
             if (travel < .000001f) return 1f;
 
-            float upper = TranslationLimit(targetPositions, targetRotations, follower, pivot);
+            float upper = TranslationLimit(targetPositions, targetRotations, follower, pivot, sweepSolidCapsules);
             if (upper <= 0f) return 0f;
             int steps = Mathf.Max(1, Mathf.CeilToInt(travel * upper / SampleTravel));
             float previous = 0f;
@@ -154,7 +160,8 @@ namespace TA.AdaptiveAnimation
             }
         }
 
-        private float TranslationLimit(Vector3[] targets, Quaternion[] rotations, int follower, int pivot)
+        private float TranslationLimit(Vector3[] targets, Quaternion[] rotations, int follower, int pivot,
+            bool sweepSolidCapsules)
         {
             float fraction = 1f;
             for (int i = 0; i < states.Length; i++)
@@ -166,6 +173,28 @@ namespace TA.AdaptiveAnimation
                 float distance = delta.magnitude;
                 if (distance < .000001f) continue;
                 Vector3 direction = delta / distance;
+                // Badak and its two carriers have a single upright solid capsule.
+                // The hand/stance triggers should never catch on the doorway jamb.
+                if (sweepSolidCapsules && state.shapes.Length == 1 &&
+                    state.shapes[0].collider is CapsuleCollider capsule && capsule.direction == 1)
+                {
+                    var shape = state.shapes[0];
+                    if (!Active(capsule)) continue;
+                    Vector3 scale = capsule.transform.lossyScale;
+                    float radius = capsule.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+                    float halfSegment = Mathf.Max(0f, capsule.height * Mathf.Abs(scale.y) * .5f - radius);
+                    Vector3 center = state.position + state.rotation * shape.localCenter;
+                    Vector3 axis = state.rotation * shape.localRotation * Vector3.up * halfSegment;
+                    foreach (var hit in Physics.CapsuleCastAll(center - axis, center + axis, radius,
+                        direction, distance + Skin, ~0, QueryTriggerInteraction.Ignore))
+                    {
+                        if (Ignore(capsule, hit.collider) || shape.initialDepths.ContainsKey(hit.collider) ||
+                            Vector3.Dot(hit.normal, direction) >= -.01f) continue;
+                        fraction = Mathf.Min(fraction, Mathf.Max(0f, hit.distance - Skin) / distance);
+                    }
+                    continue;
+                }
+
                 // Rigidbody sweeps cast attached triggers too; Ignore only filters
                 // target triggers. Box compounds can sweep their actual solids
                 // directly, without disabling the interaction volumes or changing
@@ -223,6 +252,7 @@ namespace TA.AdaptiveAnimation
                     rootPosition = Vector3.Lerp(states[pivot].position, positions[pivot], fraction) +
                         turn * (state.position - states[pivot].position);
                 }
+                if (state.overhead && state.overhead.CarriedMeshTouchesWall(rootPosition, rootRotation)) return true;
                 foreach (var shape in state.shapes)
                 {
                     if (!Active(shape.collider)) continue;

@@ -53,6 +53,112 @@ public class GameloopCarryMotionTests
         var go = GameObject.CreatePrimitive(PrimitiveType.Cube); go.name = "CarryMotionTestWall";
         go.transform.position = position; go.transform.localScale = size; Physics.SyncTransforms(); return go.GetComponent<BoxCollider>();
     }
+    [UnityTest]
+    public IEnumerator CooperativeMovementRequiresAgreementAndUsesStationaryAnchors()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_Demo.unity");
+        yield return new EnterPlayMode();
+        yield return Wait(.3f);
+        Wall(new Vector3(30f, -.1f, 30f), new Vector3(20f, .2f, 20f));
+        TeamSetup(true);
+        yield return Wait(2f);
+        Assert.AreEqual("Carrying", P(Team(), "State").ToString());
+        VerifySharedControls(Team());
+    }
+
+    internal static void VerifySharedControls(Component team)
+    {
+        var front = (Component)team.GetType().GetField("frontHolder", Flags).GetValue(team);
+        var back = (Component)team.GetType().GetField("backHolder", Flags).GetValue(team);
+        var load = team.GetComponent<Rigidbody>();
+        var frontBody = front.GetComponent<Rigidbody>();
+        var backBody = back.GetComponent<Rigidbody>();
+        var frontController = front.GetComponent(T("ThirdPersonPlayerController"));
+        var backController = back.GetComponent(T("ThirdPersonPlayerController"));
+        var speedField = frontController.GetType().GetField("_moveSpeed", Flags);
+        float savedFrontSpeed = (float)speedField.GetValue(frontController);
+        float savedBackSpeed = (float)speedField.GetValue(backController);
+        var simulationMode = Physics.simulationMode;
+        Physics.simulationMode = SimulationMode.Script;
+        try
+        {
+            speedField.SetValue(frontController, 2.8f);
+            speedField.SetValue(backController, 1.4f);
+            Vector3 start = load.position;
+            Quaternion facing = load.rotation;
+            Vector3 forward = facing * Vector3.forward;
+            Vector3 direction = facing * Vector3.right;
+            var input = new Vector2(direction.x, direction.z);
+            float spacing = Vector3.ProjectOnPlane(frontBody.position - backBody.position, Vector3.up).magnitude;
+            for (int step = 0; step < 25; step++) Advance(input, input);
+            float expected = 1.4f * (1f - (float)P(team, "SpeedPenalty")) * 25f * Time.fixedDeltaTime;
+            Assert.That(Vector3.Dot(load.position - start, direction), Is.EqualTo(expected).Within(.015f),
+                "The two players must travel at their shared loaded speed");
+            Assert.Less(Quaternion.Angle(facing, load.rotation), .15f,
+                "Matching directions must not steer because the players have different walk speeds");
+            Assert.That(Vector3.ProjectOnPlane(frontBody.position - backBody.position, Vector3.up).magnitude,
+                Is.EqualTo(spacing).Within(.012f), "Straight carry keeps the formation's spacing");
+
+            foreach (var pair in new[]
+            {
+                new[] { Vector2.right, Vector2.left },
+                new[] { Vector2.up, Vector2.right },
+                new[] { Vector2.zero, Vector2.zero }
+            })
+            {
+                var before = load.position;
+                var beforeFront = frontBody.position;
+                var beforeBack = backBody.position;
+                var beforeFacing = load.rotation;
+                for (int step = 0; step < 12; step++) Advance(pair[0], pair[1]);
+                Assert.Less(Vector3.ProjectOnPlane(load.position - before, Vector3.up).magnitude, .006f,
+                    "Different directions or no input must stop the load");
+                Assert.Less(Vector3.ProjectOnPlane(frontBody.position - beforeFront, Vector3.up).magnitude, .006f);
+                Assert.Less(Vector3.ProjectOnPlane(backBody.position - beforeBack, Vector3.up).magnitude, .006f);
+                Assert.Less(Quaternion.Angle(beforeFacing, load.rotation), .15f);
+            }
+
+            foreach (bool moveFront in new[] { true, false })
+            {
+                var moving = moveFront ? frontBody : backBody;
+                var anchor = moveFront ? backBody : frontBody;
+                var fixedPoint = anchor.position;
+                var beforeFacing = load.rotation;
+                float span = Vector3.ProjectOnPlane(moving.position - fixedPoint, Vector3.up).magnitude;
+                for (int step = 0; step < 22; step++)
+                {
+                    var tangent = Vector3.Cross(Vector3.up,
+                        Vector3.ProjectOnPlane(moving.position - fixedPoint, Vector3.up).normalized);
+                    var steering = new Vector2(tangent.x, tangent.z);
+                    Advance(moveFront ? steering : Vector2.zero, moveFront ? Vector2.zero : steering);
+                    Assert.Less(Vector3.ProjectOnPlane(anchor.position - fixedPoint, Vector3.up).magnitude, .008f,
+                        anchor.name + " must remain the stationary anchor");
+                    Assert.That(Vector3.ProjectOnPlane(moving.position - fixedPoint, Vector3.up).magnitude,
+                        Is.EqualTo(span).Within(.012f), "Turning preserves the distance between carriers");
+                }
+                Assert.Greater(Quaternion.Angle(beforeFacing, load.rotation), 4f,
+                    moving.name + " must steer around the stationary partner");
+            }
+
+            var stopped = load.position;
+            var stoppedRotation = load.rotation;
+            for (int step = 0; step < 15; step++) Advance(Vector2.zero, Vector2.zero);
+            Assert.Less(Vector3.ProjectOnPlane(load.position - stopped, Vector3.up).magnitude, .006f);
+            Assert.Less(Quaternion.Angle(stoppedRotation, load.rotation), .15f);
+        }
+        finally
+        {
+            speedField.SetValue(frontController, savedFrontSpeed);
+            speedField.SetValue(backController, savedBackSpeed);
+            Physics.simulationMode = simulationMode;
+        }
+
+        void Advance(Vector2 first, Vector2 second)
+        {
+            Call(team, "MoveTogether", first, second);
+            Physics.Simulate(Time.fixedDeltaTime);
+        }
+    }
     [UnityTearDown]
     public IEnumerator Cleanup()
     {
@@ -277,10 +383,13 @@ public class GameloopCarryMotionTests
         Assert.Less(Vector3.Distance(anchorBefore, GameObject.Find("Player2").GetComponent<Rigidbody>().position), .03f);
         Assert.IsFalse(GameObject.Find("Player2").GetComponent<Animator>().GetBool("isWalking"), "Stationary anchor must not walk");
         yield return Wait(.4f);
-        before = player.GetComponent<Rigidbody>().position; Keys("L"); yield return Wait(.8f);
+        before = player.GetComponent<Rigidbody>().position;
+        anchorBefore = GameObject.Find("Player2").GetComponent<Rigidbody>().position;
+        Keys("D"); yield return Wait(.8f);
         float turnSpeed = Vector3.Distance(before, player.GetComponent<Rigidbody>().position) / .8f;
-        Debug.Log("MOTION idle turn actual=" + turnSpeed + " rate=" + animator.GetFloat("LocomotionRate"));
+        Debug.Log("MOTION anchored turn actual=" + turnSpeed + " rate=" + animator.GetFloat("LocomotionRate"));
         Assert.Greater(turnSpeed, .2f);
+        Assert.Less(Vector3.Distance(anchorBefore, GameObject.Find("Player2").GetComponent<Rigidbody>().position), .03f);
         Assert.IsTrue(animator.GetBool("isWalking"));
         Assert.That(Mathf.Abs(animator.GetFloat("LocomotionRate")), Is.EqualTo(turnSpeed).Within(.08f));
         Contacts("Player1"); Contacts("Player2");
@@ -327,7 +436,7 @@ public class GameloopCarryMotionTests
         { yield return null; worst = Mathf.Max(worst, Penetration(table, wall)); }
         Keys(); yield return Wait(.3f);
         Quaternion before = table.GetComponent<Rigidbody>().rotation;
-        Keys("L");
+        Keys("D");
         for (float end = Time.time + 1f; Time.time < end;)
         { yield return null; worst = Mathf.Max(worst, Penetration(table, wall)); }
         Keys(); yield return Wait(.3f);

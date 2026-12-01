@@ -150,6 +150,9 @@ public class AdaptiveCarryTests
         var method = T("TA.AdaptiveAnimation.CooperativeCarryObject").GetMethod("CombineInput");
         Assert.AreEqual(Vector2.zero, method.Invoke(null, new object[] { Vector2.up, Vector2.zero }));
         Assert.AreEqual(Vector2.zero, method.Invoke(null, new object[] { Vector2.up, Vector2.down }));
+        Assert.AreEqual(Vector2.zero, method.Invoke(null, new object[] { Vector2.up, Vector2.right }));
+        Assert.AreEqual(Vector2.zero, method.Invoke(null, new object[] { Vector2.up, new Vector2(1f, 1f).normalized }));
+        Assert.AreEqual(Vector2.zero, method.Invoke(null, new object[] { Vector2.up * .05f, Vector2.up }));
         Assert.AreEqual(Vector2.up, method.Invoke(null, new object[] { Vector2.up, Vector2.up }));
     }
 
@@ -256,13 +259,13 @@ public class AdaptiveCarryTests
                 Call(coop, "MoveTogether", Vector2.right, Vector2.right);
                 Physics.Simulate(Time.fixedDeltaTime);
             }
-            float expectedTogetherSpeed = ((float)Prop(p1.GetComponent(T("ThirdPersonPlayerController")), "BaseMoveSpeed") +
-                (float)Prop(p2.GetComponent(T("ThirdPersonPlayerController")), "BaseMoveSpeed")) * .5f *
+            float expectedTogetherSpeed = Mathf.Min((float)Prop(p1.GetComponent(T("ThirdPersonPlayerController")), "BaseMoveSpeed"),
+                (float)Prop(p2.GetComponent(T("ThirdPersonPlayerController")), "BaseMoveSpeed")) *
                 (1f - (float)Prop(coop, "SpeedPenalty"));
             Assert.That(rb.position.x - start.x, Is.EqualTo(expectedTogetherSpeed * 25 * Time.fixedDeltaTime).Within(.01f));
             Assert.That(Mathf.Abs(separation.magnitude -
                 (p1.GetComponent<Rigidbody>().position - p2.GetComponent<Rigidbody>().position).magnitude),
-                Is.LessThan(.01f), "Steering may rotate the pair, but must preserve their spacing");
+                Is.LessThan(.01f), "Matching carry inputs must preserve the spacing between the players");
             start = rb.position;
             Call(coop, "MoveTogether", Vector2.right, Vector2.left);
             Physics.Simulate(Time.fixedDeltaTime);
@@ -278,6 +281,7 @@ public class AdaptiveCarryTests
                 Physics.Simulate(Time.fixedDeltaTime);
             }
             Assert.That(rb.position.x, Is.LessThan(obstacle.transform.position.x - .3f), "Crate must stop before the wall");
+            obstacle.SetActive(false);
             UnityEngine.Object.Destroy(obstacle);
         }
         finally { Physics.simulationMode = simulationMode; }

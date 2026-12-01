@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6125115806581961838}
   - component: {fileID: 2920757006440863233}
   - component: {fileID: 6350422078114477417}
+  - component: {fileID: 7239503030341521211}
   m_Layer: 0
   m_Name: TupaiSurvivor
   m_TagString: Victim
@@ -172,6 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentState: 0
   animator: {fileID: 419063984116569134}
+  pickupAssist: 0.24
   navigationAgent: {fileID: 6350422078114477417}
   panicSpeed: 1.75
   radiusX: 4
@@ -181,6 +183,8 @@ MonoBehaviour:
   idleDuration: 2.5
   walkDuration: 2.5
   maxHealth: 30
+  fireHeatRange: 0.9
+  downedFireExposureSeconds: 7
   healthRecoveryPerSecond: 1
   isSafe: 0
 --- !u!114 &2920757006440863233
@@ -218,6 +222,29 @@ NavMeshAgent:
   m_BaseOffset: 0.52413064
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &7239503030341521211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3231339832207606989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d23cdd4c5c5d05499df5143e094180f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  pickupBlendDuration: 0.38
+  upright:
+    anchorOffset: {x: 0, y: -0.09, z: 0.155}
+    yaw: 0
+    leftHand: {x: -0.164, y: 0.109, z: -0.23}
+    rightHand: {x: 0.167, y: 0.105, z: -0.236}
+  collapsed:
+    anchorOffset: {x: 0.35, y: 0.29, z: 0.056}
+    yaw: 90
+    leftHand: {x: 0.128, y: -0.35, z: -0.463}
+    rightHand: {x: 0.165, y: -0.357, z: -0.214}
 --- !u!1001 &1465825683581997422
 PrefabInstance:
   m_ObjectHideFlags: 0

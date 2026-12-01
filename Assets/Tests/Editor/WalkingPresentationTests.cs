@@ -127,7 +127,7 @@ public class WalkingPresentationTests
         var players = new[] { GameObject.Find("Player1"), GameObject.Find("Player2") };
         var movers = players.Select(p => C(p, "ThirdPersonPlayerController")).ToArray();
         var shoes = players.Select(p => p.GetComponentsInChildren<SkinnedMeshRenderer>()
-            .First(r => r.enabled && r.name == "Sepatu")).ToArray();
+            .First(r => r.enabled && (r.name == "Sepatu" || r.name == "Kucing Rig | Sepatu"))).ToArray();
         var baked = new Mesh();
         int captureRate = Time.captureFramerate;
         Time.captureFramerate = 50;
@@ -214,7 +214,7 @@ public class WalkingPresentationTests
         var players = new[] { GameObject.Find("Player1"), GameObject.Find("Player2") };
         var visuals = players.Select(p => p.GetComponentInChildren(T("TA.AdaptiveAnimation.CharacterModelAnimatorMirror")).transform).ToArray();
         var shoes = visuals.Select(v => v.GetComponentsInChildren<SkinnedMeshRenderer>()
-            .First(r => r.enabled && r.name == "Sepatu")).ToArray();
+            .First(r => r.enabled && (r.name == "Sepatu" || r.name == "Kucing Rig | Sepatu"))).ToArray();
         var baked = new Mesh();
         int priorRate = Time.captureFramerate;
         Time.captureFramerate = 50;

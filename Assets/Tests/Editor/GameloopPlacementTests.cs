@@ -232,6 +232,46 @@ public class GameloopPlacementTests
     }
 
     [UnityTest]
+    public IEnumerator PlayerOneCanPutDownAngledCabinetInGameplay()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_IJUN.unity");
+        yield return new EnterPlayMode();
+        yield return Wait(.5f);
+        var team = UnityEngine.Object.FindObjectsOfType(T("TA.AdaptiveAnimation.CooperativeCarryObject"))
+            .Cast<Component>().First(c => c.name.StartsWith("Carry_Props_Bookshelf_02", StringComparison.OrdinalIgnoreCase));
+        var shelf = team.gameObject;
+        var p1 = Actor("Player1");
+        var rackBox = shelf.GetComponent<BoxCollider>();
+        Quaternion facing = Quaternion.Euler(0f, 45f, 0f);
+        var center = new Vector3(100f, 20f, 100f);
+        var floor = Box("Cabinet aisle floor", center - Vector3.up * .1f,
+            new Vector3(rackBox.size.x + .2f, .2f, rackBox.size.z + 4f));
+        floor.transform.rotation = facing;
+        var wall = Box("Cabinet aisle wall", center + (facing * Vector3.right) * (rackBox.size.x * .5f + .13f) + Vector3.up,
+            new Vector3(.05f, 2f, rackBox.size.z + 2f));
+        wall.transform.rotation = facing;
+        Position(shelf, center, facing);
+        Position(shelf, center + Vector3.up * (center.y - SolidBounds(shelf).min.y + .005f), facing);
+        var role = Enum.Parse(T("TA.AdaptiveAnimation.CarryRole"), "Front");
+        var playerBottom = p1.GetComponent<CapsuleCollider>().bounds.min.y;
+        float playerY = center.y + p1.transform.position.y - playerBottom;
+        Position(p1.gameObject, (Vector3)Call(team, "GetStance", role, playerY), facing * Quaternion.Euler(0f, 180f, 0f));
+        Call(p1, "BeginPickup", team);
+        yield return Wait(3f);
+        Assert.AreSame(team, P(p1, "HeldObject"), "Player 1 must lift the scene cabinet through the pickup event");
+        var keyboard = typeof(CooperativeHoseTests).GetMethod("KeyboardState", BindingFlags.Static | BindingFlags.NonPublic);
+        keyboard.Invoke(null, new object[] { new[] { "F" } });
+        yield return Wait(.1f);
+        keyboard.Invoke(null, new object[] { Array.Empty<string>() });
+        Assert.IsTrue((bool)P(p1, "IsPlacingDown"), "The cabinet fits on the angled floor next to the wall");
+        yield return Wait(3f);
+        Assert.IsNull(P(p1, "HeldObject"), "The final placement event must free Player 1");
+        Assert.Less(Penetration(shelf, wall), .008f);
+        Assert.Less(Penetration(shelf, floor), .008f);
+        Unlocked(p1);
+    }
+
+    [UnityTest]
     public IEnumerator ComputerPlacementNearWallStaysAboveFloor()
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_Demo.unity"); yield return new EnterPlayMode();

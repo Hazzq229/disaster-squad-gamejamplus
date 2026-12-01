@@ -49,10 +49,10 @@ public class CooperativeHoseTests
         // the following test can inherit the previous synthetic aim key.
         T("UnityEngine.InputSystem.InputSystem").GetMethod("Update", Type.EmptyTypes).Invoke(null, null);
     }
-    static void CheckMovingContacts(GameObject player)
+    internal static void CheckMovingContacts(GameObject player)
     {
         var grip = player.GetComponentInChildren(T("TA.AdaptiveAnimation.HeldObjectGripController"));
-        Assert.Greater((float)F(grip, "currentWeight"), .95f, player.name + " must keep the hose grip active");
+        Assert.Greater((float)F(grip, "currentWeight"), .95f, player.name + " must keep the carry grip active");
         var slot = C(player, "TA.AdaptiveAnimation.CharacterModelSlot");
         var visuals = (GameObject)F(slot, "generatedVisuals");
         foreach (string side in new[] { "L", "R" })
@@ -63,7 +63,7 @@ public class CooperativeHoseTests
             var target = (Transform)P(dataField.GetValue(constraint), "target");
             var visibleHand = visuals.GetComponentsInChildren<Transform>().First(t => t.name == "hand." + side);
             Assert.Less(Vector3.Distance(visibleHand.position, target.position), .045f,
-                player.name + " visible hand " + side + " must stay on the hose during movement");
+                player.name + " visible hand " + side + " must stay on its grip target during movement");
         }
     }
     static void CheckStraightSpan(Component hose)

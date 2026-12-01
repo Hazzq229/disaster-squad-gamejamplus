@@ -1,5 +1,108 @@
 ﻿# Project Lessons & Self-Improvement Log
 
+### [2026-12-01] Running Rhythm and Loop Smoothness
+
+- **User correction**: The replacement running looked jerky and too fast. A clip being active and its endpoint poses matching does not establish a natural gait. Compare visible body and foot cadence, loop velocity continuity, and motion through several full cycles.
+- **Cause**: At 1.5 m/s, the procedural feet's 0.40 m full stride produced 3.75 cycles/s while the new body clip ran at 3 cycles/s. The two independent rhythms made the replacement look hurried. The source loop also had unequal incoming/outgoing endpoint tangents despite matching endpoint values.
+- **Final adjustment**: Use a 0.60 m straight-running stride and 1.86-second gameplay clips with the unchanged 3.1 state multiplier, yielding 2.5 cycles/s for both. Use 0.36 m steps during pivots. Smooth gameplay-copy rotation curves and match the loop tangents, preserving imported source assets. Finish a closing step when stopping, use zero-velocity foot-lift endpoints, and smooth the total visual body drop rather than adding independently smoothed offsets.
+- **Rig lesson**: Rubah has a nonuniformly scaled armature, while the leg bones themselves have unit local scale. Foot reach and rotations must be solved in the same unscaled parent space; world-space segment lengths change as joints rotate under that ancestor. Keep this correction in the free-walking foot layer so hand IK and carry remain unchanged.
+- **Further calibration**: Measure each model's sole offset once in idle, instead of assuming identical shoe thickness. Measure the planar displacement of both calibrated hip offsets, including their rotation arcs, and use the larger displacement for turn cadence. A fixed turn radius or maximum of scalar translation/yaw distances underestimates the outside hip's travel, particularly on wider Kucing. Use the same per-hip motion to anticipate support reach. Respect both outer and inner reach of the unequal thigh/shin lengths, clamp the desired body offset before smoothing, and solve from a stable idle leg basis while blending into contact correction. Swing clearance is 0.05 m; the foot moves horizontally while raised and lands at a frozen target.
+- **Final verification**: Job `983351fcaebc4a539a4b09e6e8368783` passed both start/stop and sole-contact checks for Rubah/Kucing: straight travel, 90-degree turns and 180-degree reversals after 0.52, 0.59 and 0.66-second lead-ins. Original thresholds were retained. Peak body change was 0.014 m per sampled frame; reversal sole clearance stayed below 0.015 m, with measured near-floor displacement below 0.045 m. Job `c1eff2ae85e941ee9f034903deedba9f` then passed loop pose/tangent continuity, body/foot cadence agreement, unchanged physical speed, independent input, visible stepping, 90/180-degree turning and return to idle. Measured running remained approximately 1.5 m/s and 2.5 cycles/s.
+- **Regression and visual scope**: Job `7f893f13cb8e44e5895e5e01ac0ce8ad` passed independent movement/dash, both-player Tupai shoulder carry/placement and Badak overhead carry. Its remaining contact failure was followed by the final shorter-pivot correction and passing focused jobs above. Six distinct methods passed across these runs; this is not a whole-project suite result. Reviewed the final Play Mode image sequence for both species, including 90/180-degree turns. Final Console returned zero warnings/errors. Movement code, shared controller transitions, input, physical speed and carry mechanics were preserved. Earlier timing/reach experiments and permission timeouts are superseded by these completed checks.
+
+### [2026-12-01] Species-Specific Running Replacement
+
+- **Scope**: Replace only Rubah and Kucing running with the supplied Running/Animations loops. Retarget rotation bindings into separate Gameplay copies relative to the existing Avatar root. Preserve the source FBXs, source clips, models, controls, physical speeds, dash, carry mechanics and shared controller transitions. The authored Start clips are not installed as new states; existing start/stop blending remains in charge.
+- **Integration**: Each player prefab uses an AnimatorOverrideController that replaces only the old Running clip. Compensate the existing Walking state's speed of 3.1 in the gameplay copy's key times and tangents. The measured unladen speed remains about 1.5 m/s with roughly 3 animation cycles per second. When SurvivorCarryAnimation creates a runtime override, copy inherited overrides explicitly: Unity otherwise unwraps the species controller and silently loses the new running clip.
+- **Verification**: Final Unity job `5e5472e675e4456293e112b31a13e170` passed 5 of 6 focused tests: both new running clips and loop seams, independent input/dash, both-species start/stop, Tupai shoulder pickup/hold/turn/placement, and Badak two-player overhead support. Reviewed Play Mode captures of both models. These are focused tests, not a full-suite pass.
+- **Remaining issue**: The contact regression passes straight walking and 90-degree turns, but fails on Rubah's 180-degree reversal after a 0.52-second lead-in: near-floor shoe displacement is 0.045665 m against the unchanged 0.045 m threshold. The test stops there, so later reversal phases are not certified by this final run. Do not report all foot contact checks as passing.
+- **Scope discipline**: Experimental changes to foot landing, hip drop and IK refinement did not consistently improve all phases and were removed. FreeWalkFootContacts and the shared SolveContact implementation retain their prior behavior. The existing procedural foot layer still modifies the imported lower-body pose; do not claim every authored leg rotation plays unchanged. The test fixture now recognizes Kucing's shoe mesh name, with its thresholds preserved. Keep any further gait calibration separate from the animation-only replacement requested by the user.
+- **Review baseline**: Inspected the behavioral diff against main; main predates substantial existing movement/controller work, so it is not an isolated baseline for this task. The movement script and shared Mulyono.controller have no working-tree diff against the current HEAD. Preserve the existing accumulated survivor and scene changes.
+
+### [2026-12-01] Authored Shoulder Carry for Rubah and Kucing
+
+- **Scope**: Use the new species-specific Pickup and looping Hold for single-player Tupai shoulder carry. Keep Badak's two-player overhead pose, furniture, hose and running animations unchanged. The imported FBXs and source clips remain intact; gameplay copies retarget matching bone rotations to the existing Avatar paths and preserve calibrated player meshes and headgear.
+- **Integration**: A per-player SurvivorCarryAnimation overrides only Pickup and CarryHold while a single-carrier SurvivorGripProvider is selected. The existing interaction event still owns grabbing and releasing. Gameplay Pickup copies compensate for the controller's speed of 2, retaining the authored four-second motion and contact at 1.6667 seconds. The reversed copy drives placement. Hold advances explicitly because the shared furniture hold state remains frozen. Restore normal clips after the carry layer blends out.
+- **Calibration**: Match bindings to the Avatar/model root and its mask, not the GameObject containing the Animator; an active clip can otherwise leave the visible arms unchanged. Calibrate shoulder offset and hand supports against the live rigs, retain guarded lift/movement, and return the pitched survivor to a level root through guarded placement before release. Pose offsets remain available in the player component's Inspector.
+- **Verification**: Unity job `cbd91be7a77843caabb15fac2d9992bc` passed 3/3 for both-player downed Tupai pickup/hold/turn/placement, conscious Tupai pickup from the side and placement, and unchanged Badak overhead support. Job `408249f2210b4d62ad2c99628f1da271` passed 4/4 for hose grab events, independent movement/dash, both-player lamp placement and angled cabinet placement. After deriving lift duration from the clip event and adding disable cleanup, job `add4124a6d4f485088c0ff013efdb06b` passed the both-player shoulder test again. These are seven distinct passing methods across focused runs, not a full-suite result.
+- **Visual check**: Inspected front and rear Play Mode captures of Rubah and Kucing carrying Tupai. Both retain full hand IK, advance their own Hold loop while moving, and release Tupai with its root level. The final Console contained zero warnings/errors. Existing unrelated working-tree changes and scene furniture positions were preserved. Editor returned to Gameloop_IJUN outside Play Mode with no unsaved scene changes.
+
+### [2026-11-29] Shared Carry Translation and Stationary Anchors
+
+- Matching movement directions translate a two-person load at the slower carrier's loaded speed, with a fixed heading. Compare normalized stick directions within 30 degrees and use the smaller input magnitude. Perpendicular, opposing and idle inputs stop shared travel.
+- With one movement input active, keep the other carrier planted and rotate the moving player and load around that point at fixed spacing. The ordinary movement keys now own this turn. Doorway pose clearance follows the same agreement rule and the players choose their heading with anchor turns.
+- Unity jobs `64f83541b4bb41a1a506f65f9bdfcaba` and `bafc34d9baca45c097b774d84d841c5f` passed the agreement, table control, Badak support and manual doorway checks. Flush the synthetic keyboard release before switching from live input to explicit physics steps, so pending walk input cannot move the anchor between samples.
+- The manual doorway test places the supported formation at the threshold after its normal pickup. It covers final crossing, grip, mesh clearance and furniture positions. The earlier continuous automatic route is superseded by player steering.
+- The older `AdaptiveCarryTests.CooperativeRolesPickupGripAndRelease` still refuses placement at line 289 after its wall check. A reference run using the movement method from Git HEAD `48a2390` failed at the same placement assertion in job `a661e3ca118e4306a2c2da0d28cec7c6`.
+
+### [2026-11-25] Carry Badak Out of the Furnished Room
+
+- Test the entire route from the survivor's authored floor position to the hallway. Keep the movable furniture at its authored positions and measure it before pickup and after crossing.
+- The straight approach blocked a player on the room's chairs. Let the overhead carry search a short route around the obstruction, align the search to the physical opening, and temporarily bring the two players closer. Check the tucked mesh in sections to account for the narrower head and feet.
+- Unity job `60fa25cda25d4bc1a4db5eae51fa8d34` passed the furnished-room route, shared wrist support at the doorway, wall-side Badak pickup, and Tupai pickup. Both players reached the hallway and the furniture stayed in place.
+
+### [2026-11-25] Carry Badak Through the Authored Room Door
+
+- The split-room doorway has 1.415 m between static jambs. A fully open leaf can still narrow the passage. Measure the usable opening at the wall and include the open leaf when placing the formation in the lane.
+- Badak's hanging arms make the carried mesh about 1.73 m wide. Tuck both arms near an open doorway for a measured width of about 1.12 m, preserving the existing hand supports. Sweep the solid capsules and check the tucked mesh while crossing.
+- Unity job `26f70b057d6944e29d69c68fdcd61d52` passed four regressions. With an obstructing chair moved only in the test, both players crossed the authored doorway with their grips intact, and the skinned mesh cleared the jambs and leaf. The wall-side Badak pickup, normal overhead carry, and Tupai pickup regressions also passed.
+
+### [2026-11-25] Keep Fallen Badak on the Accessible Side of the Wall
+
+- The collapse clip can extend the visible model over two metres behind its upright capsule. Choose the fall direction from the measured mesh bounds and check the fallen silhouette during lift, turns and descent.
+- Use the animated feet-to-face span for Badak's pickup and check visibility from player to survivor when selecting and at contact. Either rescuer can reach from the open side within 1.65 m. The second rescuer may reach past the first on that side.
+- Unity job `464355aefefb4e1ebaf108031d8991fd` passed four checks. The thin-wall regression sampled the skinned vertices through collapse, lift, movement, turning and descent. It also exercised the two grab bindings from the same room and confirmed the wall blocks a player across the partition. Pickup in the furnished room and the Tupai regression passed.
+
+### [2026-11-24] Two-Player Badak Pickup in the Furnished Room
+
+- A fallen Badak needs a stable ground rotation and two available grips, including after fatal heat. The first rescuer waits in place. Preserve the dead state and exclude the body from rescue credit on delivery.
+- Check the two approaches and the lift path using the actual room furniture. The original stance sent one rescuer through a chair. When a capsule cast starts touching the floor, Unity can report the floor as a zero-distance overhead hit. Exclude that support contact while retaining the checks for furniture and overhead obstructions.
+- Unity job `780a28a27b2f44f4becd0e3e244d7dbf` passed four regressions covering both survivors. A separate Play Mode capture in the furnished room showed Badak face up above the helmets with the upper body and legs supported at opposite ends.
+
+### [2026-11-24] Pick Up Tupai After Fatal Heat
+
+- The fallen Tupai in the entrance hall was within reach at 0.78 m. Fatal heat had disabled its Liftable component. Keep the single-player cradle available through death and use the fallen grip pose. SafeZone delivery still counts only living survivors.
+- Unity job `b0493820206e452196114c081cee0e86` passed all four regressions. Test pickup in the furnished office, entrance hall and lower room with the survivors on their authored floor and the players standing clear of the furniture. The lower-room check used Player 2's grab key for pickup and placement in the SafeZone and confirmed the dead Tupai earned no rescue credit.
+
+### [2026-11-24] Cradle a Conscious Tupai From Either Side
+
+- A reachable survivor can move out of the hand trigger while the pickup clip plays. On a valid button press, reserve that Tupai for the reaching player and stop its navigation immediately. Check reach and visibility again at contact, and let a cancelled reach release the reservation.
+- For a conscious passenger, blend into the face-up frame of the existing collapse clip and move the hand targets with the pose. Keep the gameplay state conscious so the survivor can stand and navigate again after placement.
+- Unity job `734c0fa972744f65a4f0293260409cfd` passed five pickup, carry, placement and rescue regressions. Both actual grab bindings worked on moving Tupai from the side. The test sampled the visible wrists, spine and face through turns. A separate Play Mode check in the furnished office confirmed Player 1 could cradle its panicking Tupai.
+
+### [2026-11-24] Prioritize and Stabilize Downed Tupai
+
+- Give reachable Tupai priority over nearby props. The interaction gains 0.12 m of selection allowance while standing and 0.24 m while collapsed. Test several visible body points from the player to account for nearby furniture, then repeat the reach check at the pickup event.
+- Preserve facing for an animated single-player survivor on collapse and after release. Lock Rigidbody rotation, clear angular momentum, and correct residual rotation during physics ticks. Restore the original rotation constraints for carry and recovery.
+- Unity job `93e8347aa562479498c3d47cd7808a18` passed all four survivor tests. A standing or downed Tupai takes priority over a nearby prop when reachable. A wall blocks the rescue, a downed Tupai holds its facing through collapse and after a torque impulse on release, and the Tupai and Badak carry flows still pass.
+
+### [2026-11-24] Support Badak Throughout the Lift and Descent
+
+- Give both players time to set their grips before lifting. Ease the vertical motion and use the same sampled support points for the player poses throughout the descent. The visible rigs bend their knees and lean toward the low support points while keeping their foot positions.
+- Keep both holders registered until the capsule reaches supporting ground, then release the player who requested it. A competing release during descent leaves the first request in control. Keep the centered survivor pose at touchdown to prevent the body from sliding away.
+- Unity job `d8a3ce7d9282411faa366486f6384137` passed the Badak transition, single-player Tupai carry, and cabinet placement tests. The Badak test sampled all four wrist contacts during ascent and descent and confirmed that the remaining rescuer could complete safe delivery.
+
+### [2026-11-24] Shorten the Overhead Carry Reach
+
+- Lowered Badak's carry height by 0.19 m and widened the support points toward each rescuer. The visible arm solver now reserves less extra segment length and directs each elbow out and slightly forward.
+- Calibrated the four wrist targets against separate vertices of Badak's collapsed mesh. Unity job `5fc23e1f498a4d919d1f99da212262e3` passed. Both player models retained bent elbows and all four wrists stayed within 4.5 cm of their support targets on straight movement and through the sampled moving turn. The same run verified overhead clearance, release and safe delivery.
+
+### [2026-11-24] Cabinet Placement and Two-Player Survivor Carry
+
+- Sample the oriented base of a cabinet when checking floor support. Player 1's F placement beside a wall, cancellation after an obstacle enters the path, and refusal over unsupported ground passed in Unity job `3f60e7622fe04aadb1f3d682550a00f2`.
+- A collapsed survivor's head and pelvis can lie far outside its upright navigation capsule. Use the visible body for selecting the survivor and for confirming contact at the pickup event. Keep the solid-wall check and eligibility rules at both stages.
+- Badak now measures approximately 2.05 m upright and uses the two-player carry coordinator. A first rescuer waits for a partner, and both use role-specific hand targets to lift the lying survivor above their helmets.
+- Unity job `0584de6fff2e43ef88d280cc0bf7f79f` verified both pickups through the regular interaction, all four visible hands above the helmets, joint movement, independent release, lowering and delivery. Wider stance clearance allows the capsule to pass the former holder on descent.
+
+### [2026-11-23] Smooth Single-Player Survivor Carry
+
+- Confirmed that local `develop` matched GitHub at `48a2390`. The latest commit renamed fixtures and props as `NonCarryProps`, so the carry work starts from that scene and keeps its classification.
+- At the pickup event, blend from the survivor's current pose to its configured carry pose over 0.38 seconds. Route the motion through the existing collision guard. Once held, use a small offset tied to real walking speed and let some base locomotion through the upper-body layer.
+- Sample the skinned model in its upright and collapsed poses before placing support points. The same hand IK now follows these points for both players. Tupai and Badak each have their own calibration. Blend the support pose as the collapse animation progresses for survivors who are picked up while falling.
+- Unity job `4157ed8733634dfbb796f20595ae9a2b` passed the survivor carry, safe delivery, and fatal heat scenarios. The carry check covers visible hand contact through a turn for Rubah and Kucing. A separate Play Mode check grabbed Badak 23% into its collapse and carried Tupai upright. Both reached full hand IK weight.
+- The hose nozzle and shared table placement regressions also fail at GitHub baseline `48a2390` in job `1b72bd31c99f401b9f1b55da379dbcf7`. The nozzle penetrates the Rubah head by 27.5 mm, and the final holder retains the table after a place-down request. Keep those failures separate from this survivor change.
+- Keep the pickup and placement events authoritative. Verify the first frame after grabbing, the lift between that frame and the carry pose, and the visible hands during locomotion. A rig with full IK weight can still point to a target that is too far from the mesh.
+
 ### [2026-11-20] Size Badak Against the Playable Models
 
 - Increased the Badak mesh height from 1.415 m to 1.650 m based on the user's size comparison with the playable characters. The current `Gameloop_IJUN` player models measure 1.474 m for Rubah and 1.522 m for Kucing in Play Mode, including their headgear. Badak is around 8% taller than the taller player model.

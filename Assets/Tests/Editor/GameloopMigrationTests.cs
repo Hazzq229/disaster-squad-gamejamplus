@@ -615,6 +615,16 @@ public class GameloopMigrationTests
         CheckPropSurface(p1, table, surfaceIssues); CheckPropSurface(p2, table, surfaceIssues);
         CooperativeHoseTests.Capture("Temp/Gameloop-Table-Carry.png", (p1.transform.position + p2.transform.position) * .5f + Vector3.up * .4f);
         Call(a, "ReleaseHeldObject"); yield return Wait(1f);
+        Assert.AreSame(team, P(b, "HeldObject"), "The remaining player must still hold the table");
+        Position(p1, p1.transform.position + p1.transform.right * 4f, p1.transform.rotation);
+        var support = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        support.transform.localScale = new Vector3(8f, .2f, 8f);
+        support.transform.position = new Vector3(table.transform.position.x, -.1f, table.transform.position.z);
+        Physics.SyncTransforms();
+        Call(b, "BeginPlaceDown");
+        Assert.IsTrue((bool)P(b, "IsPlacingDown"), "The remaining player can place the table on the fixture floor");
+        for (float until = Time.time + 5f; (bool)P(b, "IsPickingUp") && Time.time < until;) yield return null;
+        yield return Wait(1f);
         Assert.IsNull(P(b, "HeldObject"));
         Assert.IsFalse(table.GetComponent<Rigidbody>().isKinematic);
         foreach (var player in new[] { p1, p2 })

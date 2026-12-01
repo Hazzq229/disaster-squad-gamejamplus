@@ -411,6 +411,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2165934913866387659, guid: db8feea373d5aff45a669800a74aabc3,
+        type: 3}
+      propertyPath: holdClip
+      value: 
+      objectReference: {fileID: 7400000, guid: f3bddf682cfe89e4cb0a6c298baee97e, type: 2}
+    - target: {fileID: 2165934913866387659, guid: db8feea373d5aff45a669800a74aabc3,
+        type: 3}
+      propertyPath: placeClip
+      value: 
+      objectReference: {fileID: 7400000, guid: b545ae38ced36a340882c19a4ad5e02b, type: 2}
+    - target: {fileID: 2165934913866387659, guid: db8feea373d5aff45a669800a74aabc3,
+        type: 3}
+      propertyPath: pickupClip
+      value: 
+      objectReference: {fileID: 7400000, guid: 5d8d5ed937d86cf4cbf22a331ff90366, type: 2}
     - target: {fileID: 3262524259311146716, guid: db8feea373d5aff45a669800a74aabc3,
         type: 3}
       propertyPath: m_Name
@@ -466,6 +481,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7399493680598111440, guid: db8feea373d5aff45a669800a74aabc3,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 22100000, guid: 3bd8662e5a157e64082093ad25bf6e11,
+        type: 2}
     - target: {fileID: 7937544792824903767, guid: db8feea373d5aff45a669800a74aabc3,
         type: 3}
       propertyPath: appliedModel

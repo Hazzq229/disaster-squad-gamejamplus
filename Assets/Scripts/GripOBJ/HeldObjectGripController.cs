@@ -54,6 +54,16 @@ namespace TA.AdaptiveAnimation
 
         private Liftable trackedObject;
         private GripPointProvider provider;
+        internal bool UsesOverheadSupport => provider is OverheadSurvivorGrip && currentWeight > 0f;
+        internal float LowOverheadSupportWeight
+        {
+            get
+            {
+                if (!UsesOverheadSupport || !hasSavedTargets) return 0f;
+                float height = (savedLeftLocal.y + savedRightLocal.y) * .5f;
+                return currentWeight * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.85f, -.05f, height));
+            }
+        }
         private bool hasSavedTargets;
         private bool acceptedReach;
         private bool warnedSetup;
@@ -152,8 +162,8 @@ namespace TA.AdaptiveAnimation
                 rightDistance = Vector3.Distance(right.root.position, rightPoint);
             }
             if (leftLength < 0.0001f || rightLength < 0.0001f ||
-                leftDistance > leftLength * activeRatio ||
-                rightDistance > rightLength * activeRatio)
+                (!(provider is OverheadSurvivorGrip) &&
+                 (leftDistance > leftLength * activeRatio || rightDistance > rightLength * activeRatio)))
             {
                 FadeOut("Pegangan di luar jangkauan", left, right);
                 return;

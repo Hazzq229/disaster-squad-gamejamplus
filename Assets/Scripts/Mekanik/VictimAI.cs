@@ -11,6 +11,55 @@ public class VictimAI : MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private Animator animator;
+    [Tooltip("Reach around the animated body's pelvis-to-head axis, in metres.")]
+    [SerializeField, Min(.05f)] private float pickupRadius = .36f;
+    [Tooltip("Additional rescue reach around the player for this survivor, in metres.")]
+    [SerializeField, Min(0f)] private float pickupAssist;
+
+    private static readonly List<VictimAI> activeSurvivors = new List<VictimAI>();
+    internal static IReadOnlyList<VictimAI> ActiveSurvivors => activeSurvivors;
+    internal Liftable PickupItem => liftable;
+    internal float PickupRadius => pickupRadius;
+    internal float PickupAssist => pickupAssist;
+    private HPlayer.InteractionController reachingPlayer;
+    private HPlayer.InteractionController reachingPartner;
+    private bool IsReaching(HPlayer.InteractionController player) => player && player.PendingPickupObject == liftable;
+    private bool AwaitingPickupContact => IsReaching(reachingPlayer) || IsReaching(reachingPartner);
+    internal bool CanApproachForPickup(HPlayer.InteractionController player) =>
+        overheadGrip && liftable is TA.AdaptiveAnimation.CooperativeCarryObject team
+            ? team.CanJoin(player) : !AwaitingPickupContact || reachingPlayer == player;
+    internal void WaitForPickupContact(HPlayer.InteractionController player)
+    {
+        if (overheadGrip && IsReaching(reachingPlayer) && reachingPlayer != player)
+            reachingPartner = player;
+        else reachingPlayer = player;
+        SuspendNavigation();
+        DriveBody(Vector3.zero);
+    }
+    private Transform pickupPelvis;
+    private Transform pickupHead;
+    private Transform leftFoot, rightFoot, leftEye, rightEye;
+    // A prone Badak extends well beyond its spine at both ends.
+    private Vector3 PickupStart => leftFoot && rightFoot ? (leftFoot.position + rightFoot.position) * .5f : pickupPelvis.position;
+    private Vector3 PickupEnd => leftEye && rightEye ? (leftEye.position + rightEye.position) * .5f : pickupHead.position;
+
+    public Vector3 PickupCenter => pickupPelvis && pickupHead
+        ? (pickupPelvis.position + pickupHead.position) * .5f : transform.position;
+
+    public Vector3 ClosestPickupPoint(Vector3 from)
+    {
+        if (!pickupPelvis || !pickupHead) return capsule ? capsule.ClosestPoint(from) : transform.position;
+        Vector3 start = PickupStart;
+        Vector3 axis = PickupEnd - start;
+        float along = Mathf.Clamp01(Vector3.Dot(from - start, axis) / Mathf.Max(.000001f, axis.sqrMagnitude));
+        return start + along * axis;
+    }
+
+    internal Vector3 PickupPointAt(float along) => pickupPelvis && pickupHead
+        ? Vector3.Lerp(PickupStart, PickupEnd, along) : transform.position;
+
+    private void OnEnable() => activeSurvivors.Add(this);
+    private void OnDisable() => activeSurvivors.Remove(this);
 
     [Header("Movement")]
     [SerializeField] private NavMeshAgent navigationAgent;
@@ -46,6 +95,11 @@ public class VictimAI : MonoBehaviour
     private Rigidbody body;
     private CapsuleCollider capsule;
     private Liftable liftable;
+    private TA.AdaptiveAnimation.SurvivorGripProvider cradleGrip;
+    private TA.AdaptiveAnimation.OverheadSurvivorGrip overheadGrip;
+    private bool carriedOverhead;
+    private bool UsesLyingCarryPose => carriedOverhead ||
+        (cradleGrip && cradleGrip.isActiveAndEnabled && liftable.IsLifted);
     private Vector3 home;
     private NavMeshPath nextPath;
     private Vector3 lastRoutePosition;
@@ -58,16 +112,37 @@ public class VictimAI : MonoBehaviour
     private int pose;
     private int fleeHeadingOffset;
     private bool wasHeld;
+    private bool downedRotationLocked;
+    private RigidbodyConstraints originalRotationConstraints;
+    private Quaternion downedFacing;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
         capsule = GetComponent<CapsuleCollider>();
         liftable = GetComponent<Liftable>();
+        cradleGrip = GetComponent<TA.AdaptiveAnimation.SurvivorGripProvider>();
+        overheadGrip = GetComponent<TA.AdaptiveAnimation.OverheadSurvivorGrip>();
         home = body.position;
         currentHealth = maxHealth;
         calmUntil = Time.time + idleDuration;
-        if (animator) animator.applyRootMotion = false;
+        if (animator)
+        {
+            animator.applyRootMotion = false;
+            foreach (var bone in animator.GetComponentsInChildren<Transform>())
+            {
+                if (bone.name == "spine") pickupPelvis = bone;
+                if (bone.name == "spine.006_end" || (!pickupHead && bone.name == "spine.006")) pickupHead = bone;
+                if (!overheadGrip) continue;
+                switch (bone.name)
+                {
+                    case "foot.L": leftFoot = bone; break;
+                    case "foot.R": rightFoot = bone; break;
+                    case "EyeClose.L": leftEye = bone; break;
+                    case "EyeClose.R": rightEye = bone; break;
+                }
+            }
+        }
         if (navigationAgent)
         {
             // Rigidbody stays authoritative so pickup, gravity and trigger interactions
@@ -84,7 +159,7 @@ public class VictimAI : MonoBehaviour
     {
         if (!animator || animator.IsInTransition(0)) return;
         var animatedState = animator.GetCurrentAnimatorStateInfo(0);
-        if ((currentState == VictimState.Downed || currentState == VictimState.Dead) &&
+        if ((currentState == VictimState.Downed || currentState == VictimState.Dead || UsesLyingCarryPose) &&
             animatedState.fullPathHash == Collapse &&
             animatedState.normalizedTime >= 1f)
             animator.speed = 0f;
@@ -97,13 +172,20 @@ public class VictimAI : MonoBehaviour
     {
         if (liftable.IsLifted)
         {
+            SetDownedRotationLock(false);
             SuspendNavigation();
             wasHeld = true;
+            bool previouslyOverhead = carriedOverhead;
+            carriedOverhead = overheadGrip && liftable is TA.AdaptiveAnimation.CooperativeCarryObject team &&
+                (liftable.Holders.Count == 2 || team.SetDownByBothHolders);
             if (currentState != VictimState.Downed && currentState != VictimState.Dead)
                 ShowState(VictimState.Cower);
+            else if (carriedOverhead && !previouslyOverhead && animator && animator.speed > 0f && animator.HasState(0, Collapse))
+                animator.CrossFade(Collapse, .08f, 0, 1f);
             return;
         }
 
+        carriedOverhead = false;
         if (wasHeld)
         {
             home = body.position;
@@ -130,7 +212,17 @@ public class VictimAI : MonoBehaviour
 
         if (isSafe || currentState == VictimState.Downed || currentState == VictimState.Dead)
         {
+            SetDownedRotationLock(currentState == VictimState.Downed || currentState == VictimState.Dead);
             SuspendNavigation();
+            DriveBody(Vector3.zero);
+            return;
+        }
+
+        // A rescue starts on the button press. Let the rescuer finish reaching
+        // even if the survivor was running away. Heat and knockdown still update above.
+        if (AwaitingPickupContact)
+        {
+            if (currentState != VictimState.Calm) BeginIdle();
             DriveBody(Vector3.zero);
             return;
         }
@@ -312,16 +404,50 @@ public class VictimAI : MonoBehaviour
 
     private void ShowState(VictimState state)
     {
+        if (overheadGrip && state == VictimState.Downed && currentState != state && !liftable.IsLifted)
+            overheadGrip.PrepareFall(body);
         currentState = state;
+        SetDownedRotationLock((state == VictimState.Downed || state == VictimState.Dead) && !liftable.IsLifted);
         if (!animator || !animator.runtimeAnimatorController) return;
         int nextPose = state == VictimState.Walking ? Walk :
             state == VictimState.Panic ? Panic :
-            state == VictimState.Downed || state == VictimState.Dead ? Collapse :
+            state == VictimState.Downed || state == VictimState.Dead || (state == VictimState.Cower && UsesLyingCarryPose) ? Collapse :
             state == VictimState.Recovering ? Recover : Idle;
         if (pose == nextPose || !animator.HasState(0, nextPose)) return;
         pose = nextPose;
         animator.speed = 1f;
-        animator.CrossFadeInFixedTime(pose, .10f, 0);
+        // A conscious passenger settles straight into the supported, face-up frame.
+        // Health and recovery still depend on the gameplay state, not this clip.
+        if (state == VictimState.Cower && UsesLyingCarryPose)
+            animator.CrossFade(Collapse, .08f, 0, 1f);
+        else
+            animator.CrossFadeInFixedTime(pose, .10f, 0);
+    }
+
+    internal void ReleaseGroundedFacingForCarry() => SetDownedRotationLock(false);
+
+    private void SetDownedRotationLock(bool locked)
+    {
+        if (!animator) return;
+        var groundedConstraints = RigidbodyConstraints.FreezeRotation;
+        // Once the large body has settled into clear space, a player brushing its
+        // upright capsule must not push the extended head back through a partition.
+        if (overheadGrip) groundedConstraints |= RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ;
+        if (downedRotationLocked != locked)
+        {
+            if (locked)
+            {
+                originalRotationConstraints = body.constraints & groundedConstraints;
+                downedFacing = body.rotation;
+                body.constraints |= groundedConstraints;
+            }
+            else
+                body.constraints = (body.constraints & ~groundedConstraints) | originalRotationConstraints;
+            downedRotationLocked = locked;
+        }
+        if (!locked || body.isKinematic) return;
+        if (body.angularVelocity.sqrMagnitude > .0001f) body.angularVelocity = Vector3.zero;
+        if (Quaternion.Angle(body.rotation, downedFacing) > .1f) body.rotation = downedFacing;
     }
 
     private void UpdateFireExposure()
@@ -352,7 +478,9 @@ public class VictimAI : MonoBehaviour
 
     private void DieFromFire()
     {
-        liftable.enabled = false;
+        // Both survivor rigs can still transport a body. Safe-zone delivery checks Dead separately.
+        if (!(cradleGrip && cradleGrip.isActiveAndEnabled) && !(overheadGrip && overheadGrip.isActiveAndEnabled))
+            liftable.enabled = false;
         ShowState(VictimState.Dead);
     }
 
