@@ -1,5 +1,19 @@
 # Project Lessons & Self-Improvement Log
 
+### [2026-12-04] Match IJUN Initial Hose Length and Nozzle Placement
+
+- **User follow-up**: Match length as well as diameter. Compare resolved prefab overrides and the actual cable chain, including its endpoint pose; changing only the nominal length leaves the visible ground layout inconsistent.
+- **Scoped change**: Demo initial length changed from 6.0 m (9 internal points, 0.6 spacing) to IJUN's 2.4 m (7 internal points, 0.3 spacing). Used PhysicCable's existing RemovePoint operation twice to remove the extra two points/connectors and reconnect the last spring to the nozzle. Matched the nozzle's local position (0, 0, 2.4) and identity rotation. Retained the matched 0.30 diameter, carry settings, reel limits/controls and shared scripts. IJUN was only read.
+- **Verification**: Unity job 3b05300791154142a8f9c63ee7005d13 passed all three hose regressions: both-player movement/contacts/release, pickup input/animation events, and pressure/reel/extinguishing. Play Mode reported CableLength 2.4, 9 total points including both endpoints, 8 connectors, and size 0.30. Inspected Logs/CodexVerification/Hose-Demo-length-matched.png; the ground hose is now short like the reference. This does not resolve the previously documented nozzle/head clearance issue.
+
+
+### [2026-12-04] Match the Visible Hose Diameter, Not Only Carry Settings
+
+- **User correction**: The requested IJUN match concerns the visibly thicker hose. Comparing only CooperativeFireHose settings missed the actual PhysicCable prefab overrides. Inspect the rendered component and its resolved overrides rather than assuming matching serialized component blocks prove visual parity.
+- **Cause and scope**: Demo resolves PhysicCable.size to 0.18, while IJUN resolves it to 0.30. Nozzle scales already match. Changed only Demo's size override to 0.30; kept its existing segment count, length, nozzle position and all gameplay settings. IJUN remains byte-identical to the pre-task snapshot.
+- **Verification**: Unity job dc3ca53efddf4626a961b4e6633c3ff9 passed 3/3 existing hose tests: both players' movement/hand contacts/release, input-driven pickup, and pressure/reel/extinguishing. In Play Mode, all ten cable connectors measured 0.300 on their transverse scale axes, and Point0 measured 0.300 on all axes. Visually inspected Hose-Demo-diameter-ground.png and the updated Hose-Demo-aligned.png in Logs/CodexVerification. This confirms diameter parity, not identical initial routing/length or a fix for the previously documented nozzle/head clearance defect.
+
+
 ### [2026-12-04] Match Demo Hose Configuration to IJUN
 
 - **User correction**: The hose in Gameloop_Demo felt different from Gameloop_IJUN. Compare the actual saved settings before changing shared scripts; the earlier migration intentionally preserved Demo-specific hose values, which no longer matched the user's intended reference.
