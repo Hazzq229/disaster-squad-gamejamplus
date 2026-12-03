@@ -11,7 +11,7 @@ using Object = UnityEngine.Object;
 
 public class SurvivorFlowTests
 {
-    private const string Scene = "Assets/Scenes/Gameloop_IJUN.unity";
+    protected virtual string Scene => "Assets/Scenes/Gameloop_IJUN.unity";
     private const BindingFlags InstanceFields = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     private static readonly Vector3 TestFloor = new Vector3(100f, 20f, 100f);
     private static NavMeshData testNavigation;

@@ -11,7 +11,7 @@ using Object = UnityEngine.Object;
 
 public class ImportedRunningTests
 {
-    const string Scene = "Assets/Scenes/Gameloop_IJUN.unity";
+    protected virtual string Scene => "Assets/Scenes/Gameloop_IJUN.unity";
     const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     static Type T(string name) => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(name)).First(t => t != null);
     static object F(object component, string name) => component.GetType().GetField(name, Flags).GetValue(component);

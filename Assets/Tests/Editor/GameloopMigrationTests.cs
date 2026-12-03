@@ -367,6 +367,35 @@ public class GameloopMigrationTests
     }
 
     [UnityTest]
+    public IEnumerator DestinationHoseMatchesIjunCarrySettings()
+    {
+        EditorSceneManager.OpenScene(Scene);
+        yield return new EnterPlayMode();
+        HoseCheck("ResetKeyboard"); yield return Wait(.3f);
+        var hose=C(GameObject.Find("HoseNozzle"),"TA.AdaptiveAnimation.CooperativeFireHose");
+        Assert.That((float)F(hose,"handHeight"),Is.EqualTo(.6f).Within(.0001f));
+        Assert.That((float)F(hose,"handForward"),Is.EqualTo(.17f).Within(.0001f));
+        Assert.That((float)F(hose,"movementSpeed"),Is.EqualTo(1.6f).Within(.0001f));
+        PickUpHose();yield return Wait(1.5f);
+        Assert.IsTrue((bool)P(hose,"ReadyToSpray"));
+        var players=new[]{GameObject.Find("Player1"),GameObject.Find("Player2")};
+        var before=players.Select(p=>p.transform.position).ToArray();
+        foreach(var player in players)HoseCheck("CheckMovingContacts",player);
+        Keys("W","UpArrow");yield return Wait(.6f);
+        for(int i=0;i<players.Length;i++)
+        {
+            Assert.Greater(Vector3.ProjectOnPlane(players[i].transform.position-before[i],Vector3.up).magnitude,.1f,players[i].name+" must move while holding the hose");
+            HoseCheck("CheckMovingContacts",players[i]);
+        }
+        Keys();yield return Wait(.6f);
+        foreach(var player in players)HoseCheck("CheckMovingContacts",player);
+        typeof(GameloopCarryMotionTests).GetMethod("CaptureTable",BindingFlags.Static|BindingFlags.NonPublic)
+            .Invoke(null,new object[]{"Logs/CodexVerification/Hose-Demo-aligned.png",players[0].transform.position+Vector3.up*.4f,true});
+        Call(C(players[0],"HPlayer.InteractionController"),"ReleaseHeldObject");
+        Assert.IsNull(P(C(players[1],"HPlayer.InteractionController"),"HeldObject"));
+    }
+
+    [UnityTest]
     public IEnumerator DestinationHoseMaintainsVisibleContactsAndClearance()
     {
         EditorSceneManager.OpenScene(Scene);
@@ -626,7 +655,9 @@ public class GameloopMigrationTests
         for (float until = Time.time + 5f; (bool)P(b, "IsPickingUp") && Time.time < until;) yield return null;
         yield return Wait(1f);
         Assert.IsNull(P(b, "HeldObject"));
-        Assert.IsFalse(table.GetComponent<Rigidbody>().isKinematic);
+        var pushable = C(table, "TA.AdaptiveAnimation.ScenePropPushable");
+        Assert.AreEqual(!(bool)P(pushable, "CanBePushed"), table.GetComponent<Rigidbody>().isKinematic,
+            "Settled heavy furniture stays fixed; pushable props remain dynamic");
         foreach (var player in new[] { p1, p2 })
             Assert.Less(Mathf.Abs((float)F(player.GetComponentInChildren(T("TA.AdaptiveAnimation.HeldObjectBodyLeanController")), "currentStylizedAngle")), .1f);
         Assert.IsEmpty(surfaceIssues, "Contact targets must also match the visible prop surface");

@@ -261,7 +261,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4177039805195805251, guid: 56af4cae69afca349b7842bd06a88f29,
+        type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 1718203007}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56af4cae69afca349b7842bd06a88f29, type: 3}
 --- !u!4 &221425 stripped
@@ -1551,7 +1555,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.003116186, y: -0.0020639892, z: 0.0076487986}
+  manualGripB: {x: 0.003115947, y: 0.0021129185, z: 0.0076487986}
+  pushMode: 0
 --- !u!1 &22968337
 GameObject:
   m_ObjectHideFlags: 0
@@ -1703,6 +1710,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &32020499
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2048,6 +2058,9 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &41032199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2393,7 +2406,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0006779098, y: -0.0009819793, z: 0.002999997}
+  manualGripB: {x: -0.00029212952, y: -0.003000002, z: 0.002999997}
+  pushMode: 0
 --- !u!1 &45032099
 GameObject:
   m_ObjectHideFlags: 0
@@ -2544,6 +2560,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &50319331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3309,7 +3328,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.00067249296, y: -0.00049578666, z: 0.0029999996}
+  manualGripB: {x: -0.0002930832, y: -0.003000002, z: 0.0029999996}
+  pushMode: 0
 --- !u!1001 &65502691
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3616,6 +3638,74 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 69075247}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &71075021
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.692
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.3007058
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.95371693
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6762833461553198945, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7588275981943458933, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_Name
+      value: Badak - Survivor
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0, type: 3}
 --- !u!1 &73297310
 GameObject:
   m_ObjectHideFlags: 0
@@ -3795,6 +3885,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &77818685
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3914,6 +4007,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &77895212
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4760,6 +4856,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &95469962
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5106,6 +5205,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &103018114
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5278,7 +5380,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.007968365, y: -0.0059776846, z: 0.00047542242}
+  manualGripB: {x: -0.007968223, y: 0.0059778746, z: 0.00047542204}
+  pushMode: 0
 --- !u!1 &105111824
 GameObject:
   m_ObjectHideFlags: 0
@@ -5819,7 +5924,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.000023019425, y: -0.0011731423, z: 0.0029460436}
+  manualGripB: {x: 0.00018723044, y: 0.0012176348, z: 0.002932085}
+  pushMode: 2
 --- !u!1001 &116659077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6071,7 +6179,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.007968318, y: -0.005977732, z: 0.00047541055}
+  manualGripB: {x: -0.00796827, y: 0.005977827, z: 0.00047541017}
+  pushMode: 0
 --- !u!1001 &119154074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6146,6 +6257,74 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 119154074}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &119271279
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.692
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.21
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.21643962
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.976296
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3231339832207606989, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_Name
+      value: Tupai - Lorong Masuk
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2716e3f6c231e1f49a743d84037e5551, type: 3}
 --- !u!1 &120006271
 GameObject:
   m_ObjectHideFlags: 0
@@ -6349,7 +6528,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.00471447, y: -0.0015999856, z: 0.0007614483}
+  manualGripB: {x: -0.004714457, y: 0.0016000364, z: 0.00076144555}
+  pushMode: 0
 --- !u!1001 &129186498
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6864,6 +7046,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &140136739
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6963,6 +7148,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &141084623
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7446,6 +7634,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &153337825
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7628,7 +7819,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0011728102, y: -0.0031450614, z: 0.007570829}
+  manualGripB: {x: -0.0011728102, y: 0.0031451834, z: 0.00757083}
+  pushMode: 0
 --- !u!1001 &167688770
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7884,7 +8078,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0017948675, y: -0.0012000087, z: 0.0028221528}
+  manualGripB: {x: -0.0017912816, y: 0.001199989, z: 0.0028221535}
+  pushMode: 0
 --- !u!1001 &169848273
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8152,6 +8349,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &173064926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8250,7 +8450,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498234, y: -0.0011896228, z: 0.0017412754}
+  manualGripB: {x: -0.0014498234, y: 0.0011896227, z: 0.0017412758}
+  pushMode: 0
 --- !u!1 &175475560
 GameObject:
   m_ObjectHideFlags: 0
@@ -8401,6 +8604,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &181252273
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8578,7 +8784,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.00002302859, y: -0.0011731748, z: 0.0029460392}
+  manualGripB: {x: 0.00018721093, y: 0.0012175923, z: 0.0029320929}
+  pushMode: 2
 --- !u!1001 &182559932
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8678,6 +8887,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &188886924
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8860,7 +9072,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498284, y: -0.00072576816, z: 0.0017412732}
+  manualGripB: {x: -0.0014498284, y: 0.0007257822, z: 0.0017412729}
+  pushMode: 0
 --- !u!1001 &191439762
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9133,6 +9348,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &194500727
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9306,6 +9524,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &196802311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9662,6 +9883,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &199810008
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10062,6 +10286,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &212983977
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11602,6 +11829,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &242662755
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11785,6 +12015,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &247404019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12326,6 +12559,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &261949958
 GameObject:
   m_ObjectHideFlags: 0
@@ -12458,6 +12694,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &263686878
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12567,6 +12806,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &264105961
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12760,6 +13002,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &268517983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13863,6 +14108,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &297848921
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14535,6 +14783,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &314196238
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14908,6 +15159,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &323343689
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15027,6 +15281,9 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &323945078
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15472,6 +15729,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &335493276
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15645,6 +15905,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &343944321
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15912,6 +16175,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &350417140
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16274,6 +16540,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &353595180
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17115,6 +17384,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &372622141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17234,6 +17506,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &378339197
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17333,6 +17608,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &381073110
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17452,6 +17730,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &381855472
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17793,6 +18074,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &387456160
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17891,7 +18175,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.003, y: -0.00050016784, z: -0.0020000003}
+  manualGripB: {x: -0.003, y: 0.00050016784, z: -0.0015515701}
+  pushMode: 0
 --- !u!1001 &390345478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18064,7 +18351,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.004514885, y: -0.0021089101, z: -0.0033072573}
+  manualGripB: {x: -0.0045148516, y: 0.0021090119, z: -0.0033072548}
+  pushMode: 0
 --- !u!1001 &396123895
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18184,6 +18474,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &396453014
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18356,7 +18649,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161855, y: -0.0020639969, z: 0.0076487395}
+  manualGripB: {x: 0.0031159483, y: 0.0021128957, z: 0.0076487353}
+  pushMode: 0
 --- !u!1001 &397589435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18602,7 +18898,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 560117613542507232, guid: 0a61632c206693e4da19eb3a61e9f5f3,
+        type: 3}
+      insertIndex: 4
+      addedObject: {fileID: 1840967157}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0a61632c206693e4da19eb3a61e9f5f3, type: 3}
 --- !u!4 &403474798 stripped
@@ -18789,6 +19089,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &414746205
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19280,7 +19583,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161942, y: -0.0020639903, z: 0.0076487735}
+  manualGripB: {x: 0.003115952, y: 0.002112901, z: 0.0076487735}
+  pushMode: 0
 --- !u!1001 &425833773
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19395,6 +19701,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &427379831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19736,6 +20045,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &430862244
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20296,6 +20608,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &439707311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21649,6 +21964,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &477767881
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22709,6 +23027,9 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &499969105
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22828,6 +23149,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &500458422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23080,6 +23404,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &508173635
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23623,6 +23950,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &520674466
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25392,6 +25722,9 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &545638435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25643,7 +25976,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.008876564, y: -0.014105509, z: 0.0067738327}
+  manualGripB: {x: -0.0040576938, y: -0.014105509, z: 0.016547015}
+  pushMode: 0
 --- !u!1001 &555204743
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25836,7 +26172,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0011727607, y: -0.0031450368, z: 0.007570878}
+  manualGripB: {x: -0.0011727607, y: 0.003145233, z: 0.0075708795}
+  pushMode: 0
 --- !u!1001 &558898937
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26015,6 +26354,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &565804347
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26299,6 +26641,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8866202824037585861, guid: 63e84397b52e5ef4a95a6262e244800b,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 795318136}
     - targetCorrespondingSourceObject: {fileID: 8866202824037585861, guid: 63e84397b52e5ef4a95a6262e244800b,
         type: 3}
       insertIndex: -1
@@ -26895,7 +27241,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.007968413, y: -0.005977661, z: 0.00047542836}
+  manualGripB: {x: -0.007968175, y: 0.0059778984, z: 0.00047543985}
+  pushMode: 0
 --- !u!1001 &590916520
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27355,6 +27704,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &593468898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28240,7 +28592,11 @@ PrefabInstance:
     - {fileID: 736675744165310144, guid: ecbf3ff64ccf1a7419358fd484d5218e, type: 3}
     - {fileID: 4075170762671052000, guid: ecbf3ff64ccf1a7419358fd484d5218e, type: 3}
     - {fileID: 229288164344696810, guid: ecbf3ff64ccf1a7419358fd484d5218e, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1644267427934404554, guid: ecbf3ff64ccf1a7419358fd484d5218e,
+        type: 3}
+      insertIndex: 10
+      addedObject: {fileID: 1224441526}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ecbf3ff64ccf1a7419358fd484d5218e, type: 3}
 --- !u!4 &605046561 stripped
@@ -28612,6 +28968,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &615150016
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30371,6 +30730,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &654606536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30947,6 +31309,95 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3ff86f3007329f24880cabf1adffa0ba,
     type: 3}
   m_PrefabInstance: {fileID: 659632764}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &660356613
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1941538854}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 150.00002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.9765016
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.00000012293458
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0000000754979
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_Name
+      value: Mod_Wall_02_1x1_Var_02 (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7973f976c467df84597970bcebc803ce, type: 3}
+--- !u!4 &660356614 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+    type: 3}
+  m_PrefabInstance: {fileID: 660356613}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &660629418
 PrefabInstance:
@@ -31732,7 +32183,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161844, y: -0.0020639976, z: 0.0076487903}
+  manualGripB: {x: 0.003115952, y: 0.002112901, z: 0.0076487903}
+  pushMode: 0
 --- !u!1 &677315570
 GameObject:
   m_ObjectHideFlags: 0
@@ -31962,7 +32416,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.119999886, y: 0.2822163, z: -0.18494892}
+  manualGripB: {x: 0.119999886, y: 0.2822163, z: -0.1844778}
+  pushMode: 0
 --- !u!1001 &679445183
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32156,6 +32613,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &681981806
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32724,6 +33184,9 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &698254169
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32843,6 +33306,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &701911598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33276,6 +33742,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &705335852
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33395,6 +33864,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &707191607
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34549,6 +35021,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &733858623
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36125,6 +36600,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &769246243
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36826,6 +37304,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!4 &788519115 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4624830643626187208, guid: 29edc618312990c779029113c4777bcc,
@@ -36991,6 +37472,95 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 793448681}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &795318135
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 570486262}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 150.00002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.0234988
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.00000023841858
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0000000754979
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7973f976c467df84597970bcebc803ce,
+        type: 3}
+      propertyPath: m_Name
+      value: Mod_Wall_02_1x1_Var_02 (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7973f976c467df84597970bcebc803ce, type: 3}
+--- !u!4 &795318136 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7973f976c467df84597970bcebc803ce,
+    type: 3}
+  m_PrefabInstance: {fileID: 795318135}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &799296537
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37110,6 +37680,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &800406356
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37208,7 +37781,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0017948722, y: -0.0011999991, z: 0.0028221589}
+  manualGripB: {x: -0.0017912769, y: 0.0011999985, z: 0.0028221596}
+  pushMode: 0
 --- !u!1001 &803284432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37500,6 +38076,74 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 804859918}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &805710284
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.692
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.21643965
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.976296
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3231339832207606989, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_Name
+      value: Victim
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2716e3f6c231e1f49a743d84037e5551, type: 3}
 --- !u!1001 &807860709
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37935,6 +38579,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &812745327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38108,6 +38755,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &818960685
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38598,6 +39248,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &832884969
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39060,6 +39713,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!114 &837915432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39075,6 +39731,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &838065070
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39811,6 +40470,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &860236211
 GameObject:
   m_ObjectHideFlags: 0
@@ -40165,6 +40827,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &865002053
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40458,7 +41123,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.00148, y: -0.00070823665, z: 0.00519124}
+  manualGripB: {x: -0.00032905102, y: 0.00073176384, z: 0.00519124}
+  pushMode: 0
 --- !u!1001 &876669877
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40927,6 +41595,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &885965874
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41989,6 +42660,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!114 &911150521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42004,6 +42678,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &911941322
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42103,6 +42780,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &914611055
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43074,7 +43754,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.119999886, y: 0.2822163, z: -0.18494892}
+  manualGripB: {x: 0.119999886, y: 0.2822163, z: -0.18447733}
+  pushMode: 0
 --- !u!1001 &932949353
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43623,6 +44306,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &955569964
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43847,6 +44533,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &964017270
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44382,7 +45071,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.03826523, y: 0.16593456, z: 0.08253622}
+  manualGripB: {x: -0.03538418, y: 0.1659348, z: -0.13853979}
+  pushMode: 0
 --- !u!1001 &987734661
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45602,6 +46294,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1016316030
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46468,6 +47163,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1037420303
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46641,6 +47339,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1038957010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46813,7 +47514,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0011726615, y: -0.0031449376, z: 0.0075710267}
+  manualGripB: {x: -0.0011726615, y: 0.003145233, z: 0.0075710285}
+  pushMode: 0
 --- !u!1001 &1044282165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47007,6 +47711,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1052060123
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47412,6 +48119,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1071534148
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47605,6 +48315,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1079050261
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47724,6 +48437,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1079385308
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48571,6 +49287,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1092421358
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49187,6 +49906,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &1107537023
 GameObject:
   m_ObjectHideFlags: 0
@@ -49395,7 +50117,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161837, y: -0.0020639503, z: 0.0076487395}
+  manualGripB: {x: 0.0031159532, y: 0.002112954, z: 0.0076487395}
+  pushMode: 0
 --- !u!1001 &1116300400
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49499,7 +50224,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.008876441, y: -0.014105509, z: 0.006773938}
+  manualGripB: {x: -0.0040576113, y: -0.014105509, z: 0.01654699}
+  pushMode: 0
 --- !u!1 &1122782947
 GameObject:
   m_ObjectHideFlags: 0
@@ -50303,6 +51031,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1159697879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51297,6 +52028,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &1179019510
 GameObject:
   m_ObjectHideFlags: 0
@@ -51903,6 +52637,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1190496115
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52076,6 +52813,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1196790542
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52839,7 +53579,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.007968413, y: -0.005977637, z: 0.0004754521}
+  manualGripB: {x: -0.007968033, y: 0.005978112, z: 0.00047545173}
+  pushMode: 0
 --- !u!1001 &1215521630
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52939,6 +53682,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &1215838961
 GameObject:
   m_ObjectHideFlags: 0
@@ -55403,6 +56149,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1222580541
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55563,6 +56312,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7807347156438275406, guid: f2203995d91423848aac8d0a4bfd2b1f,
     type: 3}
   m_PrefabInstance: {fileID: 1223523729}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1224441525
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 605046561}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d7976c753bd1311428cf0b3d9d018fc7,
+        type: 3}
+      propertyPath: m_Name
+      value: Mod_Wall_02_1x1 (11)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d7976c753bd1311428cf0b3d9d018fc7, type: 3}
+--- !u!4 &1224441526 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d7976c753bd1311428cf0b3d9d018fc7,
+    type: 3}
+  m_PrefabInstance: {fileID: 1224441525}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1230351044
 PrefabInstance:
@@ -56467,6 +57290,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1248598195
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57144,6 +57970,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1265823965
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57423,6 +58252,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &1277176081
 GameObject:
   m_ObjectHideFlags: 0
@@ -58006,7 +58838,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.008876387, y: -0.014105509, z: 0.0067738653}
+  manualGripB: {x: -0.004057782, y: -0.014105509, z: 0.016547032}
+  pushMode: 0
 --- !u!1001 &1295192515
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -58338,6 +59173,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1299083470
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59086,6 +59924,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1306129314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59303,6 +60144,8 @@ MonoBehaviour:
   - {fileID: 3262524259311146716, guid: db8feea373d5aff45a669800a74aabc3, type: 3}
   - {fileID: 3262524259311146716, guid: db8feea373d5aff45a669800a74aabc3, type: 3}
   - {fileID: 3262524259311146716, guid: db8feea373d5aff45a669800a74aabc3, type: 3}
+  player2PrefabOverride: {fileID: 4760365162696553439, guid: 59eb8f983c0f4664ba29f8e4b74cea58,
+    type: 3}
   player1SpawnPoint: {fileID: 626034946}
   player2SpawnPoint: {fileID: 458499441}
   splitScreenManager: {fileID: 677315571}
@@ -59591,7 +60434,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.23700142, y: 0.92328525, z: -0.7068033}
+  manualGripB: {x: 0.24299812, y: 0.92328525, z: -0.70029545}
+  pushMode: 0
 --- !u!1001 &1315876636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60005,7 +60851,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498284, y: -0.000725771, z: 0.0017412696}
+  manualGripB: {x: -0.0014498284, y: 0.00072579377, z: 0.00174127}
+  pushMode: 0
 --- !u!1001 &1329155861
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60109,7 +60958,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161832, y: -0.0020640057, z: 0.007648819}
+  manualGripB: {x: 0.0031159439, y: 0.0021129025, z: 0.007648815}
+  pushMode: 0
 --- !u!1 &1332736378
 GameObject:
   m_ObjectHideFlags: 0
@@ -60764,7 +61616,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.003116191, y: -0.0020639217, z: 0.0076487777}
+  manualGripB: {x: 0.0031159366, y: 0.0021129649, z: 0.0076487777}
+  pushMode: 0
 --- !u!1001 &1338993953
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61404,7 +62259,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161886, y: -0.0020639803, z: 0.0076487395}
+  manualGripB: {x: 0.0031159497, y: 0.002112904, z: 0.0076487395}
+  pushMode: 0
 --- !u!1001 &1352647553
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61587,7 +62445,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498227, y: -0.00072577683, z: 0.0017412746}
+  manualGripB: {x: -0.0014498227, y: 0.0007257764, z: 0.001741275}
+  pushMode: 0
 --- !u!1001 &1356956590
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61847,7 +62708,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0088766385, y: -0.014105509, z: 0.006773865}
+  manualGripB: {x: -0.004057683, y: -0.014105509, z: 0.016547095}
+  pushMode: 0
 --- !u!1001 &1363722461
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62337,6 +63201,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1369641253
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62930,6 +63797,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1382304337
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63255,7 +64125,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161823, y: -0.0020640064, z: 0.007648803}
+  manualGripB: {x: 0.0031159492, y: 0.002112904, z: 0.007648808}
+  pushMode: 0
 --- !u!1001 &1386556594
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63354,7 +64227,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.23700142, y: 0.923285, z: -0.7068033}
+  manualGripB: {x: 0.24299908, y: 0.923285, z: -0.70029354}
+  pushMode: 0
 --- !u!1001 &1386845827
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63706,7 +64582,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161855, y: -0.0020639969, z: 0.0076487353}
+  manualGripB: {x: 0.0031159467, y: 0.0021128876, z: 0.0076487353}
+  pushMode: 0
 --- !u!1001 &1402968788
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63889,7 +64768,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498255, y: -0.000725771, z: 0.0017412739}
+  manualGripB: {x: -0.0014498255, y: 0.0007257822, z: 0.0017412736}
+  pushMode: 0
 --- !u!1 &1403522503
 GameObject:
   m_ObjectHideFlags: 0
@@ -64336,6 +65218,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1424856886
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64529,6 +65414,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1428805199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64865,6 +65753,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1435197449
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65174,6 +66065,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1443594960
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65677,6 +66571,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1450787721
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65786,6 +66683,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1451242788
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65851,7 +66751,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7300465767086499647, guid: 921d3450e4664eb4f99b8119e4bb20ec,
+        type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 1678856743}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 921d3450e4664eb4f99b8119e4bb20ec, type: 3}
 --- !u!4 &1451242789 stripped
@@ -65959,6 +66863,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1456057780
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67151,6 +68058,9 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1484120610
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68159,6 +69069,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1503042357
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69022,6 +69935,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1539318840
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69889,7 +70805,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0003037677, y: -0.0020639678, z: 0.0051052244}
+  manualGripB: {x: 0.00030376512, y: 0.0021129283, z: 0.0051040626}
+  pushMode: 0
 --- !u!1 &1564294009
 GameObject:
   m_ObjectHideFlags: 0
@@ -70129,6 +71048,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1567394260
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70377,7 +71299,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498257, y: -0.0011895943, z: 0.0017412695}
+  manualGripB: {x: -0.0014498257, y: 0.0011896321, z: 0.0017412698}
+  pushMode: 0
 --- !u!1001 &1572624733
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71056,6 +71981,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1595222151
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71387,6 +72315,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1599773550
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71969,6 +72900,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1604456304
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72216,6 +73150,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1607578352
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72315,6 +73252,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1611935047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72839,6 +73779,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!33 &1620837952 stripped
 MeshFilter:
   m_CorrespondingSourceObject: {fileID: 1308625305377840795, guid: e804a62ea13816a4a83a6225d23db4c2,
@@ -73067,6 +74010,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &1622651873
 GameObject:
   m_ObjectHideFlags: 0
@@ -74169,6 +75115,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1644767444
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74633,6 +75582,95 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1672988636}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1678856742
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1451242789}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 150.00002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.00000011920929
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0000000754979
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+        type: 3}
+      propertyPath: m_Name
+      value: Mod_Wall_03_1x1_Var_02 (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cac657af811e16c4e81bb3fbcd4fbef2, type: 3}
+--- !u!4 &1678856743 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cac657af811e16c4e81bb3fbcd4fbef2,
+    type: 3}
+  m_PrefabInstance: {fileID: 1678856742}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1679129711
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74841,6 +75879,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1681057671
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74960,6 +76001,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1681925022
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -75132,7 +76176,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.00148, y: -0.00070823665, z: 0.00519124}
+  manualGripB: {x: -0.00032904148, y: 0.00073176384, z: 0.005191243}
+  pushMode: 0
 --- !u!1001 &1684548451
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -75483,7 +76530,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0017904523, y: -0.0011859626, z: 0.004395312}
+  manualGripB: {x: 0.0017904618, y: 0.0012140351, z: 0.004394474}
+  pushMode: 0
 --- !u!1001 &1688656104
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76274,6 +77324,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1709956983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76472,6 +77525,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1716660690
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76661,6 +77717,95 @@ Transform:
   m_Children: []
   m_Father: {fileID: 791081796}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1718203006
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 221425}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 150.00002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.0000001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.00000011920929
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0000000754979
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_Name
+      value: Mod_Wall_02_1x1_Var_01 (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 35a29af7f9090654eb5564990e21b404, type: 3}
+--- !u!4 &1718203007 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+    type: 3}
+  m_PrefabInstance: {fileID: 1718203006}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1718710009
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77022,6 +78167,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1732622606
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77121,6 +78269,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1733163640
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77556,6 +78707,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1737013554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -78079,6 +79233,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1747121356
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -78933,6 +80090,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1769267169
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -80623,7 +81783,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0017904618, y: -0.0011859483, z: 0.004395307}
+  manualGripB: {x: 0.0017904618, y: 0.0012140494, z: 0.0043944693}
+  pushMode: 0
 --- !u!1 &1818246032
 GameObject:
   m_ObjectHideFlags: 0
@@ -80925,7 +82088,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498234, y: -0.0011896134, z: 0.0017412719}
+  manualGripB: {x: -0.0014498234, y: 0.0011896227, z: 0.0017412733}
+  pushMode: 0
 --- !u!1001 &1822322139
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -81342,6 +82508,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1832111704
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82204,6 +83373,95 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1839231704}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1840967156
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 403474798}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 150.00002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.14999962
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 35a29af7f9090654eb5564990e21b404,
+        type: 3}
+      propertyPath: m_Name
+      value: Mod_Wall_02_1x1_Var_01 (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 35a29af7f9090654eb5564990e21b404, type: 3}
+--- !u!4 &1840967157 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 35a29af7f9090654eb5564990e21b404,
+    type: 3}
+  m_PrefabInstance: {fileID: 1840967156}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1841944403
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82303,6 +83561,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1847973716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -83081,7 +84342,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.00010000229, y: 0.00047527193, z: 0.008599982}
+  manualGripB: {x: 0.00010000229, y: 0.00047523377, z: 0.009799981}
+  pushMode: 0
 --- !u!1001 &1873653254
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -83181,179 +84445,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
---- !u!1 &1876068159
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1876068165}
-  - component: {fileID: 1876068164}
-  - component: {fileID: 1876068163}
-  - component: {fileID: 1876068162}
-  - component: {fileID: 1876068161}
-  - component: {fileID: 1876068160}
-  - component: {fileID: 1876068166}
-  m_Layer: 0
-  m_Name: Victim
-  m_TagString: Victim
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1876068160
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1876068159}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ef0207d4aaff9d4caff8b520d1bd121, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <ShowPointerOnInterract>k__BackingField: 1
-  <IsSelected>k__BackingField: 0
-  maxHolders: 1
-  <LiftDirectionOffset>k__BackingField: {x: 0, y: 0, z: 0}
-  defaultSpeedPenalty: 0
-  defaultForceFaceObject: 0
---- !u!54 &1876068161
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1876068159}
-  serializedVersion: 4
-  m_Mass: 10
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
---- !u!136 &1876068162
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1876068159}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &1876068163
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1876068159}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1876068164
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1876068159}
-  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1876068165
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1876068159}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.45, y: 0.596, z: -1.82}
-  m_LocalScale: {x: 0.7132, y: 0.52413064, z: 0.7132}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1876068166
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1876068159}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffb3e3f428051a51b99472a2f95bedd0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentState: 1
-  panicSpeed: 2
-  radiusX: 1.58
-  radiusZ: 0.5
-  maxHealth: 100
-  isSafe: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1877211129
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -83453,6 +84547,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &1877974875
 GameObject:
   m_ObjectHideFlags: 0
@@ -83831,6 +84928,74 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1884768560}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1886364923
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.692
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.17364824
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750940974656307161, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3231339832207606989, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_Name
+      value: Tupai - Area Kantor
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2716e3f6c231e1f49a743d84037e5551, type: 3}
 --- !u!1001 &1887632985
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -84024,6 +85189,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1889734023
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85220,6 +86388,9 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1906482022
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85392,7 +86563,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0011041589, y: -0.0022475144, z: 0.0039655445}
+  manualGripB: {x: -0.0012958403, y: -0.0028994828, z: 0.0039655445}
+  pushMode: 0
 --- !u!1001 &1911085482
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85749,7 +86923,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.001104164, y: -0.0022475058, z: 0.003965513}
+  manualGripB: {x: -0.0012958526, y: -0.002899475, z: 0.003965513}
+  pushMode: 0
 --- !u!1001 &1923761271
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85849,6 +87026,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1924367378
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85947,7 +87127,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.000386786, y: -0.0011641834, z: 0.0026710075}
+  manualGripB: {x: 0.00019504731, y: 0.0011642402, z: 0.0026710029}
+  pushMode: 0
 --- !u!1001 &1930979144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86234,14 +87417,13 @@ MonoBehaviour:
   minimumLength: 3
   maximumLength: 18
   reelSpeed: 1.5
+  reelStep: 0.5
   separation: 1.05
-  rearSideOffset: 0.35
-  handHeight: 0.34
-  handForward: 0.18
-  rearHandForward: 0.3
-  movementSpeed: 0.75
+  rearGripConnectorDistance: 3
+  handHeight: 0.6
+  handForward: 0.17
+  movementSpeed: 1.6
   aimSpeed: 80
-  maximumUpwardAim: 30
   showHUD: 1
   supportSegment: {fileID: 1541434721}
 --- !u!114 &1930979152
@@ -86458,7 +87640,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161853, y: -0.002063958, z: 0.007648761}
+  manualGripB: {x: 0.0031159518, y: 0.0021129176, z: 0.007648765}
+  pushMode: 0
 --- !u!1001 &1935528972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86558,6 +87743,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1937185283
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86730,7 +87918,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0017905235, y: -0.0011859328, z: 0.0043948824}
+  manualGripB: {x: 0.00179039, y: 0.0012140649, z: 0.0043948805}
+  pushMode: 0
 --- !u!1001 &1941538853
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86806,7 +87997,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8866202824037585861, guid: 63e84397b52e5ef4a95a6262e244800b,
+        type: 3}
+      insertIndex: 4
+      addedObject: {fileID: 660356614}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63e84397b52e5ef4a95a6262e244800b, type: 3}
 --- !u!4 &1941538854 stripped
@@ -87282,7 +88477,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0011726615, y: -0.0031449625, z: 0.007570946}
+  manualGripB: {x: -0.0011726615, y: 0.0031453073, z: 0.00757096}
+  pushMode: 0
 --- !u!1001 &1947856598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -87381,7 +88579,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 30
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.005002022, y: 0.43000025, z: -0.02376175}
+  manualGripB: {x: 0.004998207, y: 0.4900003, z: -0.023762524}
+  pushMode: 0
 --- !u!1001 &1948278842
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -87651,7 +88852,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.004999995, y: 0, z: 0.001732254}
+  manualGripB: {x: -0.004999995, y: 0, z: 0.008732224}
+  pushMode: 0
 --- !u!1001 &1952341388
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -87919,6 +89123,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1960656858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88097,6 +89304,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &1961541818
 GameObject:
   m_ObjectHideFlags: 0
@@ -88601,7 +89811,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0017904523, y: -0.0011859674, z: 0.0043953336}
+  manualGripB: {x: 0.0017904523, y: 0.0012140303, z: 0.0043944954}
+  pushMode: 0
 --- !u!1001 &1973216831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88711,6 +89924,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &1974878238
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89184,7 +90400,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 5
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498234, y: -0.001189599, z: 0.0017412672}
+  manualGripB: {x: -0.0014498234, y: 0.0011896275, z: 0.0017412662}
+  pushMode: 0
 --- !u!1001 &1990963132
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89579,7 +90798,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.001790457, y: -0.0011859435, z: 0.004395312}
+  manualGripB: {x: 0.0017904666, y: 0.001214059, z: 0.004394474}
+  pushMode: 0
 --- !u!1001 &2003789969
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89732,6 +90954,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1 &2003981620
 GameObject:
   m_ObjectHideFlags: 0
@@ -90032,6 +91257,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &2006922728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90462,6 +91690,9 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &2019548354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90570,7 +91801,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: -0.0014498284, y: -0.000725771, z: 0.0017412696}
+  manualGripB: {x: -0.0014498284, y: 0.00072579377, z: 0.00174127}
+  pushMode: 0
 --- !u!1001 &2026177713
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -91468,7 +92702,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161893, y: -0.0020639624, z: 0.0076487777}
+  manualGripB: {x: 0.0031159513, y: 0.002112928, z: 0.0076487777}
+  pushMode: 0
 --- !u!1001 &2050145949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -91567,7 +92804,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0017904427, y: -0.0011860197, z: 0.004395343}
+  manualGripB: {x: 0.0017904523, y: 0.001214016, z: 0.0043945047}
+  pushMode: 0
 --- !u!1 &2055347339
 GameObject:
   m_ObjectHideFlags: 0
@@ -92456,6 +93696,9 @@ MonoBehaviour:
   additionalProps:
   - {fileID: 1947856599}
   fixedPropPrefixes: []
+  maximumPushWeight: 15
+  pushForce: 120
+  maximumPushSpeed: 1
 --- !u!1001 &2072574675
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92554,7 +93797,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0031161855, y: -0.0020639969, z: 0.0076487353}
+  manualGripB: {x: 0.0031159497, y: 0.002112904, z: 0.0076487353}
+  pushMode: 0
 --- !u!1 &2073589084
 GameObject:
   m_ObjectHideFlags: 0
@@ -93121,6 +94367,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &2087022164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -93531,6 +94780,9 @@ MonoBehaviour:
   weightKg: 60
   requiresTwoPlayers: 1
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &2099538677
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94270,7 +95522,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.0017905235, y: -0.001185928, z: 0.00439488}
+  manualGripB: {x: 0.00179039, y: 0.0012140697, z: 0.0043948805}
+  pushMode: 0
 --- !u!1001 &2116563312
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94370,6 +95625,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &2119891396
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94518,6 +95776,51 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2120518872}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2125880377
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2125880379}
+  - component: {fileID: 2125880378}
+  m_Layer: 0
+  m_Name: Survivor Navigation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2125880378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125880377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95776d0ae5eef1c49ad4cbf13d58404f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  navigationData: {fileID: 23800000, guid: fe1d9c93a8bb4f748abff4cc6888cdeb, type: 2}
+--- !u!4 &2125880379
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125880377}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2125970953
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95027,6 +96330,9 @@ MonoBehaviour:
   weightKg: 5
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &2139914936
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95126,6 +96432,9 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 1
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  pushMode: 0
 --- !u!1001 &2139993378
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95601,7 +96910,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weightKg: 15
   requiresTwoPlayers: 0
-  gripKind: 0
+  gripKind: 2
+  manualGripA: {x: 0.003116179, y: -0.0020639314, z: 0.007648819}
+  manualGripB: {x: 0.003115941, y: 0.0021129597, z: 0.007648819}
+  pushMode: 0
 --- !u!1001 &2146656192
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95775,7 +97087,6 @@ SceneRoots:
   - {fileID: 1528786448}
   - {fileID: 1309883392}
   - {fileID: 826261105}
-  - {fileID: 1876068165}
   - {fileID: 1685169811}
   - {fileID: 525107442}
   - {fileID: 56291909}
@@ -95798,3 +97109,8 @@ SceneRoots:
   - {fileID: 1482131830}
   - {fileID: 1162940935}
   - {fileID: 2055347343}
+  - {fileID: 2125880379}
+  - {fileID: 805710284}
+  - {fileID: 119271279}
+  - {fileID: 1886364923}
+  - {fileID: 71075021}

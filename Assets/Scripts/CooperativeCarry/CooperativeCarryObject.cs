@@ -117,6 +117,14 @@ namespace TA.AdaptiveAnimation
             motionGuard = new CarryMotionGuard(supportedLoads, motionBodies);
         }
 
+        internal CarryMotionGuard CreatePlacementGuard(Rigidbody[] bodies)
+        {
+            // Cargo resting on the table travels with its support, including the
+            // small clearance correction during the last holder's placement.
+            RefreshSupportedLoads();
+            return new CarryMotionGuard(supportedLoads, bodies);
+        }
+
         private void PrepareSupportedLoad(Rigidbody load)
         {
             if (!load || !load.detectCollisions || !load.TryGetComponent<AdaptiveSceneProp>(out var prop) ||
@@ -415,7 +423,7 @@ namespace TA.AdaptiveAnimation
         private Vector3 EndLocal(CarryRole role) => shape.center + Vector3.up * gripHeightAboveCenter + Vector3.forward *
             (role == CarryRole.Front ? 1f : -1f) * shape.size.z * .5f;
 
-        private void BeginSoloTilt()
+        private void BeginSoloTilt(bool lowerToSupport = false)
         {
             var player = frontHolder ? frontHolder : backHolder;
             float sign = firstRole == CarryRole.Front ? 1f : -1f;
@@ -423,6 +431,20 @@ namespace TA.AdaptiveAnimation
             soloPivot = PhysicsPoint(localPivot);
             // The unheld bottom edge stays on its support plane while the held end rises to hand height.
             soloPivot.y = shape.bounds.min.y;
+            if (lowerToSupport)
+            {
+                float support = float.NegativeInfinity;
+                foreach (var hit in Physics.RaycastAll(soloPivot + Vector3.up * .04f,
+                    Vector3.down, 5f, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    if (hit.normal.y < .7f || hit.rigidbody == Rigidbody ||
+                        supportedLoads.Contains(hit.rigidbody) ||
+                        hit.collider.GetComponentInParent<InteractionController>()) continue;
+                    support = Mathf.Max(support, hit.point.y);
+                }
+                if (float.IsNegativeInfinity(support)) return;
+                soloPivot.y = support + GroundClearance;
+            }
             float length = shape.size.z * transform.lossyScale.z;
             float halfHeight = (shape.size.y * .5f + gripHeightAboveCenter) * transform.lossyScale.y;
             float rise = player.GetComponent<Rigidbody>().position.y + carryHeightAbovePlayer + gripHeightAboveCenter - soloPivot.y;
@@ -430,7 +452,7 @@ namespace TA.AdaptiveAnimation
             float angle = (Mathf.Asin(Mathf.Clamp(rise / Mathf.Max(.001f, radius), -1f, 1f)) -
                 Mathf.Atan2(halfHeight, length)) * Mathf.Rad2Deg;
             Quaternion tilt = levelRotation * Quaternion.Euler(-sign * Mathf.Clamp(angle, 0f, maximumSoloTilt), 0f, 0f);
-            if (supportedLoads.Count > 0)
+            if (supportedLoads.Count > 0 || lowerToSupport)
             {
                 soloLocalPivot = localPivot;
                 soloTiltTarget = tilt;
@@ -522,6 +544,7 @@ namespace TA.AdaptiveAnimation
                 state = CooperativeCarryState.WaitingForPartner;
                 frontEffort = backEffort = Vector3.zero;
                 pendingSoloTilt = false;
+                if (!overheadGrip) BeginSoloTilt(true);
             }
         }
 
@@ -686,8 +709,14 @@ namespace TA.AdaptiveAnimation
                     {
                         Quaternion next = Quaternion.RotateTowards(Rigidbody.rotation, soloTiltTarget,
                             levelingDegreesPerSecond * Time.fixedDeltaTime);
-                        float allowed = MoveObjectPose(soloPivot - next * Vector3.Scale(soloLocalPivot, transform.lossyScale), next);
-                        pendingSoloTilt = allowed >= .999f && Quaternion.Angle(Rigidbody.rotation, soloTiltTarget) > .1f;
+                        Vector3 target = soloPivot - next * Vector3.Scale(soloLocalPivot, transform.lossyScale);
+                        target.y = Mathf.MoveTowards(Rigidbody.position.y, target.y, alignmentSpeed * Time.fixedDeltaTime);
+                        MoveObjectPose(target, next);
+                        Vector3 finalPosition = soloPivot - soloTiltTarget * Vector3.Scale(soloLocalPivot, transform.lossyScale);
+                        // The departing player may still occupy the lowering arc.
+                        // Keep the guarded transition pending until that space clears.
+                        pendingSoloTilt = Quaternion.Angle(Rigidbody.rotation, soloTiltTarget) > .1f ||
+                            Mathf.Abs(Rigidbody.position.y - finalPosition.y) > FloorTolerance;
                         return;
                     }
                     MoveSolo(solo.GetComponent<ThirdPersonPlayerController>().RequestedMove);

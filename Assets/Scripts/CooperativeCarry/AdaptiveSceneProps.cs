@@ -17,6 +17,10 @@ namespace TA.AdaptiveAnimation
         [SerializeField] private CarryWeightSpeedProfile speedProfile;
         [SerializeField] private Transform[] additionalProps = new Transform[0];
         [SerializeField] private string[] fixedPropPrefixes = { "Props_FireTruck" };
+        [Header("Ground pushing")]
+        [SerializeField, Min(0f)] private float maximumPushWeight = 15f;
+        [SerializeField, Min(0f)] private float pushForce = 120f;
+        [SerializeField, Min(.05f)] private float maximumPushSpeed = 1f;
         public readonly List<AdaptiveSceneProp> Props = new();
         public bool IsReady { get; private set; }
 
@@ -137,6 +141,8 @@ namespace TA.AdaptiveAnimation
                 visual.name.StartsWith("Props_Computer_01") || visual.name.StartsWith("Props_Table_01");
             var provider = root.AddComponent<ScenePropGripProvider>();
             provider.Configure(shape, gripY, team, surfaceGrip);
+            if (!team && settings && settings.GripKind == ScenePropGripKind.ManualSingle)
+                provider.ConfigureSingleContacts(settings.ManualGripA, settings.ManualGripB);
             gripY = provider.GripHeight;
             Liftable liftable;
             if (team)
@@ -154,6 +160,9 @@ namespace TA.AdaptiveAnimation
                 root.AddComponent<CarryWeightMovement>().Configure(speedProfile);
             }
             liftable.enabled = false;
+            var pushing = root.AddComponent<ScenePropPushable>();
+            pushing.Configure(liftable, settings ? settings.PushMode : ScenePropPushMode.ByWeight,
+                maximumPushWeight, pushForce, maximumPushSpeed);
             var metadata = root.AddComponent<AdaptiveSceneProp>(); metadata.Configure(category, dimensions, team, visual);
             Props.Add(metadata);
             root.SetActive(wasActive);

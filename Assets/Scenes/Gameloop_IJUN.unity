@@ -5512,7 +5512,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7059591013958367206, guid: c1a34c9141f426b478a91189e181ec5d,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 116461947}
   m_SourcePrefab: {fileID: 100100000, guid: c1a34c9141f426b478a91189e181ec5d, type: 3}
 --- !u!4 &116461945 stripped
 Transform:
@@ -5520,6 +5524,28 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 116461944}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &116461946 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7059591013958367206, guid: c1a34c9141f426b478a91189e181ec5d,
+    type: 3}
+  m_PrefabInstance: {fileID: 116461944}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &116461947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116461946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 134882b23c066134e8701169e851d2b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weightKg: 30
+  requiresTwoPlayers: 0
+  gripKind: 0
+  pushMode: 2
 --- !u!1001 &116659077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7830,7 +7856,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7059591013958367206, guid: c1a34c9141f426b478a91189e181ec5d,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 181848794}
   m_SourcePrefab: {fileID: 100100000, guid: c1a34c9141f426b478a91189e181ec5d, type: 3}
 --- !u!4 &181848792 stripped
 Transform:
@@ -7838,6 +7868,28 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 181848791}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &181848793 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7059591013958367206, guid: c1a34c9141f426b478a91189e181ec5d,
+    type: 3}
+  m_PrefabInstance: {fileID: 181848791}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &181848794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181848793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 134882b23c066134e8701169e851d2b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weightKg: 30
+  requiresTwoPlayers: 0
+  gripKind: 0
+  pushMode: 2
 --- !u!1001 &182559932
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -87864,6 +87916,9 @@ MonoBehaviour:
   additionalProps:
   - {fileID: 1947856599}
   fixedPropPrefixes: []
+  maximumPushWeight: 15
+  pushForce: 120
+  maximumPushSpeed: 1
 --- !u!1001 &2072574675
 PrefabInstance:
   m_ObjectHideFlags: 0

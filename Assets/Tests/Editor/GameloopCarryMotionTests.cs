@@ -199,6 +199,12 @@ public class GameloopCarryMotionTests
             Keys(releaseName == "Player1" ? "W" : "UpArrow"); yield return Wait(.4f); Keys();
             Assert.Greater(Vector3.Distance(freeStart, leaving.transform.position), .1f, "Released player remains free to walk");
             yield return Wait(1f);
+            Assert.Less(team.GetComponent<BoxCollider>().bounds.min.y, .025f,
+                "The unheld table edge must return to its floor support after either player releases");
+            Assert.Greater(Quaternion.Angle(team.GetComponent<Rigidbody>().rotation,
+                Quaternion.Euler(0f, team.transform.eulerAngles.y, 0f)), 2f,
+                "A single holder must regain the supported solo tilt instead of keeping the two-player level pose");
+            CaptureTable("Temp/Table-Solo-After-" + releaseName + ".png", team.transform.position, true);
             Contacts(staying.name);
             Vector3 start = team.transform.position;
             Keys(staying.name == "Player1" ? "A" : "LeftArrow"); yield return Wait(1f); Keys();
@@ -210,7 +216,65 @@ public class GameloopCarryMotionTests
             Assert.AreEqual("Carrying", P(team, "State").ToString());
             Call(Actor("Player1"), "ReleaseHeldObject"); Call(Actor("Player2"), "ReleaseHeldObject");
             Assert.AreEqual("Idle", P(team, "State").ToString());
+            yield return Wait(1f);
+            Assert.Less(team.GetComponent<BoxCollider>().bounds.min.y, .035f, "Last release must settle on the floor");
         }
+    }
+
+    [UnityTest]
+    public IEnumerator GameplayTableReturnsToSupportedSoloPoseAfterEitherPlayerReleases()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_IJUN.unity"); yield return new EnterPlayMode();
+        yield return IndividualRelease();
+    }
+
+    [UnityTest]
+    public IEnumerator LastTableHolderCanPlaceAfterPlayer1ReleasesInFurnishedRoom()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_Demo.unity");
+        yield return new EnterPlayMode();
+        yield return LastTableHolderPlaces("Player1");
+    }
+
+    [UnityTest]
+    public IEnumerator LastTableHolderCanPlaceAfterPlayer2ReleasesInFurnishedRoom()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_Demo.unity");
+        yield return new EnterPlayMode();
+        yield return LastTableHolderPlaces("Player2");
+    }
+
+    static IEnumerator LastTableHolderPlaces(string releaseName)
+    {
+        Keys(); yield return Wait(.5f);
+        // This table has two desktop loads and enough space to reach the solo
+        // support pose; the neighboring table can stay blocked in a level pose.
+        var team = C(GameObject.Find("Carry_Props_Table_01 (4)"), "TA.AdaptiveAnimation.CooperativeCarryObject");
+        var table = team.GetComponent<Rigidbody>();
+        var role = T("TA.AdaptiveAnimation.CarryRole");
+        var leaving = Actor(releaseName);
+        var staying = Actor(releaseName == "Player1" ? "Player2" : "Player1");
+        Position(GameObject.Find("Player1"), (Vector3)Call(team, "GetStance", Enum.Parse(role, "Front"), .35f), table.rotation * Quaternion.Euler(0, 180, 0));
+        Position(GameObject.Find("Player2"), (Vector3)Call(team, "GetStance", Enum.Parse(role, "Back"), .35f), table.rotation);
+        Call(Actor("Player1"), "BeginPickup", team);
+        Call(Actor("Player2"), "BeginPickup", team);
+        yield return Wait(4f);
+        Assert.AreEqual("Carrying", P(team, "State").ToString(), RoomState(team));
+        Keys(releaseName == "Player1" ? "F" : "RightCtrl"); yield return Wait(.12f); Keys();
+        yield return Wait(1.5f);
+        Assert.IsNull(P(leaving, "HeldObject"));
+        Assert.AreSame(team, P(staying, "HeldObject"));
+        Assert.AreEqual(2, Loads(team).Length, "Keep both computers on the authored table for last-holder placement");
+        CaptureTable("Temp/LastHolder-Before-" + releaseName + ".png", table.position, true);
+        Keys(staying.name == "Player1" ? "F" : "RightCtrl"); yield return Wait(.12f); Keys();
+        yield return Wait(3f);
+        CaptureTable("Temp/LastHolder-After-" + releaseName + ".png", table.position, true);
+        Assert.IsNull(P(staying, "HeldObject"), "The final holder must release through the interaction button. " + RoomState(team));
+        Assert.IsNull(P(leaving, "HeldObject"));
+        Assert.AreEqual("Idle", P(team, "State").ToString());
+        Assert.IsFalse((bool)P(staying, "IsPickingUp"));
+        Assert.IsFalse((bool)P(staying, "IsPlacingDown"));
+        Assert.IsNull(P(staying.GetComponent(T("ThirdPersonPlayerController")), "CooperativeCarry"));
     }
 
     [UnityTest]

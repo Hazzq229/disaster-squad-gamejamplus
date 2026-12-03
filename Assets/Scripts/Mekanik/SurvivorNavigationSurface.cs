@@ -14,6 +14,7 @@ public sealed class SurvivorNavigationSurface : MonoBehaviour
     [SerializeField] private NavMeshData navigationData;
 
     private readonly List<NavMeshObstacle> addedObstacles = new List<NavMeshObstacle>();
+    private readonly List<BoxCollider> obstacleShapes = new List<BoxCollider>();
     private NavMeshDataInstance instance;
 
     private void OnEnable()
@@ -34,6 +35,7 @@ public sealed class SurvivorNavigationSurface : MonoBehaviour
             Destroy(obstacle);
         }
         addedObstacles.Clear();
+        obstacleShapes.Clear();
     }
 
     private static bool IsDoorLeaf(Collider collider) =>
@@ -50,7 +52,7 @@ public sealed class SurvivorNavigationSurface : MonoBehaviour
             if (!root.activeInHierarchy) continue;
             foreach (var box in root.GetComponentsInChildren<BoxCollider>())
             {
-                if (!ShouldCarve(box) || box.GetComponent<NavMeshObstacle>()) continue;
+                if (!IsObstacle(box) || box.GetComponent<NavMeshObstacle>()) continue;
                 var obstacle = box.gameObject.AddComponent<NavMeshObstacle>();
                 obstacle.shape = NavMeshObstacleShape.Box;
                 obstacle.center = box.center;
@@ -58,15 +60,30 @@ public sealed class SurvivorNavigationSurface : MonoBehaviour
                 obstacle.carving = true;
                 obstacle.carveOnlyStationary = true;
                 addedObstacles.Add(obstacle);
+                obstacleShapes.Add(box);
+                obstacle.enabled = ShouldCarve(box);
             }
+        }
+        // Fallen thin props must stop blocking the route, and regain their
+        // obstacle when stood upright. Existing authored obstacles stay owned
+        // by their original component.
+        var interval = new WaitForSeconds(.2f);
+        while (enabled)
+        {
+            yield return interval;
+            for (int i = 0; i < addedObstacles.Count; i++)
+                if (addedObstacles[i]) addedObstacles[i].enabled = obstacleShapes[i] && ShouldCarve(obstacleShapes[i]);
         }
     }
 
-    private static bool ShouldCarve(BoxCollider box)
+    private static bool ShouldCarve(BoxCollider box) =>
+        box.enabled && box.gameObject.activeInHierarchy &&
+        ((!box.isTrigger && IsDoorLeaf(box)) || box.bounds.size.y > .18f);
+
+    private static bool IsObstacle(BoxCollider box)
     {
         if (!box.enabled) return false;
         if (!box.isTrigger && IsDoorLeaf(box)) return true;
-        if (box.bounds.size.y < .18f) return false;
 
         // The normalized root proxy covers the whole prop even when its child
         // has the solid collider. Use only this one shape per adapted object.

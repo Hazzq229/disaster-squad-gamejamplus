@@ -616,7 +616,9 @@ namespace HPlayer
             foreach (var holder in item.Holders)
                 if (holder is InteractionController actor && actor.playerRb) bodies.Add(actor.playerRb);
             placementBodies = bodies.ToArray();
-            placementGuard = new TA.AdaptiveAnimation.CarryMotionGuard(placementBodies);
+            placementGuard = item is TA.AdaptiveAnimation.CooperativeCarryObject team
+                ? team.CreatePlacementGuard(placementBodies)
+                : new TA.AdaptiveAnimation.CarryMotionGuard(placementBodies);
             Vector3 offset = Vector3.zero;
             if (item.SupportsStableSingleCarry)
             {

@@ -34,6 +34,9 @@ public class ThirdPersonPlayerController : MonoBehaviour
     private InteractionController _interaction;
     private float _animatedSpeed;
     private float _walkTurnVelocity;
+    [Header("Low obstacles")]
+    [SerializeField] private LowObstacleTraversal.Settings _lowObstacles = new LowObstacleTraversal.Settings();
+    private LowObstacleTraversal _stepTraversal;
 
     [Header("Camera Relative Settings")]
     [SerializeField] private bool _useCameraRelativeMovement = true;
@@ -119,6 +122,7 @@ public class ThirdPersonPlayerController : MonoBehaviour
                           RigidbodyConstraints.FreezeRotation;
         if (!_animator) _animator = GetComponentInChildren<Animator>();
         _interaction = GetComponent<InteractionController>();
+        _stepTraversal = new LowObstacleTraversal(_rb, GetComponent<CapsuleCollider>(), _lowObstacles);
         if (_animator)
         {
             foreach (var parameter in _animator.parameters)
@@ -212,6 +216,10 @@ public class ThirdPersonPlayerController : MonoBehaviour
         if (_dashRemaining > 0f && DashBlocked)
             _dashRemaining = 0f;
         bool unladen = IsUnladen;
+        // A pickup, dash or interaction can interrupt a step. Finish only the
+        // existing descent so a Y-locked player never stays floating afterward.
+        if (!unladen || _movementLocked || IsKnockedBack || _dashRemaining > 0f)
+            _stepTraversal.Move(Vector3.zero);
         bool steerWalk = unladen && !_lookTarget && !_movementLocked && !IsKnockedBack &&
             _dashRemaining <= 0f && _unladenTurnSmoothTime > 0f;
         if (!steerWalk) _walkTurnVelocity = 0f;
@@ -287,6 +295,7 @@ public class ThirdPersonPlayerController : MonoBehaviour
 
     private void ApplyMovement(Vector3 velocity, Quaternion rotation)
     {
+        if (IsUnladen) _stepTraversal.Move(velocity);
         if (_interaction && _interaction.HeldObject &&
             _interaction.HeldObject.TryGetComponent<HInteractions.StableCarryAttachment>(out var attachment))
         {

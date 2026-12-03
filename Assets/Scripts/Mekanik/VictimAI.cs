@@ -71,6 +71,8 @@ public class VictimAI : MonoBehaviour
     [SerializeField, Min(0f)] private float panicRadius = 4f;
     [SerializeField, Min(.1f)] private float idleDuration = 2.5f;
     [SerializeField, Min(.1f)] private float walkDuration = 1.5f;
+    [SerializeField] private LowObstacleTraversal.Settings lowObstacles = new LowObstacleTraversal.Settings();
+    private LowObstacleTraversal stepTraversal;
 
     [Header("Fire exposure")]
     [Tooltip("Heat required to knock down the survivor.")]
@@ -120,6 +122,7 @@ public class VictimAI : MonoBehaviour
     {
         body = GetComponent<Rigidbody>();
         capsule = GetComponent<CapsuleCollider>();
+        stepTraversal = new LowObstacleTraversal(body, capsule, lowObstacles);
         liftable = GetComponent<Liftable>();
         cradleGrip = GetComponent<TA.AdaptiveAnimation.SurvivorGripProvider>();
         overheadGrip = GetComponent<TA.AdaptiveAnimation.OverheadSurvivorGrip>();
@@ -392,9 +395,11 @@ public class VictimAI : MonoBehaviour
     private void DriveBody(Vector3 direction)
     {
         if (body.isKinematic) return;
-        var velocity = body.velocity;
         direction.y = 0f;
-        body.velocity = new Vector3(direction.x, velocity.y, direction.z);
+        if (!liftable.IsLifted && !AwaitingPickupContact && !isSafe &&
+            (currentState == VictimState.Walking || currentState == VictimState.Panic))
+            stepTraversal.Move(direction);
+        body.velocity = new Vector3(direction.x, body.velocity.y, direction.z);
         if (direction.sqrMagnitude > .0001f)
         {
             var facing = Quaternion.LookRotation(direction, Vector3.up);

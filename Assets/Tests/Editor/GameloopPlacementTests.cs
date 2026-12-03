@@ -94,8 +94,9 @@ public class GameloopPlacementTests
     {
         var liftable = C(item, "HInteractions.Liftable");
         var animator = first.GetComponent<Animator>();
-        float initialHeight = item.transform.position.y;
+        Vector3 initialPosition = item.GetComponent<Rigidbody>().position;
         Call(first, "BeginPlaceDown");
+        Vector3 placementDelta = (Vector3)F(first, "placementTarget") - initialPosition;
         Assert.IsTrue((bool)P(first, "IsPlacingDown"), "A valid nearby ground pose must start placement");
         if (second) Assert.IsTrue((bool)P(second, "IsPlacingDown"), "Furniture placement must coordinate both operators");
         bool sawOwnedLowering = false, releasedAtContact = false;
@@ -108,7 +109,12 @@ public class GameloopPlacementTests
             var state = animator.GetCurrentAnimatorStateInfo(0);
             float contact = (float)F(first, "placementContactTime");
             if (P(first, "HeldObject") != null && state.IsName("Pickup") &&
-                state.normalizedTime < contact * .95f && item.transform.position.y < initialHeight - .02f)
+                state.normalizedTime < contact * .95f &&
+                // A solo table may already rest on its unheld edge. Its last
+                // placement only adjusts clearance, rather than lowering 2 cm.
+                (placementDelta.magnitude < .001f ||
+                 Vector3.Dot(item.GetComponent<Rigidbody>().position - initialPosition, placementDelta.normalized) >
+                 Mathf.Min(.02f, placementDelta.magnitude * .25f)))
             {
                 Assert.AreSame(liftable, P(first, "HeldObject"));
                 if (second) Assert.AreSame(liftable, P(second, "HeldObject"));
@@ -117,10 +123,12 @@ public class GameloopPlacementTests
             if (P(first, "HeldObject") == null)
                 releasedAtContact = state.IsName("Pickup") && state.normalizedTime >= contact - .08f;
         }
-        Assert.IsTrue(sawOwnedLowering, "Object remains owned during visible lowering before the animation contact");
+        Assert.IsTrue(sawOwnedLowering, "Object remains owned while approaching its planned support pose before animation contact");
         Assert.IsTrue(releasedAtContact, "Actual pickup clip contact event commits placement");
         Assert.IsNull(P(first, "HeldObject"));
         if (second) Assert.IsNull(P(second, "HeldObject"));
+        Assert.IsFalse(item.GetComponent<Rigidbody>().isKinematic,
+            "Release restores dynamic physics before the prop settles");
         for (float end = Time.time + 1.5f; Time.time < end;)
         {
             yield return null;
@@ -131,7 +139,9 @@ public class GameloopPlacementTests
         Assert.Less(wallDepth, .008f, "Placement and subsequent settling must not penetrate the wall");
         Assert.Less(floorDepth, .008f, "Placement and subsequent settling must not penetrate the floor");
         Assert.That(SolidBounds(item).min.y, Is.InRange(-.008f, .04f), "Object must settle on the floor rather than hover");
-        Assert.IsFalse(item.GetComponent<Rigidbody>().isKinematic, "Released level prop restores dynamic physics");
+        var pushable = C(item, "TA.AdaptiveAnimation.ScenePropPushable");
+        if (!pushable || (bool)P(pushable, "CanBePushed"))
+            Assert.IsFalse(item.GetComponent<Rigidbody>().isKinematic, "Pushable props remain dynamic after settling");
         Assert.Less(new Vector2(item.GetComponent<Rigidbody>().velocity.x, item.GetComponent<Rigidbody>().velocity.z).magnitude, .15f, "Placement must not eject/throw the object");
         Unlocked(first); if (second) Unlocked(second);
     }
@@ -187,7 +197,9 @@ public class GameloopPlacementTests
             }
             Assert.IsNull(P(actor, "HeldObject"));
             Assert.IsFalse((bool)P(lamp, "IsLifted"));
-            Assert.IsFalse(body.isKinematic);
+            var pushable=item.GetComponent(T("TA.AdaptiveAnimation.ScenePropPushable"));
+            if(!pushable || (bool)P(pushable,"CanBePushed"))
+                Assert.IsFalse(body.isKinematic,"Pushable lamps remain dynamic after placement");
             Assert.IsTrue(trigger.enabled && trigger.isTrigger, "Interaction trigger remains available after placement");
             Assert.Less(worstDepth, .008f, "Physical lamp colliders must not pass through the authored floor");
             Unlocked(actor);
