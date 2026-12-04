@@ -13,11 +13,13 @@ namespace HPlayer
 
         private int carryLayerIndex = -1;
         private bool initialized;
+        private TA.AdaptiveAnimation.SurvivorCarryAnimation survivorAnimation;
         private int hoseLayerIndex = -1;
         private static readonly int PickupStateId = Animator.StringToHash("Base Layer.Pickup");
 
         private void Awake()
         {
+            survivorAnimation = GetComponent<TA.AdaptiveAnimation.SurvivorCarryAnimation>();
             if (!interactionController)
                 interactionController = GetComponent<InteractionController>();
         }
@@ -83,6 +85,11 @@ namespace HPlayer
             bool cooperative = interactionController && held is TA.AdaptiveAnimation.CooperativeCarryObject;
             float targetWeight = holding && !interactionController.IsPlacingDown &&
                 (pickupFinished || leavingPickup || cooperative) ? 1f : 0f;
+            // Leave some of the base locomotion in the upper body while the survivor's
+            // support points keep the hands attached through the carry rig.
+            if (targetWeight > 0f && held.TryGetComponent<TA.AdaptiveAnimation.SurvivorGripProvider>(out var survivor) &&
+                survivor.isActiveAndEnabled)
+                targetWeight = survivorAnimation && survivorAnimation.UsesShoulderPose ? 1f : .72f;
             if (hoseLayerIndex > 0)
             {
                 float targetHose = wantsHose ? targetWeight : 0f;

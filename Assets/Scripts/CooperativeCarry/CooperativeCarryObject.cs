@@ -6,7 +6,7 @@ using UnityEngine;
 namespace TA.AdaptiveAnimation
 {
     public enum CarryRole { None, Front, Back }
-    public enum CooperativeCarryState { Idle, WaitingForPartner, Aligning, Carrying }
+    public enum CooperativeCarryState { Idle, WaitingForPartner, Aligning, Carrying, Lowering }
 
     /// <summary>Opt-in, two-person carry with object-relative roles and one physics owner.</summary>
     [DefaultExecutionOrder(50)]
@@ -44,10 +44,34 @@ namespace TA.AdaptiveAnimation
         [SerializeField] private Vector3 backVelocity;
 
         [Header("Cooperative Rotation Settings")]
+        [Tooltip("Maximum turning speed while one player steers around the stationary partner, in degrees per second.")]
         [SerializeField, Min(10f)] private float turnSpeed = 90f;
         private float currentYaw;
 
         private BoxCollider shape;
+        private OverheadSurvivorGrip overheadGrip;
+        private float survivorStanceInset;
+        private VictimAI survivor;
+        private CapsuleCollider survivorCapsule;
+        private float restingHeightAboveHolder;
+        private InteractionController releasingHolder;
+        private float verticalStartY, verticalTargetY, verticalElapsed;
+        private float handSetupTime;
+        private float loweringBlockedTime;
+        private bool verticalMotionStarted;
+        private Vector3[] liftStances;
+        private Quaternion[] liftFacings;
+        private float nextLiftPlan;
+        internal bool HasOverheadSupportPose { get; private set; }
+        internal bool SetDownByBothHolders { get; private set; }
+        private const float OverheadSetupDuration = .25f;
+        private const float OverheadLiftDuration = 1.2f;
+        private const float OverheadLowerDuration = 1.25f;
+        private const float DoorStanceInset = .29f;
+        private const float CarryInputDeadZone = .1f;
+        private const float MinimumDirectionAgreement = .8660254f;
+        private const float GroundClearance = .003f;
+        private const float FloorTolerance = .008f;
         private bool savedKinematic, savedGravity;
         private RigidbodyInterpolation savedInterpolation;
         private CollisionDetectionMode savedCollisionMode;
@@ -91,6 +115,14 @@ namespace TA.AdaptiveAnimation
             if (backHolder) bodies.Add(backHolder.GetComponent<Rigidbody>());
             motionBodies = bodies.ToArray();
             motionGuard = new CarryMotionGuard(supportedLoads, motionBodies);
+        }
+
+        internal CarryMotionGuard CreatePlacementGuard(Rigidbody[] bodies)
+        {
+            // Cargo resting on the table travels with its support, including the
+            // small clearance correction during the last holder's placement.
+            RefreshSupportedLoads();
+            return new CarryMotionGuard(supportedLoads, bodies);
         }
 
         private void PrepareSupportedLoad(Rigidbody load)
@@ -198,7 +230,8 @@ namespace TA.AdaptiveAnimation
             return fraction;
         }
 
-        private void MoveFormation(Vector3 objectPosition, Quaternion objectRotation, Vector3 frontPosition, Vector3 backPosition)
+        private float MoveFormation(Vector3 objectPosition, Quaternion objectRotation, Vector3 frontPosition,
+            Vector3 backPosition, bool throughDoor = false)
         {
             EnsureMotionGuard();
             Quaternion startingRotation = Rigidbody.rotation;
@@ -207,7 +240,8 @@ namespace TA.AdaptiveAnimation
             var rotations = new[] { objectRotation,
                 Quaternion.RotateTowards(fr.rotation, objectRotation * Quaternion.Euler(0f, 180f, 0f), 360f * Time.fixedDeltaTime),
                 Quaternion.RotateTowards(br.rotation, objectRotation, 360f * Time.fixedDeltaTime) };
-            float fraction = motionGuard.Limit(positions, rotations);
+            float fraction = throughDoor ? motionGuard.LimitDoorPassage(positions, rotations) :
+                motionGuard.Limit(positions, rotations);
             // A large formation's tips must not orbit faster than the operators'
             // loaded walking speed, even when a turn key requests a fast yaw.
             float frontTravel = Vector3.Distance(fr.position, frontPosition);
@@ -225,6 +259,7 @@ namespace TA.AdaptiveAnimation
             currentYaw = levelRotation.eulerAngles.y;
             frontGap = Mathf.Lerp(motionStartFrontGap, frontGap, fraction);
             backGap = Mathf.Lerp(motionStartBackGap, backGap, fraction);
+            return fraction;
         }
 
         public CooperativeCarryState State => state;
@@ -265,6 +300,12 @@ namespace TA.AdaptiveAnimation
             base.Awake();
             maxHolders = 2;
             shape = GetComponent<BoxCollider>();
+            overheadGrip = GetComponent<OverheadSurvivorGrip>();
+            if (overheadGrip)
+            {
+                survivor = GetComponent<VictimAI>();
+                survivorCapsule = GetComponent<CapsuleCollider>();
+            }
             state = CooperativeCarryState.Idle;
             frontGap = stanceGap;
             backGap = stanceGap;
@@ -276,7 +317,7 @@ namespace TA.AdaptiveAnimation
         public CarryRole RoleAt(Vector3 position)
         {
             var box = shape ? shape : GetComponent<BoxCollider>();
-            Vector3 center = PhysicsPoint(box.center);
+            Vector3 center = overheadGrip && survivor ? survivor.PickupCenter : PhysicsPoint(box.center);
             Vector3 forward = Rigidbody ? Rigidbody.rotation * Vector3.forward : transform.forward;
             return Vector3.Dot(position - center, forward) >= 0f ? CarryRole.Front : CarryRole.Back;
         }
@@ -290,6 +331,7 @@ namespace TA.AdaptiveAnimation
             float sign = role == CarryRole.Front ? 1f : -1f;
             float gap = (role == CarryRole.Front) ? frontGap : backGap;
             gap = Mathf.Clamp(gap, stanceGap, stanceGap + backwardRoom);
+            if (overheadGrip) gap -= survivorStanceInset;
             Vector3 fwd = Rigidbody ? Rigidbody.rotation * Vector3.forward : transform.forward;
             Vector3 point = PhysicsPoint(box.center + Vector3.forward * sign * box.size.z * .5f)
                 + fwd * sign * gap;
@@ -301,19 +343,33 @@ namespace TA.AdaptiveAnimation
         {
             if (!player || !isActiveAndEnabled || player.HeldObject || Holders.Count >= 2) return false;
             Vector3 position = player.GetComponent<Rigidbody>().position;
-            CarryRole role = RoleAt(position);
+            CarryRole role = AvailableRole(position);
             if (role == CarryRole.Front ? frontHolder : backHolder) return false;
+            if (overheadGrip && survivor)
+            {
+                Vector3 center = player.GetComponent<CapsuleCollider>().bounds.center;
+                return (center - survivor.ClosestPickupPoint(center)).sqrMagnitude <= joinDistance * joinDistance;
+            }
             return Vector3.Distance(position, GetStance(role, position.y)) <= joinDistance;
         }
 
+        internal float SurvivorJoinDistance => overheadGrip ? joinDistance : 0f;
+
+        private CarryRole AvailableRole(Vector3 position)
+        {
+            if (overheadGrip && frontHolder) return CarryRole.Back;
+            if (overheadGrip && backHolder) return CarryRole.Front;
+            return RoleAt(position);
+        }
+
         public override Vector3 GetGrabPoint(Vector3 handPosition) =>
-            GetComponent<BoxCollider>().ClosestPoint(handPosition);
+            overheadGrip && survivor ? survivor.ClosestPickupPoint(handPosition) : GetComponent<BoxCollider>().ClosestPoint(handPosition);
 
         public override void PickUp(IObjectHolder holder, int layer)
         {
             var player = holder as InteractionController;
             if (!CanJoin(player)) return;
-            var role = RoleAt(player.GetComponent<Rigidbody>().position);
+            var role = AvailableRole(player.GetComponent<Rigidbody>().position);
             if (role == CarryRole.Front) frontHolder = player; else backHolder = player;
             // Keep the interaction layer: the second player's trigger must still detect this object.
             base.PickUp(holder, gameObject.layer);
@@ -332,6 +388,8 @@ namespace TA.AdaptiveAnimation
 
         protected override void OnFirstPickup()
         {
+            survivorStanceInset = 0f;
+            if (overheadGrip) survivor.ReleaseGroundedFacingForCarry();
             savedKinematic = Rigidbody.isKinematic;
             savedGravity = Rigidbody.useGravity;
             savedInterpolation = Rigidbody.interpolation;
@@ -350,6 +408,14 @@ namespace TA.AdaptiveAnimation
             Rigidbody.useGravity = false;
             Rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
             Rigidbody.constraints = RigidbodyConstraints.None;
+            if (overheadGrip)
+            {
+                if (survivor.currentState != VictimAI.VictimState.Downed &&
+                    survivor.currentState != VictimAI.VictimState.Dead) SetDownByBothHolders = false;
+                var holder = frontHolder ? frontHolder : backHolder;
+                restingHeightAboveHolder = Rigidbody.position.y - holder.GetComponent<Rigidbody>().position.y;
+                return;
+            }
             GatherSupportedLoads();
             BeginSoloTilt();
         }
@@ -357,7 +423,7 @@ namespace TA.AdaptiveAnimation
         private Vector3 EndLocal(CarryRole role) => shape.center + Vector3.up * gripHeightAboveCenter + Vector3.forward *
             (role == CarryRole.Front ? 1f : -1f) * shape.size.z * .5f;
 
-        private void BeginSoloTilt()
+        private void BeginSoloTilt(bool lowerToSupport = false)
         {
             var player = frontHolder ? frontHolder : backHolder;
             float sign = firstRole == CarryRole.Front ? 1f : -1f;
@@ -365,6 +431,20 @@ namespace TA.AdaptiveAnimation
             soloPivot = PhysicsPoint(localPivot);
             // The unheld bottom edge stays on its support plane while the held end rises to hand height.
             soloPivot.y = shape.bounds.min.y;
+            if (lowerToSupport)
+            {
+                float support = float.NegativeInfinity;
+                foreach (var hit in Physics.RaycastAll(soloPivot + Vector3.up * .04f,
+                    Vector3.down, 5f, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    if (hit.normal.y < .7f || hit.rigidbody == Rigidbody ||
+                        supportedLoads.Contains(hit.rigidbody) ||
+                        hit.collider.GetComponentInParent<InteractionController>()) continue;
+                    support = Mathf.Max(support, hit.point.y);
+                }
+                if (float.IsNegativeInfinity(support)) return;
+                soloPivot.y = support + GroundClearance;
+            }
             float length = shape.size.z * transform.lossyScale.z;
             float halfHeight = (shape.size.y * .5f + gripHeightAboveCenter) * transform.lossyScale.y;
             float rise = player.GetComponent<Rigidbody>().position.y + carryHeightAbovePlayer + gripHeightAboveCenter - soloPivot.y;
@@ -372,7 +452,7 @@ namespace TA.AdaptiveAnimation
             float angle = (Mathf.Asin(Mathf.Clamp(rise / Mathf.Max(.001f, radius), -1f, 1f)) -
                 Mathf.Atan2(halfHeight, length)) * Mathf.Rad2Deg;
             Quaternion tilt = levelRotation * Quaternion.Euler(-sign * Mathf.Clamp(angle, 0f, maximumSoloTilt), 0f, 0f);
-            if (supportedLoads.Count > 0)
+            if (supportedLoads.Count > 0 || lowerToSupport)
             {
                 soloLocalPivot = localPivot;
                 soloTiltTarget = tilt;
@@ -388,11 +468,15 @@ namespace TA.AdaptiveAnimation
             frontGap = stanceGap;
             backGap = stanceGap;
             state = Holders.Count == 2 ? CooperativeCarryState.Aligning : CooperativeCarryState.WaitingForPartner;
+            handSetupTime = 0f;
+            verticalMotionStarted = false;
+            liftStances = null;
+            nextLiftPlan = 0f;
             if (Holders.Count != 2) return;
             pendingSoloTilt = false;
             // A loaded table must rise through the fixed-step lift below. Snapping
             // to carry height can eject its computers before PhysX can support them.
-            if (supportedLoads.Count > 0) return;
+            if (supportedLoads.Count > 0 || overheadGrip) return;
             // Attach at the second grab event, not after the rest of the pickup clip.
             Vector3 end = PhysicsPoint(EndLocal(firstRole));
             Vector3 position = end - levelRotation * Vector3.Scale(EndLocal(firstRole), transform.lossyScale);
@@ -431,6 +515,9 @@ namespace TA.AdaptiveAnimation
         public override void Drop(IObjectHolder holder)
         {
             if (!Holders.Contains(holder)) return;
+            releasingHolder = null;
+            HasOverheadSupportPose = false;
+            verticalMotionStarted = false;
             var player = holder as InteractionController;
             if (player)
             {
@@ -457,6 +544,7 @@ namespace TA.AdaptiveAnimation
                 state = CooperativeCarryState.WaitingForPartner;
                 frontEffort = backEffort = Vector3.zero;
                 pendingSoloTilt = false;
+                if (!overheadGrip) BeginSoloTilt(true);
             }
         }
 
@@ -490,9 +578,95 @@ namespace TA.AdaptiveAnimation
         {
             front = Vector2.ClampMagnitude(front, 1f);
             back = Vector2.ClampMagnitude(back, 1f);
-            if (front.sqrMagnitude < .001f || back.sqrMagnitude < .001f || Vector2.Dot(front, back) <= 0f)
+            if (front.sqrMagnitude <= CarryInputDeadZone * CarryInputDeadZone ||
+                back.sqrMagnitude <= CarryInputDeadZone * CarryInputDeadZone ||
+                Vector2.Dot(front.normalized, back.normalized) < MinimumDirectionAgreement)
                 return Vector2.zero;
-            return (front + back) * .5f;
+            return (front.normalized + back.normalized).normalized * Mathf.Min(front.magnitude, back.magnitude);
+        }
+
+        internal bool TryLowerBeforeRelease(InteractionController holder)
+        {
+            if (!overheadGrip) return false;
+            // Keep both owners until the floor supports the load. The first request
+            // wins if both players press the button during the same lowering.
+            if (releasingHolder || !Holders.Contains(holder) || !TryGetOverheadFloor(out float floorY))
+                return true;
+            releasingHolder = holder;
+            loweringBlockedTime = 0f;
+            BeginVerticalMotion(floorY);
+            state = CooperativeCarryState.Lowering;
+            return true;
+        }
+
+        private bool TryGetOverheadFloor(out float targetY)
+        {
+            float bottomOffset = survivorCapsule.bounds.min.y - transform.position.y;
+            Vector3 origin = Rigidbody.position + Vector3.up * (bottomOffset + .04f);
+            float best = float.NegativeInfinity;
+            foreach (var hit in Physics.RaycastAll(origin, Vector3.down, 5f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.normal.y < .7f || hit.rigidbody == Rigidbody ||
+                    hit.collider.GetComponentInParent<InteractionController>()) continue;
+                best = Mathf.Max(best, hit.point.y);
+            }
+            targetY = best - bottomOffset + GroundClearance;
+            return !float.IsNegativeInfinity(best);
+        }
+
+        private void BeginVerticalMotion(float targetY)
+        {
+            verticalStartY = Rigidbody.position.y;
+            verticalTargetY = targetY;
+            verticalElapsed = 0f;
+            verticalMotionStarted = true;
+        }
+
+        private bool AdvanceVerticalMotion(float duration)
+        {
+            if (verticalElapsed >= duration && Mathf.Abs(Rigidbody.position.y - verticalTargetY) < FloorTolerance)
+                return true;
+            verticalElapsed = Mathf.Min(verticalElapsed + Time.fixedDeltaTime, duration);
+            Vector3 target = Rigidbody.position;
+            target.y = Mathf.SmoothStep(verticalStartY, verticalTargetY, verticalElapsed / duration);
+            MoveObjectPose(target, levelRotation);
+            return false;
+        }
+
+        private void LowerOverheadCarry()
+        {
+            if (!AdvanceVerticalMotion(OverheadLowerDuration))
+            {
+                if (verticalElapsed >= OverheadLowerDuration)
+                {
+                    loweringBlockedTime += Time.fixedDeltaTime;
+                    if (loweringBlockedTime >= .6f) CancelOverheadLowering();
+                }
+                return;
+            }
+            // Recheck the actual floor before committing ownership. A moved support
+            // can leave the last target height above empty space.
+            if (!TryGetOverheadFloor(out float floorY))
+            {
+                CancelOverheadLowering();
+                return;
+            }
+            if (Mathf.Abs(Rigidbody.position.y - floorY) >= FloorTolerance)
+            {
+                BeginVerticalMotion(floorY);
+                return;
+            }
+            var remaining = releasingHolder == frontHolder ? backHolder : frontHolder;
+            restingHeightAboveHolder = Rigidbody.position.y - remaining.GetComponent<Rigidbody>().position.y;
+            SetDownByBothHolders = true;
+            releasingHolder.ReleaseHeldObject();
+        }
+
+        private void CancelOverheadLowering()
+        {
+            releasingHolder = null;
+            verticalMotionStarted = false;
+            state = CooperativeCarryState.Aligning;
         }
 
         private void FixedUpdate()
@@ -503,19 +677,46 @@ namespace TA.AdaptiveAnimation
             RefreshSupportedLoads();
             foreach (var holder in Holders)
                 if (holder is InteractionController placing && placing.IsPlacingDown) return;
-            if (state != CooperativeCarryState.Carrying && frontHolder) Align(frontHolder, CarryRole.Front);
-            if (state != CooperativeCarryState.Carrying && backHolder) Align(backHolder, CarryRole.Back);
+            if (releasingHolder)
+            {
+                LowerOverheadCarry();
+                return;
+            }
+            if (state != CooperativeCarryState.Carrying && !overheadGrip)
+            {
+                if (frontHolder) Align(frontHolder, CarryRole.Front);
+                if (backHolder) Align(backHolder, CarryRole.Back);
+            }
             if (!frontHolder || !backHolder)
             {
                 var solo = frontHolder ? frontHolder : backHolder;
                 if (solo && !solo.IsPickingUp)
                 {
+                    if (overheadGrip)
+                    {
+                        // The remaining rescuer supports the survivor while lowering.
+                        // Walking with this load requires both roles.
+                        float restY = solo.GetComponent<Rigidbody>().position.y + restingHeightAboveHolder;
+                        if (Mathf.Abs(restY - Rigidbody.position.y) > .005f)
+                        {
+                            Vector3 target = Rigidbody.position;
+                            target.y = Mathf.MoveTowards(target.y, restY, alignmentSpeed * Time.fixedDeltaTime);
+                            MoveObjectPose(target, levelRotation);
+                        }
+                        return;
+                    }
                     if (pendingSoloTilt)
                     {
                         Quaternion next = Quaternion.RotateTowards(Rigidbody.rotation, soloTiltTarget,
                             levelingDegreesPerSecond * Time.fixedDeltaTime);
-                        float allowed = MoveObjectPose(soloPivot - next * Vector3.Scale(soloLocalPivot, transform.lossyScale), next);
-                        pendingSoloTilt = allowed >= .999f && Quaternion.Angle(Rigidbody.rotation, soloTiltTarget) > .1f;
+                        Vector3 target = soloPivot - next * Vector3.Scale(soloLocalPivot, transform.lossyScale);
+                        target.y = Mathf.MoveTowards(Rigidbody.position.y, target.y, alignmentSpeed * Time.fixedDeltaTime);
+                        MoveObjectPose(target, next);
+                        Vector3 finalPosition = soloPivot - soloTiltTarget * Vector3.Scale(soloLocalPivot, transform.lossyScale);
+                        // The departing player may still occupy the lowering arc.
+                        // Keep the guarded transition pending until that space clears.
+                        pendingSoloTilt = Quaternion.Angle(Rigidbody.rotation, soloTiltTarget) > .1f ||
+                            Mathf.Abs(Rigidbody.position.y - finalPosition.y) > FloorTolerance;
                         return;
                     }
                     MoveSolo(solo.GetComponent<ThirdPersonPlayerController>().RequestedMove);
@@ -527,6 +728,8 @@ namespace TA.AdaptiveAnimation
             var fr = frontHolder.GetComponent<Rigidbody>();
             var br = backHolder.GetComponent<Rigidbody>();
             if (frontHolder.IsPickingUp || backHolder.IsPickingUp) return;
+            if (overheadGrip && state == CooperativeCarryState.Aligning && !HasOverheadSupportPose &&
+                !AlignOverheadPair()) return;
             if (Quaternion.Angle(Rigidbody.rotation, levelRotation) > .1f)
             {
                 // Pivot about the already held end, keeping that hand contact while the other end rises.
@@ -542,7 +745,18 @@ namespace TA.AdaptiveAnimation
                 if (Vector3.Distance(fr.position, GetStance(CarryRole.Front, fr.position.y)) > .03f ||
                     Vector3.Distance(br.position, GetStance(CarryRole.Back, br.position.y)) > .03f) return;
                 float targetY = (fr.position.y + br.position.y) * .5f + carryHeightAbovePlayer;
-                if (Mathf.Abs(Rigidbody.position.y - targetY) > .005f)
+                if (overheadGrip)
+                {
+                    HasOverheadSupportPose = true;
+                    if (handSetupTime < OverheadSetupDuration)
+                    {
+                        handSetupTime += Time.fixedDeltaTime;
+                        return;
+                    }
+                    if (!verticalMotionStarted) BeginVerticalMotion(targetY);
+                    if (!AdvanceVerticalMotion(OverheadLiftDuration)) return;
+                }
+                else if (Mathf.Abs(Rigidbody.position.y - targetY) > .005f)
                 {
                     var lift = Vector3.up * (Mathf.MoveTowards(Rigidbody.position.y, targetY,
                         alignmentSpeed * Time.fixedDeltaTime) - Rigidbody.position.y);
@@ -554,288 +768,137 @@ namespace TA.AdaptiveAnimation
             MoveTogether(front.RequestedMove, back.RequestedMove);
         }
 
+        private bool AlignOverheadPair()
+        {
+            EnsureMotionGuard();
+            if (liftStances == null)
+            {
+                if (Time.fixedTime < nextLiftPlan) return false;
+                var positions = new Vector3[3];
+                var rotations = new Quaternion[3];
+                float liftHeight = (motionBodies[1].position.y + motionBodies[2].position.y) * .5f + carryHeightAbovePlayer;
+                if (!overheadGrip.TryPlanLift(motionBodies, motionGuard,
+                    shape.size.z * transform.lossyScale.z * .5f + stanceGap, liftHeight, positions, rotations))
+                {
+                    nextLiftPlan = Time.fixedTime + .5f;
+                    return false;
+                }
+                liftStances = positions;
+                liftFacings = rotations;
+            }
+
+            float step = 1f;
+            bool inPosition = true;
+            for (int i = 0; i < motionBodies.Length; i++)
+            {
+                // Keep each body's own settled ground height.
+                liftStances[i].y = motionBodies[i].position.y;
+                float travel = Vector3.Distance(motionBodies[i].position, liftStances[i]);
+                float turn = Quaternion.Angle(motionBodies[i].rotation, liftFacings[i]);
+                inPosition &= travel < .012f && turn < .1f;
+                if (travel > .001f) step = Mathf.Min(step, alignmentSpeed * Time.fixedDeltaTime / travel);
+                if (turn > .1f) step = Mathf.Min(step, 180f * Time.fixedDeltaTime / turn);
+            }
+            if (inPosition) return true;
+            var nextPositions = new Vector3[3];
+            var nextRotations = new Quaternion[3];
+            for (int i = 0; i < motionBodies.Length; i++)
+            {
+                nextPositions[i] = Vector3.Lerp(motionBodies[i].position, liftStances[i], step);
+                nextRotations[i] = Quaternion.Slerp(motionBodies[i].rotation, liftFacings[i], step);
+            }
+            float allowed = motionGuard.Limit(nextPositions, nextRotations);
+            if (allowed < .999f)
+            {
+                liftStances = null;
+                nextLiftPlan = Time.fixedTime + .15f;
+                return false;
+            }
+            for (int i = 0; i < motionBodies.Length; i++)
+            {
+                if (i > 0) motionBodies[i].velocity = Vector3.zero;
+                motionBodies[i].MovePosition(nextPositions[i]);
+                motionBodies[i].MoveRotation(nextRotations[i]);
+            }
+            levelRotation = nextRotations[0];
+            currentYaw = levelRotation.eulerAngles.y;
+            return false;
+        }
+
         private void MoveTogether(Vector2 frontInput, Vector2 backInput)
         {
             if (state != CooperativeCarryState.Carrying || !frontHolder || !backHolder) return;
+            frontInput = Vector2.ClampMagnitude(frontInput, 1f);
+            backInput = Vector2.ClampMagnitude(backInput, 1f);
+            bool frontActive = frontInput.sqrMagnitude > CarryInputDeadZone * CarryInputDeadZone;
+            bool backActive = backInput.sqrMagnitude > CarryInputDeadZone * CarryInputDeadZone;
             motionStartFrontGap = frontGap;
             motionStartBackGap = backGap;
+            frontEffort = backEffort = Vector3.zero;
 
-            var frontLocalInput = frontHolder.GetComponent<LocalPlayerInput>();
-            var backLocalInput = backHolder.GetComponent<LocalPlayerInput>();
-
-            float totalTurnInput = 0f;
-            if (frontLocalInput) totalTurnInput += frontLocalInput.HoseAim.x;
-            if (backLocalInput) totalTurnInput += backLocalInput.HoseAim.x;
-            totalTurnInput = Mathf.Clamp(totalTurnInput, -1f, 1f);
-
-            var front = frontHolder.GetComponent<ThirdPersonPlayerController>();
-            var back = backHolder.GetComponent<ThirdPersonPlayerController>();
             var fr = frontHolder.GetComponent<Rigidbody>();
             var br = backHolder.GetComponent<Rigidbody>();
+            fr.velocity = Vector3.up * fr.velocity.y;
+            br.velocity = Vector3.up * br.velocity.y;
+            if (!frontActive && !backActive) return;
+            float frontSpeed = frontHolder.GetComponent<ThirdPersonPlayerController>().BaseMoveSpeed * (1f - SpeedPenalty);
+            float backSpeed = backHolder.GetComponent<ThirdPersonPlayerController>().BaseMoveSpeed * (1f - SpeedPenalty);
 
-            float frontSpeed = front.BaseMoveSpeed * (1f - SpeedPenalty);
-            float backSpeed = back.BaseMoveSpeed * (1f - SpeedPenalty);
-
-            Vector3 vFrontInput = new Vector3(frontInput.x, 0f, frontInput.y);
-            Vector3 vBackInput = new Vector3(backInput.x, 0f, backInput.y);
-            vFrontInput = Vector3.ClampMagnitude(vFrontInput, 1f);
-            vBackInput = Vector3.ClampMagnitude(vBackInput, 1f);
-
-            const float inputThreshold = 0.05f;
-            bool frontActive = vFrontInput.magnitude > inputThreshold;
-            bool backActive = vBackInput.magnitude > inputThreshold;
-
-            var box = shape ? shape : GetComponent<BoxCollider>();
-            float boxDepth = box.size.z * transform.lossyScale.z;
-            float halfBoxDepth = boxDepth * 0.5f;
-
-            frontGap = Mathf.Clamp(frontGap, stanceGap, stanceGap + backwardRoom);
-            backGap = Mathf.Clamp(backGap, stanceGap, stanceGap + backwardRoom);
-            float totalSpan = boxDepth + frontGap + backGap;
-
-            // Case 1: Neither player is active (Both Idle)
-            if (!frontActive && !backActive)
+            if (frontActive && backActive)
             {
-                UpdateEffort(frontInput, backInput);
-
-                if (Mathf.Abs(totalTurnInput) > 0.01f)
+                Vector2 agreed = CombineInput(frontInput, backInput);
+                if (agreed.sqrMagnitude == 0f)
                 {
-                    float dYawIdle = totalTurnInput * turnSpeed * Time.fixedDeltaTime;
-                    currentYaw = Mathf.Repeat(currentYaw + dYawIdle, 360f);
-                    levelRotation = Quaternion.Euler(0f, currentYaw, 0f);
-                    Vector3 targetFront = Rigidbody.position + levelRotation *
-                        (box.center + Vector3.forward * (halfBoxDepth + frontGap));
-                    Vector3 targetBack = Rigidbody.position + levelRotation *
-                        (box.center - Vector3.forward * (halfBoxDepth + backGap));
-                    targetFront.y = fr.position.y; targetBack.y = br.position.y;
-                    MoveFormation(Rigidbody.position, levelRotation, targetFront, targetBack);
+                    UpdateEffort(frontInput, backInput);
+                    return;
                 }
-                else
-                    MoveFormation(Rigidbody.position, levelRotation, fr.position, br.position);
 
+                Vector3 direction = new Vector3(agreed.x, 0f, agreed.y);
+                Vector3 delta = direction * Mathf.Min(frontSpeed, backSpeed) * Time.fixedDeltaTime;
+                if (overheadGrip)
+                {
+                    // The visible pose narrows near an open door. Keep the heading
+                    // under the players' control while the carriers draw closer.
+                    bool doorway = overheadGrip.IsApproachingDoor(direction.normalized);
+                    if (doorway && !overheadGrip.DoorPoseReady) return;
+                    if (doorway)
+                    {
+                        float halfDepth = shape.size.z * transform.lossyScale.z * .5f;
+                        Vector3 forward = Rigidbody.rotation * Vector3.forward;
+                        Vector3 frontTarget = Rigidbody.position + forward * (halfDepth + frontGap - DoorStanceInset);
+                        Vector3 backTarget = Rigidbody.position - forward * (halfDepth + backGap - DoorStanceInset);
+                        frontTarget.y = fr.position.y;
+                        backTarget.y = br.position.y;
+                        float allowed = MoveFormation(Rigidbody.position + delta, Rigidbody.rotation,
+                            frontTarget + delta, backTarget + delta, throughDoor: true);
+                        survivorStanceInset = Mathf.Lerp(survivorStanceInset, DoorStanceInset, allowed);
+                        return;
+                    }
+                }
+
+                MoveFormation(Rigidbody.position + delta, Rigidbody.rotation, fr.position + delta,
+                    br.position + delta, throughDoor: overheadGrip);
                 return;
             }
 
-            // Case 2: Back is Anchor (Back idle, Front moving -> Front orbits around Back & adjusts backward room)
-            if (!backActive && frontActive)
-            {
-                Vector3 anchorPos = br.position;
-                Vector3 currentDir = fr.position - anchorPos;
-                currentDir.y = 0f;
-                if (currentDir.sqrMagnitude < 0.001f) currentDir = levelRotation * Vector3.forward;
-                currentDir.Normalize();
-
-                Vector3 tangentNormal = Vector3.Cross(Vector3.up, currentDir);
-                Vector3 desiredV = vFrontInput * frontSpeed;
-                float tangentialSpeed = Vector3.Dot(desiredV, tangentNormal);
-                tangentialSpeed += totalTurnInput * (turnSpeed * Mathf.Deg2Rad * totalSpan);
-
-                // Radial movement relative to anchor (points away from anchor towards Front):
-                // radialSpeed > 0 means stepping backward away from crate (increasing frontGap).
-                // radialSpeed < 0 means stepping forward towards crate (decreasing frontGap down to stanceGap, cannot step closer than stanceGap).
-                float radialSpeed = Vector3.Dot(desiredV, currentDir);
-                float desiredGapDelta = radialSpeed * Time.fixedDeltaTime;
-                float prevFrontGap = frontGap;
-                float targetFrontGap = Mathf.Clamp(frontGap + desiredGapDelta, stanceGap, stanceGap + backwardRoom);
-
-                float angleDeltaRad = (tangentialSpeed / totalSpan) * Time.fixedDeltaTime;
-                float angleDeltaDeg = angleDeltaRad * Mathf.Rad2Deg;
-
-                Vector3 newDir = Quaternion.Euler(0f, angleDeltaDeg, 0f) * currentDir;
-                float distAnchorToCrate = halfBoxDepth + backGap;
-                float newDistAnchorToFront = distAnchorToCrate + halfBoxDepth + targetFrontGap;
-
-                Vector3 targetFrontPos = anchorPos + newDir * newDistAnchorToFront;
-                targetFrontPos.y = fr.position.y;
-                Vector3 targetCratePos = anchorPos + newDir * distAnchorToCrate;
-                targetCratePos.y = Rigidbody.position.y;
-
-                Vector3 deltaFront = targetFrontPos - fr.position;
-                Vector3 deltaCrate = targetCratePos - Rigidbody.position;
-                Vector3 safeDeltaFront = SafeDelta(fr, deltaFront);
-                Vector3 safeDeltaCrate = SafeDelta(Rigidbody, deltaCrate);
-
-                float distFront = deltaFront.magnitude;
-                float distCrate = deltaCrate.magnitude;
-                float ratioFront = distFront > 0.0001f ? (safeDeltaFront.magnitude / distFront) : 1f;
-                float ratioCrate = distCrate > 0.0001f ? (safeDeltaCrate.magnitude / distCrate) : 1f;
-                float allowedRatio = Mathf.Min(ratioFront, ratioCrate);
-
-                if (allowedRatio < 0.999f)
-                {
-                    angleDeltaDeg *= allowedRatio;
-                    newDir = Quaternion.Euler(0f, angleDeltaDeg, 0f) * currentDir;
-                    targetFrontGap = Mathf.Clamp(prevFrontGap + (targetFrontGap - prevFrontGap) * allowedRatio, stanceGap, stanceGap + backwardRoom);
-                    newDistAnchorToFront = distAnchorToCrate + halfBoxDepth + targetFrontGap;
-                    targetFrontPos = anchorPos + newDir * newDistAnchorToFront;
-                    targetFrontPos.y = fr.position.y;
-                    targetCratePos = anchorPos + newDir * distAnchorToCrate;
-                    targetCratePos.y = Rigidbody.position.y;
-                }
-
-                frontGap = targetFrontGap;
-
-                Quaternion targetRot = Quaternion.LookRotation(newDir, Vector3.up);
-                currentYaw = targetRot.eulerAngles.y;
-                levelRotation = targetRot;
-
-                MoveFormation(targetCratePos, levelRotation, targetFrontPos, anchorPos);
-
-                Vector3 radialEffort = Vector3.Project(vFrontInput, currentDir);
-                if (targetFrontGap >= stanceGap + backwardRoom - 0.001f && radialSpeed > 0.05f)
-                {
-                    frontEffort = radialEffort;
-                    backEffort = -radialEffort;
-                }
-                else
-                {
-                    frontEffort = Vector3.zero;
-                    backEffort = Vector3.zero;
-                }
-
-                return;
-            }
-
-            // Case 3: Front is Anchor (Front idle, Back moving -> Back orbits around Front & adjusts backward room)
-            if (!frontActive && backActive)
-            {
-                Vector3 anchorPos = fr.position;
-                Vector3 currentDir = br.position - anchorPos;
-                currentDir.y = 0f;
-                if (currentDir.sqrMagnitude < 0.001f) currentDir = -(levelRotation * Vector3.forward);
-                currentDir.Normalize();
-
-                Vector3 tangentNormal = Vector3.Cross(Vector3.up, currentDir);
-                Vector3 desiredV = vBackInput * backSpeed;
-                float tangentialSpeed = Vector3.Dot(desiredV, tangentNormal);
-                tangentialSpeed += totalTurnInput * (turnSpeed * Mathf.Deg2Rad * totalSpan);
-
-                // Radial movement relative to anchor (points away from anchor towards Back):
-                // radialSpeed > 0 means stepping backward away from crate (increasing backGap).
-                // radialSpeed < 0 means stepping forward towards crate (decreasing backGap down to stanceGap, cannot step closer than stanceGap).
-                float radialSpeed = Vector3.Dot(desiredV, currentDir);
-                float desiredGapDelta = radialSpeed * Time.fixedDeltaTime;
-                float prevBackGap = backGap;
-                float targetBackGap = Mathf.Clamp(backGap + desiredGapDelta, stanceGap, stanceGap + backwardRoom);
-
-                float angleDeltaRad = (tangentialSpeed / totalSpan) * Time.fixedDeltaTime;
-                float angleDeltaDeg = angleDeltaRad * Mathf.Rad2Deg;
-
-                Vector3 newDirFromFront = Quaternion.Euler(0f, angleDeltaDeg, 0f) * currentDir;
-                Vector3 newForward = -newDirFromFront;
-
-                float distAnchorToCrate = halfBoxDepth + frontGap;
-                float newDistAnchorToBack = distAnchorToCrate + halfBoxDepth + targetBackGap;
-
-                Vector3 targetBackPos = anchorPos + newDirFromFront * newDistAnchorToBack;
-                targetBackPos.y = br.position.y;
-                Vector3 targetCratePos = anchorPos + newDirFromFront * distAnchorToCrate;
-                targetCratePos.y = Rigidbody.position.y;
-
-                Vector3 deltaBack = targetBackPos - br.position;
-                Vector3 deltaCrate = targetCratePos - Rigidbody.position;
-                Vector3 safeDeltaBack = SafeDelta(br, deltaBack);
-                Vector3 safeDeltaCrate = SafeDelta(Rigidbody, deltaCrate);
-
-                float distBack = deltaBack.magnitude;
-                float distCrate = deltaCrate.magnitude;
-                float ratioBack = distBack > 0.0001f ? (safeDeltaBack.magnitude / distBack) : 1f;
-                float ratioCrate = distCrate > 0.0001f ? (safeDeltaCrate.magnitude / distCrate) : 1f;
-                float allowedRatio = Mathf.Min(ratioBack, ratioCrate);
-
-                if (allowedRatio < 0.999f)
-                {
-                    angleDeltaDeg *= allowedRatio;
-                    newDirFromFront = Quaternion.Euler(0f, angleDeltaDeg, 0f) * currentDir;
-                    newForward = -newDirFromFront;
-                    targetBackGap = Mathf.Clamp(prevBackGap + (targetBackGap - prevBackGap) * allowedRatio, stanceGap, stanceGap + backwardRoom);
-                    newDistAnchorToBack = distAnchorToCrate + halfBoxDepth + targetBackGap;
-                    targetBackPos = anchorPos + newDirFromFront * newDistAnchorToBack;
-                    targetBackPos.y = br.position.y;
-                    targetCratePos = anchorPos + newDirFromFront * distAnchorToCrate;
-                    targetCratePos.y = Rigidbody.position.y;
-                }
-
-                backGap = targetBackGap;
-
-                Quaternion targetRot = Quaternion.LookRotation(newForward, Vector3.up);
-                currentYaw = targetRot.eulerAngles.y;
-                levelRotation = targetRot;
-
-                MoveFormation(targetCratePos, levelRotation, anchorPos, targetBackPos);
-
-                Vector3 radialEffort = Vector3.Project(vBackInput, currentDir);
-                if (targetBackGap >= stanceGap + backwardRoom - 0.001f && radialSpeed > 0.05f)
-                {
-                    backEffort = radialEffort;
-                    frontEffort = -radialEffort;
-                }
-                else
-                {
-                    backEffort = Vector3.zero;
-                    frontEffort = Vector3.zero;
-                }
-
-                return;
-            }
-
-            // Case 4: Both Players Active (Translation + Differential Steering + Backward Room Adjustments)
-            {
-                Vector3 desiredVFront = vFrontInput * frontSpeed;
-                Vector3 desiredVBack = vBackInput * backSpeed;
-
-                Vector3 fwd = levelRotation * Vector3.forward;
-                Vector3 right = levelRotation * Vector3.right;
-
-                float frontLong = Vector3.Dot(desiredVFront, fwd);
-                float backLong = Vector3.Dot(desiredVBack, fwd);
-                float frontLat = Vector3.Dot(desiredVFront, right);
-                float backLat = Vector3.Dot(desiredVBack, right);
-
-                // Group translation is average along longitudinal and lateral axes
-                float transLong = (frontLong + backLong) * 0.5f;
-                float transLat = (frontLat + backLat) * 0.5f;
-                Vector3 transV = fwd * transLong + right * transLat;
-
-                // Relative longitudinal movement allows adjusting gaps (backward room)
-                // Front relative to crate: frontLong - transLong. Positive = moving away from crate.
-                float frontRelV = frontLong - transLong;
-                frontGap = Mathf.Clamp(frontGap + frontRelV * Time.fixedDeltaTime, stanceGap, stanceGap + backwardRoom);
-
-                // Back relative to crate: backLong - transLong. Negative = moving away from crate.
-                float backRelV = -(backLong - transLong);
-                backGap = Mathf.Clamp(backGap + backRelV * Time.fixedDeltaTime, stanceGap, stanceGap + backwardRoom);
-
-                // Rotation from differential lateral movement
-                float relLat = frontLat - backLat;
-                float rotSpeedFromPlayers = (relLat / totalSpan) * Mathf.Rad2Deg;
-                float totalRotSpeed = rotSpeedFromPlayers + totalTurnInput * turnSpeed;
-                float dYaw = totalRotSpeed * Time.fixedDeltaTime;
-
-                currentYaw = Mathf.Repeat(currentYaw + dYaw, 360f);
-                levelRotation = Quaternion.Euler(0f, currentYaw, 0f);
-
-                Vector3 deltaPos = transV * Time.fixedDeltaTime;
-                deltaPos = SafeDelta(Rigidbody, deltaPos);
-                deltaPos = SafeDelta(fr, deltaPos);
-                deltaPos = SafeDelta(br, deltaPos);
-
-                Vector3 nextCratePos = Rigidbody.position + deltaPos;
-                Vector3 nextFwd = levelRotation * Vector3.forward;
-
-                float distCrateToFront = halfBoxDepth + frontGap;
-                float distCrateToBack = halfBoxDepth + backGap;
-
-                Vector3 targetFrontPos = nextCratePos + nextFwd * distCrateToFront;
-                targetFrontPos.y = fr.position.y;
-                Vector3 targetBackPos = nextCratePos - nextFwd * distCrateToBack;
-                targetBackPos.y = br.position.y;
-
-                MoveFormation(nextCratePos, levelRotation, targetFrontPos, targetBackPos);
-
-                UpdateEffort(frontInput, backInput);
-
-            }
+            var moving = frontActive ? fr : br;
+            var anchor = frontActive ? br : fr;
+            var input = frontActive ? frontInput : backInput;
+            float speed = frontActive ? frontSpeed : backSpeed;
+            Vector3 span = Vector3.ProjectOnPlane(moving.position - anchor.position, Vector3.up);
+            if (span.sqrMagnitude < .0001f) return;
+            Vector3 tangent = Vector3.Cross(Vector3.up, span.normalized);
+            Vector3 desired = new Vector3(input.x, 0f, input.y);
+            float turnDegrees = Vector3.Dot(desired, tangent) * speed / span.magnitude *
+                Mathf.Rad2Deg * Time.fixedDeltaTime;
+            turnDegrees = Mathf.Clamp(turnDegrees, -turnSpeed * Time.fixedDeltaTime, turnSpeed * Time.fixedDeltaTime);
+            Quaternion turn = Quaternion.AngleAxis(turnDegrees, Vector3.up);
+            Vector3 movingTarget = anchor.position + turn * span;
+            movingTarget.y = moving.position.y;
+            Vector3 loadTarget = anchor.position + turn * (Rigidbody.position - anchor.position);
+            MoveFormation(loadTarget, turn * Rigidbody.rotation,
+                frontActive ? movingTarget : anchor.position,
+                frontActive ? anchor.position : movingTarget, throughDoor: overheadGrip);
         }
 
         private void UpdateEffort(Vector2 frontInput, Vector2 backInput)

@@ -34,7 +34,11 @@ namespace HInteractions
         public bool FitGripReach(Vector3 leftPoint, Vector3 rightPoint,
             Vector3 leftShoulder, Vector3 rightShoulder, float leftReach, float rightReach)
         {
-            if (!activeCarry || !owner || owner.IsPlacingDown) return false;
+            if (!activeCarry || !owner || owner.IsPlacingDown || IsBlendingSurvivorPickup) return false;
+            // A survivor already within reach needs no pose correction or physics sync.
+            if (survivorGrip && leftReach > 0f && rightReach > 0f &&
+                (leftPoint - leftShoulder).sqrMagnitude <= leftReach * leftReach &&
+                (rightPoint - rightShoulder).sqrMagnitude <= rightReach * rightReach) return false;
             Vector3 correction = Vector3.zero;
             for (int iteration = 0; iteration < 48; iteration++)
             {
@@ -87,6 +91,18 @@ namespace HInteractions
         private bool activeCarry;
         private CarryMotionGuard motionGuard;
         private Rigidbody ownerBody;
+        private SurvivorGripProvider survivorGrip;
+        private ThirdPersonPlayerController carrierMovement;
+        private Vector3 pickupLocalPosition;
+        private Quaternion pickupLocalRotation;
+        private float pickupStartedAt;
+        private float walkPhase;
+        private float walkWeight;
+
+        private float SurvivorLiftDuration => survivorGrip && survivorGrip.ShoulderAnimation
+            ? survivorGrip.ShoulderAnimation.LiftDuration : survivorGrip ? survivorGrip.PickupBlendDuration : 0f;
+        private bool IsBlendingSurvivorPickup => survivorGrip &&
+            Time.time - pickupStartedAt < SurvivorLiftDuration;
         private bool savedKinematic;
         private bool savedGravity;
         private float savedDrag;
@@ -157,7 +173,20 @@ namespace HInteractions
             activeCarry = true;
             ownerBody = holder.GetComponent<Rigidbody>();
             motionGuard = new CarryMotionGuard(body, ownerBody);
-            ApplyPose();
+            survivorGrip = GetComponent<SurvivorGripProvider>();
+            if (survivorGrip && survivorGrip.isActiveAndEnabled)
+            {
+                carrierMovement = holder.GetComponent<ThirdPersonPlayerController>();
+                pickupLocalPosition = transform.localPosition;
+                pickupLocalRotation = transform.localRotation;
+                pickupStartedAt = Time.time;
+                walkPhase = walkWeight = 0f;
+            }
+            else
+            {
+                survivorGrip = null;
+                ApplyPose();
+            }
         }
 
         // The player and held object share the same permitted movement. Clamping
@@ -214,6 +243,7 @@ namespace HInteractions
             }
             transform.localPosition = localCarryOffset;
             transform.localRotation = carryRotation;
+            if (survivorGrip) ApplySurvivorPose();
             if (TryGetComponent<BoxCollider>(out var box) && box.size.y * transform.lossyScale.y > 1f)
             {
                 var grips = GetComponent<BoxGripProvider>();
@@ -236,6 +266,20 @@ namespace HInteractions
             transform.SetPositionAndRotation(Vector3.Lerp(startPosition, desiredPosition, fraction),
                 Quaternion.Slerp(startRotation, desiredRotation, fraction));
             Physics.SyncTransforms();
+        }
+
+        private void ApplySurvivorPose()
+        {
+            survivorGrip.GetCarryPose(out var offset, out var rotation);
+            float speed = carrierMovement ? carrierMovement.LocomotionVelocity.magnitude : 0f;
+            // Keep the motion small enough to follow with the same hand targets.
+            walkWeight = Mathf.MoveTowards(walkWeight, Mathf.Clamp01(speed / 1.5f), Time.deltaTime * 5f);
+            walkPhase = Mathf.Repeat(walkPhase + speed * Time.deltaTime * 7f, 2f * Mathf.PI);
+            offset.y += .018f * walkWeight * Mathf.Sin(walkPhase);
+
+            float blend = Mathf.SmoothStep(0f, 1f, (Time.time - pickupStartedAt) / Mathf.Max(.01f, SurvivorLiftDuration));
+            transform.localPosition = Vector3.LerpUnclamped(pickupLocalPosition, offset, blend);
+            transform.localRotation = Quaternion.SlerpUnclamped(pickupLocalRotation, carryRotation * rotation, blend);
         }
 
         private Vector3 ClearanceCorrection(Vector3 translation)
@@ -270,6 +314,8 @@ namespace HInteractions
             motionGuard = null; ownerBody = null;
             owner = null;
             anchor = null;
+            survivorGrip = null;
+            carrierMovement = null;
             transform.SetParent(originalParent ? originalParent : null, true);
             if (body)
             {

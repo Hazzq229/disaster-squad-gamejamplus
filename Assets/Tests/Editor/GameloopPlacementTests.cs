@@ -94,8 +94,9 @@ public class GameloopPlacementTests
     {
         var liftable = C(item, "HInteractions.Liftable");
         var animator = first.GetComponent<Animator>();
-        float initialHeight = item.transform.position.y;
+        Vector3 initialPosition = item.GetComponent<Rigidbody>().position;
         Call(first, "BeginPlaceDown");
+        Vector3 placementDelta = (Vector3)F(first, "placementTarget") - initialPosition;
         Assert.IsTrue((bool)P(first, "IsPlacingDown"), "A valid nearby ground pose must start placement");
         if (second) Assert.IsTrue((bool)P(second, "IsPlacingDown"), "Furniture placement must coordinate both operators");
         bool sawOwnedLowering = false, releasedAtContact = false;
@@ -108,7 +109,12 @@ public class GameloopPlacementTests
             var state = animator.GetCurrentAnimatorStateInfo(0);
             float contact = (float)F(first, "placementContactTime");
             if (P(first, "HeldObject") != null && state.IsName("Pickup") &&
-                state.normalizedTime < contact * .95f && item.transform.position.y < initialHeight - .02f)
+                state.normalizedTime < contact * .95f &&
+                // A solo table may already rest on its unheld edge. Its last
+                // placement only adjusts clearance, rather than lowering 2 cm.
+                (placementDelta.magnitude < .001f ||
+                 Vector3.Dot(item.GetComponent<Rigidbody>().position - initialPosition, placementDelta.normalized) >
+                 Mathf.Min(.02f, placementDelta.magnitude * .25f)))
             {
                 Assert.AreSame(liftable, P(first, "HeldObject"));
                 if (second) Assert.AreSame(liftable, P(second, "HeldObject"));
@@ -117,10 +123,12 @@ public class GameloopPlacementTests
             if (P(first, "HeldObject") == null)
                 releasedAtContact = state.IsName("Pickup") && state.normalizedTime >= contact - .08f;
         }
-        Assert.IsTrue(sawOwnedLowering, "Object remains owned during visible lowering before the animation contact");
+        Assert.IsTrue(sawOwnedLowering, "Object remains owned while approaching its planned support pose before animation contact");
         Assert.IsTrue(releasedAtContact, "Actual pickup clip contact event commits placement");
         Assert.IsNull(P(first, "HeldObject"));
         if (second) Assert.IsNull(P(second, "HeldObject"));
+        Assert.IsFalse(item.GetComponent<Rigidbody>().isKinematic,
+            "Release restores dynamic physics before the prop settles");
         for (float end = Time.time + 1.5f; Time.time < end;)
         {
             yield return null;
@@ -131,7 +139,9 @@ public class GameloopPlacementTests
         Assert.Less(wallDepth, .008f, "Placement and subsequent settling must not penetrate the wall");
         Assert.Less(floorDepth, .008f, "Placement and subsequent settling must not penetrate the floor");
         Assert.That(SolidBounds(item).min.y, Is.InRange(-.008f, .04f), "Object must settle on the floor rather than hover");
-        Assert.IsFalse(item.GetComponent<Rigidbody>().isKinematic, "Released level prop restores dynamic physics");
+        var pushable = C(item, "TA.AdaptiveAnimation.ScenePropPushable");
+        if (!pushable || (bool)P(pushable, "CanBePushed"))
+            Assert.IsFalse(item.GetComponent<Rigidbody>().isKinematic, "Pushable props remain dynamic after settling");
         Assert.Less(new Vector2(item.GetComponent<Rigidbody>().velocity.x, item.GetComponent<Rigidbody>().velocity.z).magnitude, .15f, "Placement must not eject/throw the object");
         Unlocked(first); if (second) Unlocked(second);
     }
@@ -187,7 +197,9 @@ public class GameloopPlacementTests
             }
             Assert.IsNull(P(actor, "HeldObject"));
             Assert.IsFalse((bool)P(lamp, "IsLifted"));
-            Assert.IsFalse(body.isKinematic);
+            var pushable=item.GetComponent(T("TA.AdaptiveAnimation.ScenePropPushable"));
+            if(!pushable || (bool)P(pushable,"CanBePushed"))
+                Assert.IsFalse(body.isKinematic,"Pushable lamps remain dynamic after placement");
             Assert.IsTrue(trigger.enabled && trigger.isTrigger, "Interaction trigger remains available after placement");
             Assert.Less(worstDepth, .008f, "Physical lamp colliders must not pass through the authored floor");
             Unlocked(actor);
@@ -229,6 +241,46 @@ public class GameloopPlacementTests
             UnityEngine.Object.DestroyImmediate(floor.gameObject);
             if (wall) UnityEngine.Object.DestroyImmediate(wall.gameObject);
         }
+    }
+
+    [UnityTest]
+    public IEnumerator PlayerOneCanPutDownAngledCabinetInGameplay()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_IJUN.unity");
+        yield return new EnterPlayMode();
+        yield return Wait(.5f);
+        var team = UnityEngine.Object.FindObjectsOfType(T("TA.AdaptiveAnimation.CooperativeCarryObject"))
+            .Cast<Component>().First(c => c.name.StartsWith("Carry_Props_Bookshelf_02", StringComparison.OrdinalIgnoreCase));
+        var shelf = team.gameObject;
+        var p1 = Actor("Player1");
+        var rackBox = shelf.GetComponent<BoxCollider>();
+        Quaternion facing = Quaternion.Euler(0f, 45f, 0f);
+        var center = new Vector3(100f, 20f, 100f);
+        var floor = Box("Cabinet aisle floor", center - Vector3.up * .1f,
+            new Vector3(rackBox.size.x + .2f, .2f, rackBox.size.z + 4f));
+        floor.transform.rotation = facing;
+        var wall = Box("Cabinet aisle wall", center + (facing * Vector3.right) * (rackBox.size.x * .5f + .13f) + Vector3.up,
+            new Vector3(.05f, 2f, rackBox.size.z + 2f));
+        wall.transform.rotation = facing;
+        Position(shelf, center, facing);
+        Position(shelf, center + Vector3.up * (center.y - SolidBounds(shelf).min.y + .005f), facing);
+        var role = Enum.Parse(T("TA.AdaptiveAnimation.CarryRole"), "Front");
+        var playerBottom = p1.GetComponent<CapsuleCollider>().bounds.min.y;
+        float playerY = center.y + p1.transform.position.y - playerBottom;
+        Position(p1.gameObject, (Vector3)Call(team, "GetStance", role, playerY), facing * Quaternion.Euler(0f, 180f, 0f));
+        Call(p1, "BeginPickup", team);
+        yield return Wait(3f);
+        Assert.AreSame(team, P(p1, "HeldObject"), "Player 1 must lift the scene cabinet through the pickup event");
+        var keyboard = typeof(CooperativeHoseTests).GetMethod("KeyboardState", BindingFlags.Static | BindingFlags.NonPublic);
+        keyboard.Invoke(null, new object[] { new[] { "F" } });
+        yield return Wait(.1f);
+        keyboard.Invoke(null, new object[] { Array.Empty<string>() });
+        Assert.IsTrue((bool)P(p1, "IsPlacingDown"), "The cabinet fits on the angled floor next to the wall");
+        yield return Wait(3f);
+        Assert.IsNull(P(p1, "HeldObject"), "The final placement event must free Player 1");
+        Assert.Less(Penetration(shelf, wall), .008f);
+        Assert.Less(Penetration(shelf, floor), .008f);
+        Unlocked(p1);
     }
 
     [UnityTest]

@@ -67,15 +67,78 @@ public class GameloopMigrationTests
         Assert.IsTrue((bool)T("LocalCoopSession").GetMethod("IsJoined").Invoke(null, new object[] { 1 }));
         Call(menu, "StartGame");
         yield return Wait(.6f);
-        Assert.AreEqual("Gameloop_Demo", UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        Assert.AreEqual("Gameloop_IJUN", UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
         Assert.IsTrue((bool)P(C(GameObject.Find("FR_Level_1"), "TA.AdaptiveAnimation.AdaptiveSceneProps"), "IsReady"));
+        var basePlayer = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Player.prefab");
+        var baseController = basePlayer.GetComponent<Animator>().runtimeAnimatorController;
         foreach (string name in new[] { "Player1", "Player2" })
         {
             var player = GameObject.Find(name); Assert.NotNull(player);
+            bool isSecond = name == "Player2";
             var input = C(player, "UnityEngine.InputSystem.PlayerInput");
-            Assert.AreEqual(name == "Player1" ? "KeyboardWASD" : "KeyboardArrows", P(input, "currentControlScheme"));
-            Assert.IsNotNull(player.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r => r.name == "Topi_Pemadam").sharedMesh);
+            Assert.AreEqual(isSecond ? "KeyboardArrows" : "KeyboardWASD", P(input, "currentControlScheme"));
+            Assert.AreEqual("Player", P(P(input, "currentActionMap"), "name"));
+            Assert.IsNotNull(C(player, "ThirdPersonPlayerController"));
+            var animator = player.GetComponent<Animator>();
+            Assert.AreSame(baseController, animator.runtimeAnimatorController);
+
+            var slot = C(player, "TA.AdaptiveAnimation.CharacterModelSlot");
+            Assert.AreEqual(isSecond ? "Kucing" : "Rubah_P1", ((GameObject)F(slot, "appliedModel")).name);
+            string helmetName = (string)F(slot, "headgearMeshName");
+            var appearance = (GameObject)F(slot, "generatedVisuals");
+            Assert.AreSame(animator, F(C(appearance, "TA.AdaptiveAnimation.CharacterModelAnimatorMirror"), "sourceAnimator"));
+            var skins = appearance.GetComponentsInChildren<SkinnedMeshRenderer>();
+            var helmet = skins.Single(r => r.name == helmetName);
+            Assert.IsTrue(helmet.enabled);
+            Assert.IsNotNull(helmet.sharedMesh);
+            if (isSecond)
+            {
+                var eyes = skins.Single(r => r.name == "Kucing Rig | Mata");
+                Assert.IsTrue(eyes.enabled);
+                CollectionAssert.AreEquivalent(new[] { "Kucing_Sclera", "Kucing_Iris", "Kucing_Pupil" },
+                    eyes.sharedMaterials.Select(material => material.name));
+                Assert.IsTrue(eyes.sharedMaterials.All(material => material.GetFloat("_Cull") == 0f),
+                    "The cat must inherit its two-sided eye materials from the imported model");
+            }
         }
+
+        var badak = CheckLevelSurvivors();
+        var start = badak.transform.position;
+        float deadline = Time.time + 8f;
+        while (Vector3.ProjectOnPlane(badak.transform.position - start, Vector3.up).sqrMagnitude < .25f * .25f &&
+               Time.time < deadline)
+            yield return null;
+        Assert.That(Vector3.ProjectOnPlane(badak.transform.position - start, Vector3.up).magnitude,
+            Is.GreaterThanOrEqualTo(.25f), "Badak must move on the authored NavMesh");
+    }
+
+    static Behaviour CheckLevelSurvivors()
+    {
+        var victims = UnityEngine.Object.FindObjectsOfType(T("VictimAI")).Cast<Behaviour>().ToArray();
+        Assert.AreEqual(4, victims.Length);
+        var manager = UnityEngine.Object.FindObjectOfType(T("GameManager"));
+        CollectionAssert.AreEquivalent(victims, (IList)F(manager, "activeVictims"));
+
+        foreach (var victim in victims) Assert.IsTrue(victim.isActiveAndEnabled, victim.name);
+        CollectionAssert.AreEquivalent(new[] { "TupaiSurvivor", "TupaiSurvivor", "TupaiSurvivor", "BadakSurvivor" },
+            victims.Select(victim => victim.GetComponentInChildren<Animator>().runtimeAnimatorController.name));
+        var badak = victims.Single(victim => victim.name == "Badak - Survivor");
+        var agent = badak.GetComponent<UnityEngine.AI.NavMeshAgent>();
+        Assert.IsTrue(agent && agent.enabled && agent.isOnNavMesh, "Badak must bind to the interior NavMesh");
+        var animator = badak.GetComponentInChildren<Animator>();
+        CollectionAssert.AreEquivalent(new[] { "Idle", "Jalan Santai", "Lari Panik", "Sesak lalu Pingsan", "Sadar Kembali" },
+            animator.runtimeAnimatorController.animationClips.Select(clip => clip.name));
+
+        var camera = Camera.main;
+        Assert.NotNull(camera, "The shared gameplay camera must render the initial view for both players");
+        const float margin = .04f;
+        var capsule = badak.GetComponent<CapsuleCollider>();
+        Vector3 head = capsule.bounds.center + Vector3.up * (capsule.bounds.extents.y * .78f);
+        Vector3 viewport = camera.WorldToViewportPoint(head);
+        Assert.Greater(viewport.z, camera.nearClipPlane, "Badak camera depth");
+        Assert.That(viewport.x, Is.InRange(margin, 1f - margin), "Badak horizontal viewport position");
+        Assert.That(viewport.y, Is.InRange(margin, 1f - margin), "Badak vertical viewport position");
+        return badak;
     }
 
     [UnityTest]
@@ -304,6 +367,35 @@ public class GameloopMigrationTests
     }
 
     [UnityTest]
+    public IEnumerator DestinationHoseMatchesIjunCarrySettings()
+    {
+        EditorSceneManager.OpenScene(Scene);
+        yield return new EnterPlayMode();
+        HoseCheck("ResetKeyboard"); yield return Wait(.3f);
+        var hose=C(GameObject.Find("HoseNozzle"),"TA.AdaptiveAnimation.CooperativeFireHose");
+        Assert.That((float)F(hose,"handHeight"),Is.EqualTo(.6f).Within(.0001f));
+        Assert.That((float)F(hose,"handForward"),Is.EqualTo(.17f).Within(.0001f));
+        Assert.That((float)F(hose,"movementSpeed"),Is.EqualTo(1.6f).Within(.0001f));
+        PickUpHose();yield return Wait(1.5f);
+        Assert.IsTrue((bool)P(hose,"ReadyToSpray"));
+        var players=new[]{GameObject.Find("Player1"),GameObject.Find("Player2")};
+        var before=players.Select(p=>p.transform.position).ToArray();
+        foreach(var player in players)HoseCheck("CheckMovingContacts",player);
+        Keys("W","UpArrow");yield return Wait(.6f);
+        for(int i=0;i<players.Length;i++)
+        {
+            Assert.Greater(Vector3.ProjectOnPlane(players[i].transform.position-before[i],Vector3.up).magnitude,.1f,players[i].name+" must move while holding the hose");
+            HoseCheck("CheckMovingContacts",players[i]);
+        }
+        Keys();yield return Wait(.6f);
+        foreach(var player in players)HoseCheck("CheckMovingContacts",player);
+        typeof(GameloopCarryMotionTests).GetMethod("CaptureTable",BindingFlags.Static|BindingFlags.NonPublic)
+            .Invoke(null,new object[]{"Logs/CodexVerification/Hose-Demo-aligned.png",players[0].transform.position+Vector3.up*.4f,true});
+        Call(C(players[0],"HPlayer.InteractionController"),"ReleaseHeldObject");
+        Assert.IsNull(P(C(players[1],"HPlayer.InteractionController"),"HeldObject"));
+    }
+
+    [UnityTest]
     public IEnumerator DestinationHoseMaintainsVisibleContactsAndClearance()
     {
         EditorSceneManager.OpenScene(Scene);
@@ -383,13 +475,26 @@ public class GameloopMigrationTests
         Assert.IsTrue((bool)P(a, "IsPickingUp"), "Grab must start pickup animation");
         for (float until = Time.time + 4f; (bool)P(a, "IsPickingUp") && Time.time < until;) yield return null;
         Assert.AreSame(C(front, "TA.AdaptiveAnimation.CooperativeHoseGrip"), P(a, "HeldObject"));
-        Position(p2, (Vector3)Call(hose, "RearStance"), Quaternion.identity);
-        yield return Wait(.4f);
-        Keys("RightCtrl"); yield return Wait(.08f); Keys();
         var b = C(p2, "HPlayer.InteractionController");
-        Assert.IsTrue((bool)P(b, "IsPickingUp"));
+        var rear = GameObject.Find("Hose_RearGrip");
+        var rearGrip = C(rear, "TA.AdaptiveAnimation.CooperativeHoseGrip");
+        var rearTrigger = rear.GetComponent<BoxCollider>();
+        var handTrigger = (BoxCollider)F(b, "handTrigger");
+        // The unheld grip follows the cable, so aim the grab trigger at its live position.
+        yield return Wait(.4f);
+        for (float until = Time.time + .8f; !ReferenceEquals(P(b, "SelectedObject"), rearGrip) && Time.time < until;)
+        {
+            Vector3 handOffset = handTrigger.transform.TransformPoint(handTrigger.center) - p2.transform.position;
+            Vector3 stance = rearTrigger.bounds.center - handOffset;
+            stance.y = .35f;
+            Position(p2, stance, Quaternion.identity);
+            yield return Wait(.08f);
+        }
+        Assert.AreSame(rearGrip, P(b, "SelectedObject"), "Player 2 must be within grab reach of the live rear grip");
+        Keys("RightCtrl"); yield return Wait(.08f); Keys();
+        Assert.IsTrue((bool)P(b, "IsPickingUp"), "Player 2 Grab must start the rear pickup animation");
         for (float until = Time.time + 4f; (bool)P(b, "IsPickingUp") && Time.time < until;) yield return null;
-        Assert.AreSame(C(GameObject.Find("Hose_RearGrip"), "TA.AdaptiveAnimation.CooperativeHoseGrip"), P(b, "HeldObject"));
+        Assert.AreSame(rearGrip, P(b, "HeldObject"));
         yield return Wait(.8f);
         Assert.IsTrue((bool)P(hose, "ReadyToSpray"));
     }
@@ -539,8 +644,20 @@ public class GameloopMigrationTests
         CheckPropSurface(p1, table, surfaceIssues); CheckPropSurface(p2, table, surfaceIssues);
         CooperativeHoseTests.Capture("Temp/Gameloop-Table-Carry.png", (p1.transform.position + p2.transform.position) * .5f + Vector3.up * .4f);
         Call(a, "ReleaseHeldObject"); yield return Wait(1f);
+        Assert.AreSame(team, P(b, "HeldObject"), "The remaining player must still hold the table");
+        Position(p1, p1.transform.position + p1.transform.right * 4f, p1.transform.rotation);
+        var support = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        support.transform.localScale = new Vector3(8f, .2f, 8f);
+        support.transform.position = new Vector3(table.transform.position.x, -.1f, table.transform.position.z);
+        Physics.SyncTransforms();
+        Call(b, "BeginPlaceDown");
+        Assert.IsTrue((bool)P(b, "IsPlacingDown"), "The remaining player can place the table on the fixture floor");
+        for (float until = Time.time + 5f; (bool)P(b, "IsPickingUp") && Time.time < until;) yield return null;
+        yield return Wait(1f);
         Assert.IsNull(P(b, "HeldObject"));
-        Assert.IsFalse(table.GetComponent<Rigidbody>().isKinematic);
+        var pushable = C(table, "TA.AdaptiveAnimation.ScenePropPushable");
+        Assert.AreEqual(!(bool)P(pushable, "CanBePushed"), table.GetComponent<Rigidbody>().isKinematic,
+            "Settled heavy furniture stays fixed; pushable props remain dynamic");
         foreach (var player in new[] { p1, p2 })
             Assert.Less(Mathf.Abs((float)F(player.GetComponentInChildren(T("TA.AdaptiveAnimation.HeldObjectBodyLeanController")), "currentStylizedAngle")), .1f);
         Assert.IsEmpty(surfaceIssues, "Contact targets must also match the visible prop surface");

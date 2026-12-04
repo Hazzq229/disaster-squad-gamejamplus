@@ -17,6 +17,14 @@ namespace TA.AdaptiveAnimation
 
         private struct Triangle { public Vector3 a, b, c; }
 
+        public void ConfigureSingleContacts(Vector3 worldA, Vector3 worldB)
+        {
+            if (cooperative) return;
+            backA = transform.InverseTransformPoint(worldA);
+            backB = transform.InverseTransformPoint(worldB);
+            gripY = SingleGripCenter.y - shape.center.y;
+        }
+
         public void Configure(BoxCollider collider, float height, bool twoPlayers, bool fitVisibleSurface = false)
         {
             shape = collider; gripY = height; cooperative = twoPlayers;

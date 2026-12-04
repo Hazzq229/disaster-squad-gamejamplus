@@ -24,10 +24,23 @@ namespace TA.AdaptiveAnimation
             public TwoBoneIKConstraint constraint;
             public Rig rig;
             public Transform root, mid, tip;
+            public Vector3 restMid, restTip;
+        }
+
+        private struct LegBones
+        {
+            public Transform thigh, shin, ankle;
         }
 
         private RetargetedLimb[] limbs;
+        private LegBones leftLeg, rightLeg;
+        private Transform chest;
+        private Vector3 standingVisualPosition;
+        private bool loweringStanceApplied;
+        private FreeWalkFootContacts walkFeet;
         private Animator cachedAnimator;
+        private HeldObjectGripController gripController;
+        private bool armsExtended;
         private float carryStrideYaw;
 
         private void OnEnable()
@@ -36,8 +49,30 @@ namespace TA.AdaptiveAnimation
             carryStrideYaw = 0f;
         }
 
+        private void OnDisable()
+        {
+            RestoreLoweringStance();
+            RestoreArmLengths();
+            walkFeet?.Reset();
+        }
+
+        private void RestoreArmLengths()
+        {
+            if (!armsExtended || limbs == null) return;
+            foreach (var limb in limbs)
+            {
+                if (limb.mid) limb.mid.localPosition = limb.restMid;
+                if (limb.tip) limb.tip.localPosition = limb.restTip;
+            }
+            armsExtended = false;
+        }
+
         public void Configure(Animator source, Transform sourceSkeletonRoot, Transform replacementSkeletonRoot)
         {
+            RestoreLoweringStance();
+            RestoreArmLengths();
+            walkFeet?.Reset();
+            walkFeet = null;
             sourceAnimator = source;
             limbs = null;
             if (!sourceSkeletonRoot || !replacementSkeletonRoot)
@@ -69,23 +104,39 @@ namespace TA.AdaptiveAnimation
 
         void LateUpdate()
         {
+            RestoreLoweringStance();
+            RestoreArmLengths();
             if (bonePairs == null || bonePairs.Length == 0) return;
 
+            var mover = sourceAnimator ? sourceAnimator.GetComponent<ThirdPersonPlayerController>() : null;
+            Vector2 lean = mover ? mover.WalkBodyLean : Vector2.zero;
             for (var i = 0; i < bonePairs.Length; i++)
             {
                 var pair = bonePairs[i];
                 if (pair.source && pair.target)
                 {
                     pair.target.localRotation = pair.source.localRotation;
+                    if (lean.sqrMagnitude > .0001f && pair.target.name == "spine.003")
+                    {
+                        pair.target.rotation = Quaternion.AngleAxis(lean.y, mover.transform.forward) *
+                            Quaternion.AngleAxis(lean.x, mover.transform.right) * pair.target.rotation;
+                    }
                 }
             }
 
-            ApplyCarryStrideDirection();
+            ApplyCarryStrideDirection(mover);
+            if (Application.isPlaying && mover && mover.FreeWalkFloorOffset > 0f && sourceAnimator.isActiveAndEnabled)
+            {
+                if (walkFeet == null) walkFeet = new FreeWalkFootContacts(transform, bonePairs);
+                walkFeet.Apply(mover, sourceAnimator);
+            }
+            else walkFeet?.Reset();
 
             // Copying rotations alone cannot preserve world-space contacts on a model with
             // different rest proportions. Resolve the same active IK targets on its own bones.
             if (limbs == null || cachedAnimator != sourceAnimator) CacheLimbs();
             if (!sourceAnimator || !sourceAnimator.isActiveAndEnabled) return;
+            if (gripController) ApplyLoweringStance(gripController.LowOverheadSupportWeight);
             foreach (var limb in limbs)
             {
                 if (!limb.constraint || !limb.constraint.isActiveAndEnabled ||
@@ -100,16 +151,59 @@ namespace TA.AdaptiveAnimation
                 if (influence <= 0f) continue;
                 float positionWeight = influence * data.targetPositionWeight;
                 if (positionWeight > 0f)
-                    SolveContact(limb, Vector3.Lerp(limb.tip.position, data.target.position, positionWeight),
-                        data.hint, data.hintWeight * influence);
+                {
+                    var target = Vector3.Lerp(limb.tip.position, data.target.position, positionWeight);
+                    bool overhead = gripController && gripController.UsesOverheadSupport;
+                    Vector3 outward = Vector3.zero;
+                    if (overhead)
+                    {
+                        float length = Vector3.Distance(limb.root.position, limb.mid.position) +
+                                       Vector3.Distance(limb.mid.position, limb.tip.position);
+                        // Keep enough length for a soft elbow while the wrist supports the load.
+                        float stretch = Mathf.Max(1f, Vector3.Distance(limb.root.position, target) / Mathf.Max(.001f, length) * 1.055f);
+                        limb.mid.localPosition = limb.restMid * stretch;
+                        limb.tip.localPosition = limb.restTip * stretch;
+                        armsExtended = true;
+                        float side = Mathf.Sign(Vector3.Dot(limb.root.position - sourceAnimator.transform.position, sourceAnimator.transform.right));
+                        outward = sourceAnimator.transform.right * side + sourceAnimator.transform.forward * .65f;
+                    }
+                    SolveContact(limb.root, limb.mid, limb.tip, target, data.hint,
+                        overhead ? 0f : data.hintWeight * influence, outward);
+                }
                 limb.tip.rotation = Quaternion.Slerp(limb.tip.rotation, data.target.rotation,
                     influence * data.targetRotationWeight);
             }
         }
 
-        private void ApplyCarryStrideDirection()
+        private void RestoreLoweringStance()
         {
-            var mover = sourceAnimator ? sourceAnimator.GetComponent<ThirdPersonPlayerController>() : null;
+            if (!loweringStanceApplied) return;
+            transform.localPosition = standingVisualPosition;
+            loweringStanceApplied = false;
+        }
+
+        private void ApplyLoweringStance(float weight)
+        {
+            if (weight <= .001f || !leftLeg.ankle || !rightLeg.ankle ||
+                !leftLeg.thigh || !leftLeg.shin || !rightLeg.thigh || !rightLeg.shin) return;
+
+            // Let the legs take some of the reach as the support points approach the floor.
+            // Keep the visible ankle poses while the pelvis sinks.
+            var leftFoot = new Pose(leftLeg.ankle.position, leftLeg.ankle.rotation);
+            var rightFoot = new Pose(rightLeg.ankle.position, rightLeg.ankle.rotation);
+            var carrier = sourceAnimator.transform;
+            standingVisualPosition = transform.localPosition;
+            transform.position -= (Vector3.up * .17f + carrier.forward * .06f) * weight;
+            loweringStanceApplied = true;
+            SolveContact(leftLeg.thigh, leftLeg.shin, leftLeg.ankle, leftFoot.position, null, 0f, carrier.forward);
+            SolveContact(rightLeg.thigh, rightLeg.shin, rightLeg.ankle, rightFoot.position, null, 0f, carrier.forward);
+            leftLeg.ankle.rotation = leftFoot.rotation;
+            rightLeg.ankle.rotation = rightFoot.rotation;
+            if (chest) chest.rotation = Quaternion.AngleAxis(14f * weight, carrier.right) * chest.rotation;
+        }
+
+        private void ApplyCarryStrideDirection(ThirdPersonPlayerController mover)
+        {
             if (!mover || !mover.UsesCarryStrideDirection) { carryStrideYaw = 0f; return; }
             Vector3 velocity = mover.LocomotionVelocity;
             float yaw = 0f;
@@ -131,9 +225,26 @@ namespace TA.AdaptiveAnimation
         private void CacheLimbs()
         {
             cachedAnimator = sourceAnimator;
+            gripController = sourceAnimator ? sourceAnimator.GetComponentInChildren<HeldObjectGripController>() : null;
+            leftLeg = new LegBones();
+            rightLeg = new LegBones();
+            chest = null;
             var mapped = new Dictionary<Transform, Transform>();
             foreach (var pair in bonePairs)
-                if (pair.source && pair.target) mapped[pair.source] = pair.target;
+            {
+                if (!pair.source || !pair.target) continue;
+                mapped[pair.source] = pair.target;
+                switch (pair.target.name)
+                {
+                    case "thigh.L": leftLeg.thigh = pair.target; break;
+                    case "shin.L": leftLeg.shin = pair.target; break;
+                    case "foot.L": leftLeg.ankle = pair.target; break;
+                    case "thigh.R": rightLeg.thigh = pair.target; break;
+                    case "shin.R": rightLeg.shin = pair.target; break;
+                    case "foot.R": rightLeg.ankle = pair.target; break;
+                    case "spine.003": chest = pair.target; break;
+                }
+            }
             var found = new List<RetargetedLimb>();
             if (sourceAnimator)
                 foreach (var constraint in sourceAnimator.GetComponentsInChildren<TwoBoneIKConstraint>(true))
@@ -145,24 +256,27 @@ namespace TA.AdaptiveAnimation
                         !mapped.TryGetValue(data.tip, out var tip)) continue;
                     found.Add(new RetargetedLimb {
                         constraint = constraint, rig = constraint.GetComponentInParent<Rig>(),
-                        root = root, mid = mid, tip = tip
+                        root = root, mid = mid, tip = tip, restMid = mid.localPosition, restTip = tip.localPosition
                     });
                 }
             limbs = found.ToArray();
         }
 
-        private static void SolveContact(RetargetedLimb limb, Vector3 target, Transform hint, float hintWeight)
+        internal static void SolveContact(Transform root, Transform mid, Transform tip, Vector3 target,
+            Transform hint, float hintWeight, Vector3 preferredBend = default)
         {
-            Vector3 origin = limb.root.position;
-            float upper = Vector3.Distance(origin, limb.mid.position);
-            float lower = Vector3.Distance(limb.mid.position, limb.tip.position);
+            Vector3 origin = root.position;
+            float upper = Vector3.Distance(origin, mid.position);
+            float lower = Vector3.Distance(mid.position, tip.position);
             Vector3 delta = target - origin;
             float distance = delta.magnitude;
             if (upper < .0001f || lower < .0001f || distance < .0001f) return;
             Vector3 direction = delta / distance;
             float solvedDistance = Mathf.Clamp(distance, Mathf.Abs(upper - lower) + .00001f,
                 upper + lower - .00001f);
-            Vector3 bend = Vector3.ProjectOnPlane(limb.mid.position - origin, direction);
+            Vector3 bend = Vector3.ProjectOnPlane(mid.position - origin, direction);
+            if (preferredBend.sqrMagnitude > .001f)
+                bend = Vector3.ProjectOnPlane(preferredBend, direction);
             if (hint && hintWeight > 0f)
             {
                 Vector3 hinted = Vector3.ProjectOnPlane(hint.position - origin, direction);
@@ -174,19 +288,19 @@ namespace TA.AdaptiveAnimation
             float along = (upper * upper + solvedDistance * solvedDistance - lower * lower) / (2f * solvedDistance);
             float away = Mathf.Sqrt(Mathf.Max(0f, upper * upper - along * along));
             Vector3 elbow = origin + direction * along + bend.normalized * away;
-            limb.root.rotation = Quaternion.FromToRotation(limb.mid.position - origin, elbow - origin) * limb.root.rotation;
+            root.rotation = Quaternion.FromToRotation(mid.position - origin, elbow - origin) * root.rotation;
             Vector3 reachableTarget = origin + direction * solvedDistance;
-            limb.mid.rotation = Quaternion.FromToRotation(limb.tip.position - limb.mid.position,
-                reachableTarget - limb.mid.position) * limb.mid.rotation;
+            mid.rotation = Quaternion.FromToRotation(tip.position - mid.position,
+                reachableTarget - mid.position) * mid.rotation;
 
             // Imported armatures may have non-uniform rest transforms. A few rotation-only
             // refinements remove residual analytical error without editing lengths or scale.
-            for (int i = 0; i < 8 && (limb.tip.position - reachableTarget).sqrMagnitude > .000001f; i++)
+            for (int i = 0; i < 8 && (tip.position - reachableTarget).sqrMagnitude > .000001f; i++)
             {
-                limb.mid.rotation = Quaternion.FromToRotation(limb.tip.position - limb.mid.position,
-                    reachableTarget - limb.mid.position) * limb.mid.rotation;
-                limb.root.rotation = Quaternion.FromToRotation(limb.tip.position - limb.root.position,
-                    reachableTarget - limb.root.position) * limb.root.rotation;
+                mid.rotation = Quaternion.FromToRotation(tip.position - mid.position,
+                    reachableTarget - mid.position) * mid.rotation;
+                root.rotation = Quaternion.FromToRotation(tip.position - root.position,
+                    reachableTarget - root.position) * root.rotation;
             }
         }
     }
