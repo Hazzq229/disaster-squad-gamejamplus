@@ -91,6 +91,15 @@ namespace TA.AdaptiveAnimation
                 Vector3 world = primary.transform.TransformVector(axis); world.y = 0f;
                 if (world.sqrMagnitude > length) { length = world.sqrMagnitude; longestHorizontal = world; }
             }
+            var settings = visual.GetComponent<ScenePropCarrySettings>();
+            // Manual contacts can be on either end of an imported model. Keep
+            // the occupied volume beyond the hands, not behind them in the holder.
+            if (settings && !settings.RequiresTwoPlayers && settings.GripKind == ScenePropGripKind.ManualSingle)
+            {
+                Vector3 intoObject = bounds.center - (settings.ManualGripA + settings.ManualGripB) * .5f;
+                if (Vector3.Dot(longestHorizontal.normalized, intoObject) < -.01f)
+                    longestHorizontal = -longestHorizontal;
+            }
             var root = new GameObject("Carry_" + visual.name);
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, visual.gameObject.scene);
             root.transform.SetPositionAndRotation(bounds.center, Quaternion.LookRotation(longestHorizontal.normalized, Vector3.up));
@@ -110,7 +119,6 @@ namespace TA.AdaptiveAnimation
             root.transform.position = root.transform.TransformPoint(localBounds.center);
             Vector3 dimensions = localBounds.size;
             dimensions = Vector3.Max(dimensions, Vector3.one * .025f);
-            var settings = visual.GetComponent<ScenePropCarrySettings>();
             bool team = settings ? settings.RequiresTwoPlayers :
                 Mathf.Max(dimensions.x, dimensions.z) > playerHeight * .65f ||
                 (visual.name.ToLowerInvariant().Contains("bookshelf") && Mathf.Max(dimensions.x, dimensions.y, dimensions.z) > playerHeight * .5f);
@@ -142,7 +150,7 @@ namespace TA.AdaptiveAnimation
             var provider = root.AddComponent<ScenePropGripProvider>();
             provider.Configure(shape, gripY, team, surfaceGrip);
             if (!team && settings && settings.GripKind == ScenePropGripKind.ManualSingle)
-                provider.ConfigureSingleContacts(settings.ManualGripA, settings.ManualGripB);
+                provider.ConfigureSingleContacts(settings.ManualGripA, settings.ManualGripB, settings.ManualCarryRotation);
             gripY = provider.GripHeight;
             Liftable liftable;
             if (team)
@@ -154,8 +162,13 @@ namespace TA.AdaptiveAnimation
             {
                 liftable = root.AddComponent<Liftable>();
                 var attachment = root.AddComponent<StableCarryAttachment>();
-                // The placeholder's short forearms need the near face slightly behind CarryAnchor.
-                attachment.ConfigureOffset(-provider.SingleGripCenter + Vector3.back * .08f);
+                // Defaults preserve the existing short-arm pose; authored manual
+                // contacts can use a different held orientation and contact height.
+                Vector3 contactOffset = settings && settings.GripKind == ScenePropGripKind.ManualSingle
+                    ? settings.ManualCarryContactOffset : Vector3.back * .08f;
+                Quaternion heldRotation = settings && settings.GripKind == ScenePropGripKind.ManualSingle
+                    ? settings.ManualCarryRotation : Quaternion.identity;
+                attachment.ConfigurePose(-(heldRotation * provider.SingleGripCenter) + contactOffset, heldRotation);
                 attachment.DynamicOnRelease = true;
                 root.AddComponent<CarryWeightMovement>().Configure(speedProfile);
             }

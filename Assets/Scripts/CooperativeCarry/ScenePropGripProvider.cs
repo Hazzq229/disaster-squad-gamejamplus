@@ -17,11 +17,13 @@ namespace TA.AdaptiveAnimation
 
         private struct Triangle { public Vector3 a, b, c; }
 
-        public void ConfigureSingleContacts(Vector3 worldA, Vector3 worldB)
+        public void ConfigureSingleContacts(Vector3 worldA, Vector3 worldB, Quaternion carryRotation)
         {
             if (cooperative) return;
             backA = transform.InverseTransformPoint(worldA);
             backB = transform.InverseTransformPoint(worldB);
+            if ((carryRotation * backA).x > (carryRotation * backB).x)
+            { var swap = backA; backA = backB; backB = swap; }
             gripY = SingleGripCenter.y - shape.center.y;
         }
 
