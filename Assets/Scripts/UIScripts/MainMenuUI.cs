@@ -2,11 +2,15 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.EventSystems;
 using TMPro;
 
 public class MainMenuUIManager : MonoBehaviour
 {
+    [Header("Intro Page")]
+    [SerializeField] private GameObject introPanel;
+
     [Header("Main Menu Panels")]
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject creditsPanel;
@@ -57,6 +61,7 @@ public class MainMenuUIManager : MonoBehaviour
     private int selectedCharacterIndexP2;
     private bool isPaused;
     private bool isGameplayScene;
+    private bool ignoreFirstIntroInputFrame;
 
     private void Awake()
     {
@@ -93,8 +98,16 @@ public class MainMenuUIManager : MonoBehaviour
         }
         else
         {
-            UpdateCharacterSelectionUI();
-            ShowMainMenu();
+            if (introPanel != null)
+            {
+                ShowIntroPage();
+                UpdateCharacterSelectionUI();
+            }
+            else
+            {
+                Debug.LogWarning("IntroPanel belum di-assign. Main Menu akan langsung ditampilkan.", this);
+                ShowMainMenu();
+            }
         }
     }
 
@@ -102,6 +115,22 @@ public class MainMenuUIManager : MonoBehaviour
     {
         if (!isGameplayScene)
         {
+            // Halaman intro akan berpindah ke Main Menu setelah tombol/key apa pun ditekan.
+            if (introPanel != null && introPanel.activeInHierarchy)
+            {
+                // Abaikan input pada frame pertama agar input yang memuat scene tidak langsung melewati intro.
+                if (ignoreFirstIntroInputFrame)
+                {
+                    ignoreFirstIntroInputFrame = false;
+                    return;
+                }
+
+                if (WasAnyButtonPressedThisFrame())
+                    ShowMainMenu();
+
+                return;
+            }
+
             if (selectCharacterPanel != null && selectCharacterPanel.activeSelf)
                 UpdateCharacterSelectionUI();
 
@@ -151,6 +180,38 @@ public class MainMenuUIManager : MonoBehaviour
         button.onClick.AddListener(action);
     }
 
+    // INTRO PAGE
+
+    private void ShowIntroPage()
+    {
+        SetPanel(introPanel, true);
+        SetPanel(mainMenuPanel, false);
+        SetPanel(creditsPanel, false);
+        SetPanel(creditsBackButton != null ? creditsBackButton.gameObject : null, false);
+        SetPanel(selectCharacterPanel, false);
+
+        ignoreFirstIntroInputFrame = true;
+
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    private static bool WasAnyButtonPressedThisFrame()
+    {
+        // Berlaku untuk keyboard, mouse, gamepad, dan perangkat input lain
+        // yang memiliki ButtonControl pada New Input System.
+        foreach (InputDevice device in InputSystem.devices)
+        {
+            foreach (InputControl control in device.allControls)
+            {
+                if (control is ButtonControl button && button.wasPressedThisFrame)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     // MAIN MENU
 
     public void ShowMainMenu()
@@ -160,8 +221,10 @@ public class MainMenuUIManager : MonoBehaviour
         else
             LocalCoopSession.Reset();
 
+        SetPanel(introPanel, false);
         SetPanel(mainMenuPanel, true);
         SetPanel(creditsPanel, false);
+        SetPanel(creditsBackButton != null ? creditsBackButton.gameObject : null, false);
         SetPanel(selectCharacterPanel, false);
         UpdateCharacterSelectionUI();
     }
@@ -171,16 +234,20 @@ public class MainMenuUIManager : MonoBehaviour
         if (localCoopJoinManager != null)
             localCoopJoinManager.CancelLobby();
 
+        SetPanel(introPanel, false);
         SetPanel(mainMenuPanel, false);
         SetPanel(creditsPanel, true);
+        SetPanel(creditsBackButton != null ? creditsBackButton.gameObject : null, true);
         SetPanel(selectCharacterPanel, false);
         EnsureMenuSelection();
     }
 
     public void ShowCharacterSelect()
     {
+        SetPanel(introPanel, false);
         SetPanel(mainMenuPanel, false);
         SetPanel(creditsPanel, false);
+        SetPanel(creditsBackButton != null ? creditsBackButton.gameObject : null, false);
         SetPanel(selectCharacterPanel, true);
 
         selectedCharacterIndexP1 = 0;
@@ -333,6 +400,13 @@ public class MainMenuUIManager : MonoBehaviour
         EventSystem eventSystem = EventSystem.current;
         if (isGameplayScene || eventSystem == null)
             return;
+
+        // Intro tidak memiliki tombol navigasi; kosongkan selection EventSystem.
+        if (introPanel != null && introPanel.activeInHierarchy)
+        {
+            eventSystem.SetSelectedGameObject(null);
+            return;
+        }
 
         GameObject panel = mainMenuPanel != null && mainMenuPanel.activeInHierarchy ? mainMenuPanel :
             creditsPanel != null && creditsPanel.activeInHierarchy ? creditsPanel :
