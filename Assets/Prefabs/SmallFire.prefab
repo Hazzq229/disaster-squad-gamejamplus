@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3489291140044297626
 Transform:
   m_ObjectHideFlags: 0
@@ -4899,7 +4899,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ignitionRate: 3
-  burningRate: 10
   currentIntensity: 1
   regenDelay: 1.2
   regenRate: 0.1
