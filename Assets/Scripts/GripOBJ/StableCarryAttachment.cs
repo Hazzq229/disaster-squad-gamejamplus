@@ -13,6 +13,12 @@ namespace HInteractions
         [Tooltip("Posisi pusat objek relatif terhadap CarryAnchor. Mulai dari nol.")]
         [SerializeField] private Vector3 localCarryOffset = Vector3.zero;
         public void ConfigureOffset(Vector3 offset) => localCarryOffset = offset;
+        private Quaternion configuredCarryRotation = Quaternion.identity;
+        public void ConfigurePose(Vector3 offset, Quaternion rotation)
+        {
+            localCarryOffset = offset;
+            configuredCarryRotation = rotation;
+        }
         public bool DynamicOnRelease { get; set; }
         private Transform torsoBone, pelvisBone, headBone, headEnd;
 
@@ -157,7 +163,7 @@ namespace HInteractions
             owner = holder;
             CacheAnatomy();
             anchor = carryAnchor;
-            carryRotation = Quaternion.Euler(rotationOffset);
+            carryRotation = Quaternion.Euler(rotationOffset) * configuredCarryRotation;
             if (!body.isKinematic)
             {
                 SetVelocity(Vector3.zero);
@@ -246,7 +252,8 @@ namespace HInteractions
             if (survivorGrip) ApplySurvivorPose();
             if (TryGetComponent<BoxCollider>(out var box) && box.size.y * transform.lossyScale.y > 1f)
             {
-                var grips = GetComponent<BoxGripProvider>();
+                GripPointProvider grips = GetComponent<BoxGripProvider>();
+                if (!grips) grips = GetComponent<ScenePropGripProvider>();
                 Vector3 beforeA = Vector3.zero, beforeB = Vector3.zero;
                 bool hasGrip = grips && grips.TryGetGripPoints(out beforeA, out beforeB);
                 Vector3 pivot = hasGrip ? (beforeA + beforeB) * .5f : transform.position;

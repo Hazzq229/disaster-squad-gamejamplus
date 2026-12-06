@@ -1928,8 +1928,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.003116186, y: -0.0020639892, z: 0.0076487986}
-  manualGripB: {x: 0.003115947, y: 0.0021129185, z: 0.0076487986}
+  manualGripA: {x: -0.004223495, y: -0.0020640115, z: 0.006200059}
+  manualGripB: {x: -0.0042256257, y: 0.002112889, z: 0.0062000584}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &22968337
 GameObject:
@@ -2084,6 +2086,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &24634970
 PrefabInstance:
@@ -2601,6 +2605,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &41032199
 PrefabInstance:
@@ -2871,6 +2877,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: 0.0006779098, y: -0.0009819793, z: 0.002999997}
   manualGripB: {x: -0.00029212952, y: -0.003000002, z: 0.002999997}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &45032099
 GameObject:
@@ -3108,6 +3116,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &48103276
 PrefabInstance:
@@ -4203,6 +4213,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: 0.00067249296, y: -0.00049578666, z: 0.0029999996}
   manualGripB: {x: -0.0002930832, y: -0.003000002, z: 0.0029999996}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &65502691
 PrefabInstance:
@@ -4758,6 +4770,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &77818685
 PrefabInstance:
@@ -4880,6 +4894,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &77895212
 PrefabInstance:
@@ -5912,6 +5928,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &95469962
 PrefabInstance:
@@ -6261,6 +6279,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &99597683
 PrefabInstance:
@@ -6532,6 +6552,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.007968365, y: -0.0059776846, z: 0.00047542242}
   manualGripB: {x: -0.007968223, y: 0.0059778746, z: 0.00047542204}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &105111824
 GameObject:
@@ -6848,8 +6870,10 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: -0.000023019425, y: -0.0011731423, z: 0.0029460436}
-  manualGripB: {x: 0.00018723044, y: 0.0012176348, z: 0.002932085}
+  manualGripA: {x: -0.0024267822, y: -0.0011859575, z: 0.0035625324}
+  manualGripB: {x: -0.002428003, y: 0.0012140309, z: 0.0035625335}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 273.64874, y: 354.64066, z: 0.31299514}
   pushMode: 2
 --- !u!1001 &116659077
 PrefabInstance:
@@ -7179,6 +7203,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.007968318, y: -0.005977732, z: 0.00047541055}
   manualGripB: {x: -0.00796827, y: 0.005977827, z: 0.00047541017}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &119271279
 PrefabInstance:
@@ -7448,6 +7474,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.00471447, y: -0.0015999856, z: 0.0007614483}
   manualGripB: {x: -0.004714457, y: 0.0016000364, z: 0.00076144555}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &129186498
 PrefabInstance:
@@ -7630,6 +7658,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &140136739
 PrefabInstance:
@@ -7732,6 +7762,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &141084623
 PrefabInstance:
@@ -8291,6 +8323,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &154123367
 PrefabInstance:
@@ -8703,6 +8737,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0011728102, y: -0.0031450614, z: 0.007570829}
   manualGripB: {x: -0.0011728102, y: 0.0031451834, z: 0.00757083}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &164266643
 PrefabInstance:
@@ -8982,6 +9018,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0017948675, y: -0.0012000087, z: 0.0028221528}
   manualGripB: {x: -0.0017912816, y: 0.001199989, z: 0.0028221535}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &169848273
 PrefabInstance:
@@ -9320,6 +9358,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &173064926
 PrefabInstance:
@@ -9422,6 +9462,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498234, y: -0.0011896228, z: 0.0017412754}
   manualGripB: {x: -0.0014498234, y: 0.0011896227, z: 0.0017412758}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &173242173 stripped
 Transform:
@@ -9581,6 +9623,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &181848791
 PrefabInstance:
@@ -9686,8 +9730,10 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: -0.00002302859, y: -0.0011731748, z: 0.0029460392}
-  manualGripB: {x: 0.00018721093, y: 0.0012175923, z: 0.0029320929}
+  manualGripA: {x: -0.0024267822, y: -0.0011859575, z: 0.0035625324}
+  manualGripB: {x: -0.002428003, y: 0.0012140309, z: 0.0035625335}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 273.64868, y: 354.64075, z: 0.3130692}
   pushMode: 2
 --- !u!1001 &182559932
 PrefabInstance:
@@ -9790,6 +9836,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &184486939
 PrefabInstance:
@@ -9981,6 +10029,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498284, y: -0.00072576816, z: 0.0017412732}
   manualGripB: {x: -0.0014498284, y: 0.0007257822, z: 0.0017412729}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &189671371
 PrefabInstance:
@@ -10340,6 +10390,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &194500727
 PrefabInstance:
@@ -10516,6 +10568,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &197478432
 PrefabInstance:
@@ -10712,6 +10766,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &206135897
 PrefabInstance:
@@ -11136,6 +11192,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &212983977
 PrefabInstance:
@@ -12775,6 +12833,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &247404019
 PrefabInstance:
@@ -13481,6 +13541,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &261949958
 GameObject:
@@ -13616,6 +13678,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &263686878
 PrefabInstance:
@@ -13728,6 +13792,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &263810498
 PrefabInstance:
@@ -13998,6 +14064,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &267235539 stripped
 Transform:
@@ -15095,6 +15163,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &298176000 stripped
 Transform:
@@ -15774,6 +15844,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &314196238
 PrefabInstance:
@@ -16235,6 +16307,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &323343689
 PrefabInstance:
@@ -16357,6 +16431,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &323945078
 PrefabInstance:
@@ -16894,6 +16970,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &335493276
 PrefabInstance:
@@ -17397,6 +17475,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &343944321
 PrefabInstance:
@@ -17993,6 +18073,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &356719903
 PrefabInstance:
@@ -19118,6 +19200,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &372173068
 PrefabInstance:
@@ -19329,6 +19413,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &378339197
 PrefabInstance:
@@ -19431,6 +19517,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &380057827
 GameObject:
@@ -19783,6 +19871,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &384810825 stripped
 Transform:
@@ -19965,6 +20055,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &385987237 stripped
 Transform:
@@ -20073,6 +20165,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.003, y: -0.00050016784, z: -0.0020000003}
   manualGripB: {x: -0.003, y: 0.00050016784, z: -0.0015515701}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &387523197
 PrefabInstance:
@@ -20317,6 +20411,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.004514885, y: -0.0021089101, z: -0.0033072573}
   manualGripB: {x: -0.0045148516, y: 0.0021090119, z: -0.0033072548}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &396123895
 PrefabInstance:
@@ -20439,6 +20535,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &396453014
 PrefabInstance:
@@ -20613,8 +20711,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161855, y: -0.0020639969, z: 0.0076487395}
-  manualGripB: {x: 0.0031159483, y: 0.0021128957, z: 0.0076487353}
+  manualGripA: {x: -0.0042234915, y: -0.0020640132, z: 0.006199998}
+  manualGripB: {x: -0.00422562, y: 0.002112873, z: 0.006199998}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &397589435
 PrefabInstance:
@@ -21178,6 +21278,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &409412586
 GameObject:
@@ -21855,8 +21957,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161942, y: -0.0020639903, z: 0.0076487735}
-  manualGripB: {x: 0.003115952, y: 0.002112901, z: 0.0076487735}
+  manualGripA: {x: -0.004223492, y: -0.002063995, z: 0.006200034}
+  manualGripB: {x: -0.0042256257, y: 0.002112889, z: 0.0062000332}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &425833773
 PrefabInstance:
@@ -21974,6 +22078,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &427379831
 PrefabInstance:
@@ -22466,6 +22572,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &431083896
 GameObject:
@@ -22719,6 +22827,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &441920737
 PrefabInstance:
@@ -24421,6 +24531,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &477767881
 PrefabInstance:
@@ -25953,6 +26065,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &499969105
 PrefabInstance:
@@ -26075,6 +26189,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &505641354
 PrefabInstance:
@@ -26256,6 +26372,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &508173635
 PrefabInstance:
@@ -26911,6 +27029,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &520674466
 PrefabInstance:
@@ -28689,6 +28809,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &545638435
 PrefabInstance:
@@ -28944,6 +29066,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: 0.008876564, y: -0.014105509, z: 0.0067738327}
   manualGripB: {x: -0.0040576938, y: -0.014105509, z: 0.016547015}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &552681599
 PrefabInstance:
@@ -29135,6 +29259,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0011727607, y: -0.0031450368, z: 0.007570878}
   manualGripB: {x: -0.0011727607, y: 0.003145233, z: 0.0075708795}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &557743741
 PrefabInstance:
@@ -29311,6 +29437,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &565804347
 PrefabInstance:
@@ -29993,6 +30121,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.007968413, y: -0.005977661, z: 0.00047542836}
   manualGripB: {x: -0.007968175, y: 0.0059778984, z: 0.00047543985}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &590916520
 PrefabInstance:
@@ -30529,6 +30659,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &593468898
 PrefabInstance:
@@ -31826,6 +31958,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &615150016
 PrefabInstance:
@@ -33611,6 +33745,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &655326981
 GameObject:
@@ -35039,8 +35175,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161844, y: -0.0020639976, z: 0.0076487903}
-  manualGripB: {x: 0.003115952, y: 0.002112901, z: 0.0076487903}
+  manualGripA: {x: -0.004223495, y: -0.0020640115, z: 0.006200053}
+  manualGripB: {x: -0.0042256187, y: 0.0021128792, z: 0.006200052}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &677315570
 GameObject:
@@ -35200,6 +35338,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.119999886, y: 0.2822163, z: -0.18494892}
   manualGripB: {x: 0.119999886, y: 0.2822163, z: -0.1844778}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &680392278
 PrefabInstance:
@@ -36224,6 +36364,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &697307420
 PrefabInstance:
@@ -36420,6 +36562,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &701370996
 PrefabInstance:
@@ -36935,6 +37079,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &705335852
 PrefabInstance:
@@ -37057,6 +37203,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &705705298
 PrefabInstance:
@@ -38387,6 +38535,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &733858623
 PrefabInstance:
@@ -40675,6 +40825,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &768134773
 PrefabInstance:
@@ -41278,6 +41430,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &788440923
 PrefabInstance:
@@ -41738,6 +41892,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &800406356
 PrefabInstance:
@@ -41840,6 +41996,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0017948722, y: -0.0011999991, z: 0.0028221589}
   manualGripB: {x: -0.0017912769, y: 0.0011999985, z: 0.0028221596}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &800671188
 PrefabInstance:
@@ -42878,6 +43036,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &812745327
 PrefabInstance:
@@ -43054,6 +43214,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &817108861 stripped
 Transform:
@@ -43557,6 +43719,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &831368264 stripped
 Transform:
@@ -45268,6 +45432,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &865002053
 PrefabInstance:
@@ -45565,6 +45731,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.00148, y: -0.00070823665, z: 0.00519124}
   manualGripB: {x: -0.00032905102, y: 0.00073176384, z: 0.00519124}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &873903019
 PrefabInstance:
@@ -46110,6 +46278,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &885863038 stripped
 Transform:
@@ -47318,6 +47488,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &912335181
 PrefabInstance:
@@ -48236,6 +48408,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.119999886, y: 0.2822163, z: -0.18494892}
   manualGripB: {x: 0.119999886, y: 0.2822163, z: -0.18447733}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &932949353
 PrefabInstance:
@@ -48785,6 +48959,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &958304438
 GameObject:
@@ -49106,6 +49282,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &962866874
 PrefabInstance:
@@ -50115,6 +50293,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.03826523, y: 0.16593456, z: 0.08253622}
   manualGripB: {x: -0.03538418, y: 0.1659348, z: -0.13853979}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &992309320
 PrefabInstance:
@@ -51378,6 +51558,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1016316030
 PrefabInstance:
@@ -52227,6 +52409,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1037420303
 PrefabInstance:
@@ -52403,6 +52587,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1038629894
 PrefabInstance:
@@ -52747,6 +52933,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0011726615, y: -0.0031449376, z: 0.0075710267}
   manualGripB: {x: -0.0011726615, y: 0.003145233, z: 0.0075710285}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1043786810
 PrefabInstance:
@@ -54094,6 +54282,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1071534148
 PrefabInstance:
@@ -54369,6 +54559,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1079385308
 PrefabInstance:
@@ -55150,6 +55342,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1092421358
 PrefabInstance:
@@ -56079,6 +56273,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1107537023
 GameObject:
@@ -56295,8 +56491,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161837, y: -0.0020639503, z: 0.0076487395}
-  manualGripB: {x: 0.0031159532, y: 0.002112954, z: 0.0076487395}
+  manualGripA: {x: -0.0042234813, y: -0.0020639277, z: 0.0062000016}
+  manualGripB: {x: -0.0042256108, y: 0.0021129749, z: 0.0061999997}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1112181719
 PrefabInstance:
@@ -56528,6 +56726,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: 0.008876441, y: -0.014105509, z: 0.006773938}
   manualGripB: {x: -0.0040576113, y: -0.014105509, z: 0.01654699}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &1119690840 stripped
 Transform:
@@ -57654,6 +57854,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1159776208
 PrefabInstance:
@@ -58895,6 +59097,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1179019510
 GameObject:
@@ -59670,6 +59874,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1190496115
 PrefabInstance:
@@ -59846,6 +60052,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1194068266
 PrefabInstance:
@@ -60655,6 +60863,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.007968413, y: -0.005977637, z: 0.0004754521}
   manualGripB: {x: -0.007968033, y: 0.005978112, z: 0.00047545173}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1213555800
 PrefabInstance:
@@ -60910,6 +61120,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1215838961
 GameObject:
@@ -61279,6 +61491,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1223523729
 PrefabInstance:
@@ -62151,6 +62365,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1248598195
 PrefabInstance:
@@ -62996,6 +63212,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1265823965
 PrefabInstance:
@@ -63463,6 +63681,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &1277154957 stripped
 Transform:
@@ -63819,6 +64039,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: 0.008876387, y: -0.014105509, z: 0.0067738653}
   manualGripB: {x: -0.004057782, y: -0.014105509, z: 0.016547032}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1291948823
 PrefabInstance:
@@ -64199,6 +64421,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1299083470
 PrefabInstance:
@@ -64955,6 +65179,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1306339373
 PrefabInstance:
@@ -65398,6 +65624,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.23700142, y: 0.92328525, z: -0.7068033}
   manualGripB: {x: 0.24299812, y: 0.92328525, z: -0.70029545}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1315876636
 PrefabInstance:
@@ -65741,6 +65969,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498284, y: -0.000725771, z: 0.0017412696}
   manualGripB: {x: -0.0014498284, y: 0.00072579377, z: 0.00174127}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1329155861
 PrefabInstance:
@@ -65846,8 +66076,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161832, y: -0.0020640057, z: 0.007648819}
-  manualGripB: {x: 0.0031159439, y: 0.0021129025, z: 0.007648815}
+  manualGripA: {x: -0.004223489, y: -0.0020639794, z: 0.0062000775}
+  manualGripB: {x: -0.0042256275, y: 0.0021129232, z: 0.006200077}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1331072389
 PrefabInstance:
@@ -68819,8 +69051,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.003116191, y: -0.0020639217, z: 0.0076487777}
-  manualGripB: {x: 0.0031159366, y: 0.0021129649, z: 0.0076487777}
+  manualGripA: {x: -0.0042234836, y: -0.0020638949, z: 0.0062000356}
+  manualGripB: {x: -0.0042256173, y: 0.0021129812, z: 0.006200036}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1338993953
 PrefabInstance:
@@ -69375,8 +69609,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161886, y: -0.0020639803, z: 0.0076487395}
-  manualGripB: {x: 0.0031159497, y: 0.002112904, z: 0.0076487395}
+  manualGripA: {x: -0.0042234887, y: -0.0020639964, z: 0.006199998}
+  manualGripB: {x: -0.004225614, y: 0.0021129057, z: 0.0061999997}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1352647553
 PrefabInstance:
@@ -69563,6 +69799,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498227, y: -0.00072577683, z: 0.0017412746}
   manualGripB: {x: -0.0014498227, y: 0.0007257764, z: 0.001741275}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1356203214
 PrefabInstance:
@@ -70030,6 +70268,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: 0.0088766385, y: -0.014105509, z: 0.006773865}
   manualGripB: {x: -0.004057683, y: -0.014105509, z: 0.016547095}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1364288102
 PrefabInstance:
@@ -70595,6 +70835,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1369641253
 PrefabInstance:
@@ -71107,6 +71349,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1382304337
 PrefabInstance:
@@ -71434,8 +71678,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161823, y: -0.0020640064, z: 0.007648803}
-  manualGripB: {x: 0.0031159492, y: 0.002112904, z: 0.007648808}
+  manualGripA: {x: -0.0042234617, y: -0.002064023, z: 0.006200064}
+  manualGripB: {x: -0.004225613, y: 0.0021129139, z: 0.0062000644}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1385890284
 PrefabInstance:
@@ -71627,6 +71873,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.23700142, y: 0.923285, z: -0.7068033}
   manualGripB: {x: 0.24299908, y: 0.923285, z: -0.70029354}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1386845827
 PrefabInstance:
@@ -72128,8 +72376,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161855, y: -0.0020639969, z: 0.0076487353}
-  manualGripB: {x: 0.0031159467, y: 0.0021128876, z: 0.0076487353}
+  manualGripA: {x: -0.004223493, y: -0.0020640213, z: 0.006199998}
+  manualGripB: {x: -0.004225604, y: 0.0021128699, z: 0.006199998}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1403030200
 PrefabInstance:
@@ -72242,6 +72492,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498255, y: -0.000725771, z: 0.0017412739}
   manualGripB: {x: -0.0014498255, y: 0.0007257822, z: 0.0017412736}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1403522503
 GameObject:
@@ -72839,6 +73091,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1414470622
 PrefabInstance:
@@ -73187,6 +73441,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1430351319
 GameObject:
@@ -73423,6 +73679,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1436134541
 GameObject:
@@ -73750,6 +74008,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1442743250
 PrefabInstance:
@@ -74268,6 +74528,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1450787721
 PrefabInstance:
@@ -74380,6 +74642,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1451242788
 PrefabInstance:
@@ -74560,6 +74824,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1456057780
 PrefabInstance:
@@ -76012,6 +76278,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1484120610
 PrefabInstance:
@@ -76934,6 +77202,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1503042357
 PrefabInstance:
@@ -78681,6 +78951,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1539318840
 PrefabInstance:
@@ -79831,8 +80103,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0003037677, y: -0.0020639678, z: 0.0051052244}
-  manualGripB: {x: 0.00030376512, y: 0.0021129283, z: 0.0051040626}
+  manualGripA: {x: -0.004223495, y: -0.0020640115, z: 0.0062000607}
+  manualGripB: {x: -0.0042256257, y: 0.002112889, z: 0.0062000602}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 270, y: 0.0000068301883, z: 0}
   pushMode: 0
 --- !u!1001 &1561669608
 PrefabInstance:
@@ -80164,6 +80438,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1565509630
 PrefabInstance:
@@ -80569,6 +80845,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498257, y: -0.0011895943, z: 0.0017412695}
   manualGripB: {x: -0.0014498257, y: 0.0011896321, z: 0.0017412698}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &1570205827 stripped
 Transform:
@@ -81654,6 +81932,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1597327001
 PrefabInstance:
@@ -82007,6 +82287,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1602430102
 GameObject:
@@ -82351,6 +82633,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1604456304
 PrefabInstance:
@@ -82527,6 +82811,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1607578352
 PrefabInstance:
@@ -82629,6 +82915,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1611935047
 PrefabInstance:
@@ -83330,6 +83618,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!33 &1620837952 stripped
 MeshFilter:
@@ -83561,6 +83851,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1622651873
 GameObject:
@@ -84714,6 +85006,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1645567320
 PrefabInstance:
@@ -85531,6 +85825,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1680325105
 PrefabInstance:
@@ -85786,6 +86082,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.00148, y: -0.00070823665, z: 0.00519124}
   manualGripB: {x: -0.00032904148, y: 0.00073176384, z: 0.005191243}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1684751313
 PrefabInstance:
@@ -86059,8 +86357,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0017904523, y: -0.0011859626, z: 0.004395312}
-  manualGripB: {x: 0.0017904618, y: 0.0012140351, z: 0.004394474}
+  manualGripA: {x: -0.0024267822, y: -0.0011859575, z: 0.0035625324}
+  manualGripB: {x: -0.002428003, y: 0.0012140309, z: 0.0035625335}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &1689175061 stripped
 Transform:
@@ -86967,6 +87267,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1710953556
 PrefabInstance:
@@ -87089,6 +87391,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1713542738
 PrefabInstance:
@@ -87668,6 +87972,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1732622606
 PrefabInstance:
@@ -87770,6 +88076,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1736051057
 PrefabInstance:
@@ -88135,6 +88443,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1737706708
 PrefabInstance:
@@ -88520,6 +88830,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1747121356
 PrefabInstance:
@@ -89140,6 +89452,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1769267169
 PrefabInstance:
@@ -90960,8 +91274,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0017904618, y: -0.0011859483, z: 0.004395307}
-  manualGripB: {x: 0.0017904618, y: 0.0012140494, z: 0.0043944693}
+  manualGripA: {x: -0.0024267822, y: -0.0011859527, z: 0.0035625251}
+  manualGripB: {x: -0.002428003, y: 0.0012140452, z: 0.0035625263}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1818246032
 GameObject:
@@ -91341,6 +91657,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498234, y: -0.0011896134, z: 0.0017412719}
   manualGripB: {x: -0.0014498234, y: 0.0011896227, z: 0.0017412733}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1822322139
 PrefabInstance:
@@ -91896,6 +92214,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1832111704
 PrefabInstance:
@@ -92921,6 +93241,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1843853835
 PrefabInstance:
@@ -93999,6 +94321,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.00010000229, y: 0.00047527193, z: 0.008599982}
   manualGripB: {x: 0.00010000229, y: 0.00047523377, z: 0.009799981}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1870056060
 PrefabInstance:
@@ -94264,6 +94588,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1877211129
 PrefabInstance:
@@ -94366,6 +94692,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &1877974875
 GameObject:
@@ -94988,6 +95316,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1888730901
 PrefabInstance:
@@ -96362,6 +96692,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1906482022
 PrefabInstance:
@@ -96627,6 +96959,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: 0.0011041589, y: -0.0022475144, z: 0.0039655445}
   manualGripB: {x: -0.0012958403, y: -0.0028994828, z: 0.0039655445}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1909585258
 PrefabInstance:
@@ -97150,6 +97484,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: 0.001104164, y: -0.0022475058, z: 0.003965513}
   manualGripB: {x: -0.0012958526, y: -0.002899475, z: 0.003965513}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &1918621915 stripped
 Transform:
@@ -97515,6 +97851,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1924367378
 PrefabInstance:
@@ -97615,8 +97953,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: -0.000386786, y: -0.0011641834, z: 0.0026710075}
-  manualGripB: {x: 0.00019504731, y: 0.0011642402, z: 0.0026710029}
+  manualGripA: {x: 0.0023789494, y: 0.0012000242, z: 0.0071999803}
+  manualGripB: {x: 0.0023789494, y: -0.0011999933, z: 0.00719998}
+  manualCarryContactOffset: {x: 0, y: 0.005, z: 0.04}
+  manualCarryRotation: {x: 70, y: 0.00002496267, z: 14.030029}
   pushMode: 0
 --- !u!1001 &1927020282
 PrefabInstance:
@@ -98211,8 +98551,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161853, y: -0.002063958, z: 0.007648761}
-  manualGripB: {x: 0.0031159518, y: 0.0021129176, z: 0.007648765}
+  manualGripA: {x: -0.0042234743, y: -0.0020639787, z: 0.006200023}
+  manualGripB: {x: -0.0042256126, y: 0.0021129132, z: 0.0062000235}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1935338566
 PrefabInstance:
@@ -98404,6 +98746,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1937185283
 PrefabInstance:
@@ -98578,8 +98922,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0017905235, y: -0.0011859328, z: 0.0043948824}
-  manualGripB: {x: 0.00179039, y: 0.0012140649, z: 0.0043948805}
+  manualGripA: {x: -0.0024267721, y: -0.0011859324, z: 0.00356252}
+  manualGripB: {x: -0.0024280022, y: 0.0012140652, z: 0.0035625182}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &1940960736 stripped
 Transform:
@@ -99234,6 +99580,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0011726615, y: -0.0031449625, z: 0.007570946}
   manualGripB: {x: -0.0011726615, y: 0.0031453073, z: 0.00757096}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1947856598
 PrefabInstance:
@@ -99336,6 +99684,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.005002022, y: 0.43000025, z: -0.02376175}
   manualGripB: {x: 0.004998207, y: 0.4900003, z: -0.023762524}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1948713037
 PrefabInstance:
@@ -99531,6 +99881,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.004999995, y: 0, z: 0.001732254}
   manualGripB: {x: -0.004999995, y: 0, z: 0.008732224}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1952341388
 PrefabInstance:
@@ -99801,6 +100153,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1960915455
 PrefabInstance:
@@ -99903,6 +100257,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1961191732
 PrefabInstance:
@@ -100379,8 +100735,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0017904523, y: -0.0011859674, z: 0.0043953336}
-  manualGripB: {x: 0.0017904523, y: 0.0012140303, z: 0.0043944954}
+  manualGripA: {x: -0.0024267822, y: -0.0011859718, z: 0.0035625538}
+  manualGripB: {x: -0.002428003, y: 0.0012140262, z: 0.003562555}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1973216831
 PrefabInstance:
@@ -100493,6 +100851,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &1978028270
 PrefabInstance:
@@ -100984,6 +101344,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498234, y: -0.001189599, z: 0.0017412672}
   manualGripB: {x: -0.0014498234, y: 0.0011896275, z: 0.0017412662}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &1987689606 stripped
 Transform:
@@ -101574,8 +101936,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.001790457, y: -0.0011859435, z: 0.004395312}
-  manualGripB: {x: 0.0017904666, y: 0.001214059, z: 0.004394474}
+  manualGripA: {x: -0.002426768, y: -0.0011859431, z: 0.0035625275}
+  manualGripB: {x: -0.0024279982, y: 0.0012140548, z: 0.0035625286}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2003789969
 PrefabInstance:
@@ -101731,6 +102095,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &2003981620
 GameObject:
@@ -102182,6 +102548,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2006922728
 PrefabInstance:
@@ -102768,6 +103136,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2019208197
 PrefabInstance:
@@ -102959,6 +103329,8 @@ MonoBehaviour:
   gripKind: 2
   manualGripA: {x: -0.0014498284, y: -0.000725771, z: 0.0017412696}
   manualGripB: {x: -0.0014498284, y: 0.00072579377, z: 0.00174127}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &2021720169 stripped
 Transform:
@@ -103874,8 +104246,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161893, y: -0.0020639624, z: 0.0076487777}
-  manualGripB: {x: 0.0031159513, y: 0.002112928, z: 0.0076487777}
+  manualGripA: {x: -0.004223487, y: -0.0020639733, z: 0.0062000374}
+  manualGripB: {x: -0.0042256215, y: 0.002112935, z: 0.006200037}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2048626676
 PrefabInstance:
@@ -104055,8 +104429,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0017904427, y: -0.0011860197, z: 0.004395343}
-  manualGripB: {x: 0.0017904523, y: 0.001214016, z: 0.0043945047}
+  manualGripA: {x: -0.0024267822, y: -0.0011860052, z: 0.003562561}
+  manualGripB: {x: -0.002428003, y: 0.0012139928, z: 0.0035625622}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &2055347339
 GameObject:
@@ -105872,8 +106248,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0031161855, y: -0.0020639969, z: 0.0076487353}
-  manualGripB: {x: 0.0031159497, y: 0.002112904, z: 0.0076487353}
+  manualGripA: {x: -0.0042234873, y: -0.0020639882, z: 0.006199998}
+  manualGripB: {x: -0.0042256173, y: 0.0021128897, z: 0.0061999955}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1 &2073589084
 GameObject:
@@ -106527,6 +106905,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2086520693
 PrefabInstance:
@@ -106940,6 +107320,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2099538677
 PrefabInstance:
@@ -107662,8 +108044,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.0017905235, y: -0.001185928, z: 0.00439488}
-  manualGripB: {x: 0.00179039, y: 0.0012140697, z: 0.0043948805}
+  manualGripA: {x: -0.0024267721, y: -0.0011859277, z: 0.0035625177}
+  manualGripB: {x: -0.0024280022, y: 0.00121407, z: 0.0035625182}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2116563312
 PrefabInstance:
@@ -107766,6 +108150,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2119891396
 PrefabInstance:
@@ -108462,6 +108848,8 @@ MonoBehaviour:
   gripKind: 0
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!4 &2136607566 stripped
 Transform:
@@ -108570,6 +108958,8 @@ MonoBehaviour:
   gripKind: 1
   manualGripA: {x: 0, y: 0, z: 0}
   manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2139993378
 PrefabInstance:
@@ -108963,8 +109353,10 @@ MonoBehaviour:
   weightKg: 15
   requiresTwoPlayers: 0
   gripKind: 2
-  manualGripA: {x: 0.003116179, y: -0.0020639314, z: 0.007648819}
-  manualGripB: {x: 0.003115941, y: 0.0021129597, z: 0.007648819}
+  manualGripA: {x: -0.004223476, y: -0.0020639526, z: 0.006200081}
+  manualGripB: {x: -0.004225629, y: 0.0021129851, z: 0.0062000807}
+  manualCarryContactOffset: {x: 0, y: 0.05, z: 0}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 0
 --- !u!1001 &2144613976
 PrefabInstance:
