@@ -5545,6 +5545,10 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 2
 --- !u!1001 &116659077
 PrefabInstance:
@@ -7889,6 +7893,10 @@ MonoBehaviour:
   weightKg: 30
   requiresTwoPlayers: 0
   gripKind: 0
+  manualGripA: {x: 0, y: 0, z: 0}
+  manualGripB: {x: 0, y: 0, z: 0}
+  manualCarryContactOffset: {x: 0, y: 0, z: -0.08}
+  manualCarryRotation: {x: 0, y: 0, z: 0}
   pushMode: 2
 --- !u!1001 &182559932
 PrefabInstance:
