@@ -221,6 +221,16 @@ namespace HInteractions
             rotation = Quaternion.Slerp(ownerBody.rotation, rotation, fraction);
         }
 
+        // A step lifts the holder and its attached load together. Validate both
+        // volumes so carrying never permits stepping the survivor into a ceiling.
+        public float LimitStepHeight(float height)
+        {
+            if (!activeCarry || !ownerBody || owner.IsPlacingDown) return 0f;
+            Vector3 delta = Vector3.up * height;
+            return motionGuard.Limit(new[] { body.position + delta, ownerBody.position + delta },
+                new[] { body.rotation, ownerBody.rotation });
+        }
+
         private float LimitObjectPose(Vector3 position, Quaternion rotation)
         {
             return motionGuard == null || !ownerBody ? 1f : motionGuard.Limit(

@@ -173,18 +173,22 @@ namespace TA.AdaptiveAnimation
                 float distance = delta.magnitude;
                 if (distance < .000001f) continue;
                 Vector3 direction = delta / distance;
+                bool hasTrigger = false;
+                foreach (var trigger in state.triggers) hasTrigger |= Active(trigger);
                 // Badak and its two carriers have a single upright solid capsule.
                 // The hand/stance triggers should never catch on the doorway jamb.
-                if (sweepSolidCapsules && state.shapes.Length == 1 &&
-                    state.shapes[0].collider is CapsuleCollider capsule && capsule.direction == 1)
+                if ((sweepSolidCapsules || hasTrigger) && state.shapes.Length == 1 &&
+                    state.shapes[0].collider is CapsuleCollider capsule)
                 {
                     var shape = state.shapes[0];
                     if (!Active(capsule)) continue;
                     Vector3 scale = capsule.transform.lossyScale;
-                    float radius = capsule.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
-                    float halfSegment = Mathf.Max(0f, capsule.height * Mathf.Abs(scale.y) * .5f - radius);
+                    int axisIndex = capsule.direction;
+                    float radius = capsule.radius * Mathf.Max(Mathf.Abs(scale[(axisIndex + 1) % 3]), Mathf.Abs(scale[(axisIndex + 2) % 3]));
+                    float halfSegment = Mathf.Max(0f, capsule.height * Mathf.Abs(scale[axisIndex]) * .5f - radius);
                     Vector3 center = state.position + state.rotation * shape.localCenter;
-                    Vector3 axis = state.rotation * shape.localRotation * Vector3.up * halfSegment;
+                    Vector3 localAxis = axisIndex == 0 ? Vector3.right : axisIndex == 1 ? Vector3.up : Vector3.forward;
+                    Vector3 axis = state.rotation * shape.localRotation * localAxis * halfSegment;
                     foreach (var hit in Physics.CapsuleCastAll(center - axis, center + axis, radius,
                         direction, distance + Skin, ~0, QueryTriggerInteraction.Ignore))
                     {
@@ -199,8 +203,6 @@ namespace TA.AdaptiveAnimation
                 // target triggers. Box compounds can sweep their actual solids
                 // directly, without disabling the interaction volumes or changing
                 // the existing exact compound sweep for other collider types.
-                bool hasTrigger = false;
-                foreach (var trigger in state.triggers) hasTrigger |= Active(trigger);
                 if (state.boxOnly && hasTrigger)
                 {
                     foreach (var shape in state.shapes)
@@ -228,7 +230,8 @@ namespace TA.AdaptiveAnimation
                     if (Vector3.Dot(hit.normal, direction) >= -.01f) continue;
                     bool collidable = false;
                     foreach (var shape in state.shapes)
-                        if (Active(shape.collider) && !Ignore(shape.collider, hit.collider))
+                        if (Active(shape.collider) && !Ignore(shape.collider, hit.collider) &&
+                            !shape.initialDepths.ContainsKey(hit.collider))
                         { collidable = true; break; }
                     if (!collidable) continue;
                     fraction = Mathf.Min(fraction, Mathf.Max(0f, hit.distance - Skin) / distance);

@@ -243,6 +243,41 @@ public class GameloopPlacementTests
         }
     }
 
+    [TestCase(0f)]
+    [TestCase(55f)]
+    public void CapsuleCarryIgnoresSourceTriggersButKeepsSolidWalls(float tilt)
+    {
+        var item = new GameObject("CapsuleCarrySweepFixture");
+        BoxCollider floor = null, wall = null;
+        try
+        {
+            var body = item.AddComponent<Rigidbody>(); body.isKinematic = true;
+            var capsule = item.AddComponent<CapsuleCollider>(); capsule.radius = .2f; capsule.height = .8f;
+            var trigger = item.AddComponent<BoxCollider>(); trigger.size = Vector3.one * 2f; trigger.isTrigger = true;
+            Quaternion rotation = Quaternion.Euler(tilt, 0, 0);
+            Position(item, new Vector3(100, 20, 100), rotation);
+            wall = Box("ThinSolidWall", new Vector3(100.5f, 20, 100), new Vector3(.001f, 4, 4));
+            var guard = Activator.CreateInstance(T("TA.AdaptiveAnimation.CarryMotionGuard"), new object[] { new[] { body } });
+            Func<Vector3, float> fraction = delta => (float)Call(guard, "Limit", new[] { body.position + delta }, new[] { rotation });
+            Assert.That(fraction(Vector3.forward * .3f), Is.EqualTo(1f), "A trigger overlapping the side wall must not jam carry");
+            Assert.That(fraction(Vector3.right), Is.InRange(.28f, .301f), "The solid capsule still stops at a thin wall");
+            Physics.IgnoreCollision(capsule, wall);
+            Assert.That(fraction(Vector3.right), Is.EqualTo(1f), "Respect configured collision exclusions");
+            floor = Box("CapsuleSupport", new Vector3(100, capsule.bounds.min.y - .099f, 100), new Vector3(4, .2f, 4));
+            Physics.SyncTransforms();
+            Assert.That(fraction(Vector3.up * .1f), Is.EqualTo(1f), "Permit escape from a shallow support overlap");
+            Assert.That(fraction(Vector3.forward * .1f), Is.EqualTo(1f), "Permit tangential motion on the support");
+            Assert.Less(fraction(Vector3.down * .05f), .01f, "Still reject deeper penetration");
+            Assert.IsTrue(trigger.enabled && trigger.isTrigger);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(item);
+            if (floor) UnityEngine.Object.DestroyImmediate(floor.gameObject);
+            if (wall) UnityEngine.Object.DestroyImmediate(wall.gameObject);
+        }
+    }
+
     [UnityTest]
     public IEnumerator PlayerOneCanPutDownAngledCabinetInGameplay()
     {

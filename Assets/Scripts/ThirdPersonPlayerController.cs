@@ -193,6 +193,10 @@ public class ThirdPersonPlayerController : MonoBehaviour
         (!_interaction || (!_interaction.HeldObject && !_interaction.IsPickingUp &&
             !_interaction.IsPlacingDown && !_interaction.ExternalInteractionLocked));
 
+    private bool CanStepWithLoad => _interaction && _interaction.HeldObject &&
+        !_interaction.IsPickingUp && !_interaction.IsPlacingDown && !_interaction.ExternalInteractionLocked &&
+        _interaction.HeldObject.GetComponent<HInteractions.StableCarryAttachment>();
+
     private bool DashBlocked => _movementLocked || IsKnockedBack || CooperativeCarry || CooperativeHose ||
         (_interaction && (_interaction.ExternalInteractionLocked || _interaction.Interacting ||
                           _interaction.IsPickingUp || _interaction.IsPlacingDown || _interaction.HeldObject));
@@ -218,7 +222,7 @@ public class ThirdPersonPlayerController : MonoBehaviour
         bool unladen = IsUnladen;
         // A pickup, dash or interaction can interrupt a step. Finish only the
         // existing descent so a Y-locked player never stays floating afterward.
-        if (!unladen || _movementLocked || IsKnockedBack || _dashRemaining > 0f)
+        if ((!unladen && !CanStepWithLoad) || _movementLocked || IsKnockedBack || _dashRemaining > 0f)
             _stepTraversal.Move(Vector3.zero);
         bool steerWalk = unladen && !_lookTarget && !_movementLocked && !IsKnockedBack &&
             _dashRemaining <= 0f && _unladenTurnSmoothTime > 0f;
@@ -295,14 +299,16 @@ public class ThirdPersonPlayerController : MonoBehaviour
 
     private void ApplyMovement(Vector3 velocity, Quaternion rotation)
     {
-        if (IsUnladen) _stepTraversal.Move(velocity);
         if (_interaction && _interaction.HeldObject &&
             _interaction.HeldObject.TryGetComponent<HInteractions.StableCarryAttachment>(out var attachment))
         {
+            if (CanStepWithLoad)
+                _stepTraversal.Move(velocity, attachment.LimitStepHeight);
             Vector3 delta = velocity * Time.fixedDeltaTime;
             attachment.ConstrainMovement(ref delta, ref rotation);
             velocity = delta / Time.fixedDeltaTime;
         }
+        else if (IsUnladen) _stepTraversal.Move(velocity);
         SetVelocity(velocity);
         _rb.MoveRotation(rotation);
     }

@@ -131,6 +131,90 @@ public class LowObstacleTraversalTests
     }
 
     [UnityTest]
+    public IEnumerator BothPlayersCrossAuthoredPaintingsWhileCarryingSurvivor()
+    {
+        EditorSceneManager.OpenScene(Scene);
+        yield return new EnterPlayMode();
+        yield return Wait(.5f);
+        Box("Survivor painting floor", new Vector3(100, 19.75f, 100), new Vector3(30, .5f, 30));
+        var paintings = Object.FindObjectsOfType(T("TA.AdaptiveAnimation.AdaptiveSceneProp")).Cast<Component>()
+            .Where(p => p.name == "Carry_Props_Poster_06" || p.name == "Carry_Props_Poster_08").ToArray();
+        Assert.AreEqual(2, paintings.Length);
+        var survivor = GameObject.Find("Victim").GetComponent(T("VictimAI"));
+        survivor.GetComponent<NavMeshAgent>().enabled = false;
+        Call(survivor, "ApplyFireDamage", float.MaxValue);
+        yield return Wait(3f);
+        var item = survivor.GetComponent(T("HInteractions.Liftable"));
+        foreach (string name in new[] { "Player1", "Player2" })
+        {
+            var player = GameObject.Find(name);
+            var actor = player.GetComponent(T("HPlayer.InteractionController"));
+            Set(player.GetComponent(T("ThirdPersonPlayerController")), "_useCameraRelativeMovement", false);
+            foreach (bool carrying in new[] { false, true })
+            {
+                Position(player, 100, 100);
+                if (carrying)
+                {
+                    var pos = typeof(GameloopMigrationTests).GetMethod("Position", BindingFlags.Static | BindingFlags.NonPublic);
+                    pos.Invoke(null, new object[] { survivor.gameObject, player.transform.position + Vector3.forward * .7f, Quaternion.identity });
+                    Call(actor, "BeginPickup", item);
+                    yield return Wait(5f);
+                    Assert.AreSame(item, actor.GetType().GetProperty("HeldObject").GetValue(actor));
+                    var attachment = survivor.GetComponent(T("HInteractions.StableCarryAttachment"));
+                    var loadBounds = survivor.GetComponent<CapsuleCollider>().bounds;
+                    var ceiling = Box("Survivor step clearance", new Vector3(loadBounds.center.x,
+                        loadBounds.max.y + .06f, loadBounds.center.z), new Vector3(.3f, .1f, .3f));
+                    Physics.SyncTransforms();
+                    Assert.Less((float)Call(attachment, "LimitStepHeight", .15f), .5f,
+                        "Do not lift the held survivor into an overhead obstacle");
+                    Object.Destroy(ceiling); yield return null;
+                }
+                foreach (var painting in paintings)
+                {
+                    Position(player, 100, 100);
+                    // Keep the original rotation, thickness and small air gap.
+                    var rb = painting.GetComponent<Rigidbody>(); rb.isKinematic = true;
+                    Vector3 original = painting.transform.position;
+                    Vector3 point = new Vector3(100, 20 + original.y - .165f, 101.6f);
+                    painting.transform.position = point; rb.position = point;
+                    Physics.SyncTransforms();
+                    float baseY = player.transform.position.y, highest = baseY;
+                    bool captured = false;
+                    Keys(name == "Player1" ? "W" : "UpArrow");
+                    for (float end = Time.time + 7f; Time.time < end && player.transform.position.z < 103.3f;)
+                    {
+                        yield return null; highest = Mathf.Max(highest, player.transform.position.y);
+                        if (carrying && !captured && player.transform.position.y - baseY > .025f)
+                        {
+                            CooperativeHoseTests.Capture("Temp/SurvivorPainting-" + painting.name + "-" + name + ".png",
+                                player.transform.position + Vector3.up * .7f);
+                            captured = true;
+                        }
+                    }
+                    Keys(); yield return Wait(.5f);
+                    Debug.Log(name + " carrying=" + carrying + " " + painting.name + " z=" + player.transform.position.z + " rise=" + (highest - baseY));
+                    Assert.Greater(player.transform.position.z, 103f, "Cross the entire authored frame");
+                    Assert.Greater(highest - baseY, .025f, "Step onto its top rather than bypassing collision");
+                    Assert.That(player.transform.position.y, Is.EqualTo(baseY).Within(.025f), "Settle after crossing");
+                    if (carrying)
+                    {
+                        Assert.AreSame(item, actor.GetType().GetProperty("HeldObject").GetValue(actor));
+                        typeof(SurvivorFlowTests).GetMethod("AssertShoulderSupport", BindingFlags.Static | BindingFlags.NonPublic)
+                            .Invoke(null, new object[] { actor, survivor });
+                    }
+                    painting.transform.position = original; rb.position = original;
+                }
+                if (carrying)
+                {
+                    Keys(name == "Player1" ? "F" : "RightCtrl"); yield return Wait(.12f); Keys(); yield return Wait(4f);
+                    Assert.IsNull(actor.GetType().GetProperty("HeldObject").GetValue(actor), "Release remains available after stepping");
+                }
+            }
+            Position(player, 108, 100);
+        }
+    }
+
+    [UnityTest]
     public IEnumerator BothNpcModelsNavigateAcrossLowObjectsAndFallenPropsStopCarving()
     {
         EditorSceneManager.OpenScene(Scene);
@@ -189,5 +273,81 @@ public class LowObstacleTraversalTests
         Physics.SyncTransforms(); yield return Wait(1f);
         Assert.IsFalse(carve.enabled, "A fallen thin prop must no longer carve");
         Assert.IsFalse(NavMesh.Raycast(new Vector3(100, 20, 104), new Vector3(100, 20, 106), out _, NavMesh.AllAreas), "The route must reopen after the prop falls flat");
+    }
+
+    [UnityTest]
+    public IEnumerator BothPlayersCarrySurvivorAcrossOriginalPaintingsAndStorageDoor()
+    {
+        foreach (string name in new[] { "Player1", "Player2" })
+        {
+            EditorSceneManager.OpenScene(Scene);
+            yield return new EnterPlayMode();
+            var survivor = GameObject.Find("Tupai - Area Kantor").GetComponent(T("VictimAI"));
+            Call(survivor, "ApplyFireDamage", float.MaxValue);
+            yield return Wait(.5f); // Runtime player prefabs spawn after scene entry.
+            var player = GameObject.Find(name);
+            var actor = player.GetComponent(T("HPlayer.InteractionController"));
+            var item = survivor.GetComponent(T("HInteractions.Liftable"));
+            Set(player.GetComponent(T("ThirdPersonPlayerController")), "_useCameraRelativeMovement", false);
+            yield return Wait(3f);
+            var door = GameObject.Find("PF_InteractiveDoor (3)").GetComponent(T("HGame.Objects.DoorInteractable"));
+            var fixedProps = Object.FindObjectsOfType(T("TA.AdaptiveAnimation.AdaptiveSceneProp")).Cast<Component>()
+                .Where(p => p.name.Contains("Poster_06") || p.name.Contains("Poster_08") ||
+                    p.name.Contains("Table_01") || p.name.Contains("Chair_01")).ToArray();
+            var positions = fixedProps.Select(p => p.transform.position).ToArray();
+            var rotations = fixedProps.Select(p => p.transform.rotation).ToArray();
+            Vector3 doorPosition = door.transform.position;
+            Assert.IsTrue((bool)Call(door, "TryReserve", actor, true));
+            Assert.IsTrue((bool)Call(door, "PerformReservedAction", actor));
+            yield return Wait(2f); Call(door, "Release", actor);
+            Assert.IsTrue((bool)door.GetType().GetProperty("IsOpen").GetValue(door));
+            // Only set the player at the start of the approach. The authored
+            // survivor, frames, furniture and door are never teleported.
+            float y = player.transform.position.y;
+            typeof(GameloopMigrationTests).GetMethod("Position", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { player, new Vector3(3.65f, y, -5.15f), Quaternion.LookRotation(Vector3.back) });
+            Keys(name == "Player1" ? "F" : "RightCtrl"); yield return Wait(.12f); Keys();
+            for (float end = Time.time + 7f; Time.time < end &&
+                (actor.GetType().GetProperty("HeldObject").GetValue(actor) == null ||
+                 (bool)actor.GetType().GetProperty("IsPickingUp").GetValue(actor));) yield return null;
+            Assert.AreSame(item, actor.GetType().GetProperty("HeldObject").GetValue(actor), "Actual grab must select the authored office survivor");
+            Vector3[] route = {
+                new Vector3(3.61f, 0, -8.61f), new Vector3(3.61f, 0, -10.65f),
+                new Vector3(10.95f, 0, -10.65f), new Vector3(10.95f, 0, -8.09f),
+                new Vector3(10.95f, 0, -7.05f), new Vector3(10.95f, 0, -9.50f),
+                new Vector3(13.35f, 0, -9.50f)
+            };
+            for (int waypoint = 0; waypoint < route.Length; waypoint++)
+            {
+                Vector3 goal = route[waypoint];
+                float deadline = Time.time + 12f;
+                while (Vector3.ProjectOnPlane(goal - player.transform.position, Vector3.up).magnitude > .16f && Time.time < deadline)
+                {
+                    Vector3 delta = goal - player.transform.position;
+                    string key = Mathf.Abs(delta.x) > Mathf.Abs(delta.z) ? (delta.x > 0 ? "D" : "A") : (delta.z > 0 ? "W" : "S");
+                    if (name == "Player2") key = key == "D" ? "RightArrow" : key == "A" ? "LeftArrow" : key == "W" ? "UpArrow" : "DownArrow";
+                    Keys(key); yield return null;
+                    Assert.AreSame(item, actor.GetType().GetProperty("HeldObject").GetValue(actor));
+                }
+                Keys(); yield return Wait(.15f);
+                CooperativeHoseTests.Capture("Temp/OriginalSurvivorRoute-" + name + "-" + waypoint + ".png",
+                    player.transform.position + Vector3.up * .7f);
+                Debug.Log("ORIGINAL SURVIVOR ROUTE " + name + " waypoint=" + waypoint + " position=" + player.transform.position);
+                Assert.Less(Vector3.ProjectOnPlane(goal - player.transform.position, Vector3.up).magnitude, .3f,
+                    name + " stuck before waypoint " + waypoint);
+                typeof(SurvivorFlowTests).GetMethod("AssertShoulderSupport", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { actor, survivor });
+            }
+            Keys(name == "Player1" ? "F" : "RightCtrl"); yield return Wait(.12f); Keys(); yield return Wait(4f);
+            Assert.IsNull(actor.GetType().GetProperty("HeldObject").GetValue(actor), "Release inside the actual storage room");
+            Assert.IsFalse((bool)actor.GetType().GetProperty("IsPlacingDown").GetValue(actor));
+            Assert.AreEqual(doorPosition, door.transform.position, "Keep the authored doorway location");
+            for (int i = 0; i < fixedProps.Length; i++)
+            {
+                Assert.Less(Vector3.Distance(positions[i], fixedProps[i].transform.position), .015f, "Route must not rearrange " + fixedProps[i].name);
+                Assert.Less(Quaternion.Angle(rotations[i], fixedProps[i].transform.rotation), .5f);
+            }
+            yield return new ExitPlayMode();
+        }
     }
 }

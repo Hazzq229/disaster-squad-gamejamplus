@@ -3027,7 +3027,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1624018746
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3899,7 +3899,7 @@ MonoBehaviour:
   - Character 3
   requireTwoPlayersToStart: 1
   localCoopJoinManager: {fileID: 1571355838}
-  gameplaySceneName: Gameloop_Demo_RANGGA
+  gameplaySceneName: Gameloop_Demo
   mainMenuSceneName: MainMenu
   pausePanel: {fileID: 0}
   resumeButton: {fileID: 0}

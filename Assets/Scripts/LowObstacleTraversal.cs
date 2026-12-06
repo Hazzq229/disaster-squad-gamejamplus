@@ -22,6 +22,7 @@ public sealed class LowObstacleTraversal
     private bool stepping;
     private float baseY, baseFloor;
     private Vector3 previousPosition;
+    private Func<float, float> constrainHeight;
 
     public LowObstacleTraversal(Rigidbody body, CapsuleCollider capsule, Settings settings)
     {
@@ -31,8 +32,9 @@ public sealed class LowObstacleTraversal
         previousPosition = body.position;
     }
 
-    public void Move(Vector3 velocity)
+    public void Move(Vector3 velocity, Func<float, float> heightLimit = null)
     {
+        constrainHeight = heightLimit;
         if (!body || body.isKinematic || !capsule || !capsule.enabled || capsule.direction != 1 || settings.maximumHeight <= 0f) return;
         if ((body.position - previousPosition).sqrMagnitude > 1f) stepping = false;
         previousPosition = body.position;
@@ -52,8 +54,13 @@ public sealed class LowObstacleTraversal
         if (!Ground(new Vector3(bottom.x, foot + .03f, bottom.z), settings.maximumHeight + .12f, out var support)) return false;
         float floor = support.point.y;
         float distance = radius + velocity.magnitude * Time.fixedDeltaTime + .05f;
-        Vector3 origin = new Vector3(bottom.x, floor + Skin * 2f, bottom.z);
-        int count = Physics.RaycastNonAlloc(origin, direction, hits, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        // Probe the whole step-height band: a thin fallen frame may sit a few
+        // centimetres above the floor, beyond a single ankle-height ray.
+        float halfHeight = (settings.maximumHeight - Skin) * .5f;
+        if (halfHeight <= 0f) return false;
+        Vector3 origin = new Vector3(bottom.x, floor + Skin + halfHeight, bottom.z);
+        int count = Physics.BoxCastNonAlloc(origin, new Vector3(Skin, halfHeight, Skin), direction,
+            hits, Quaternion.identity, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         if (count == hits.Length) return false;
         RaycastHit obstacle = default;
         float nearest = float.PositiveInfinity;
@@ -101,6 +108,8 @@ public sealed class LowObstacleTraversal
 
     private void ShiftHeight(float delta)
     {
+        if (constrainHeight != null) delta *= Mathf.Clamp01(constrainHeight(delta));
+        if (Mathf.Abs(delta) < .000001f) return;
         body.position += Vector3.up * delta;
         // PhysX restores the locked Y pose at simulation time unless its
         // transform pose is updated too. Keep the established planar constraint.

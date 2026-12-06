@@ -21,6 +21,109 @@ public class OtherPropCarryTests
     [UnityTest]
     public IEnumerator BothPlayersCarryOtherCalibratedPropsWithSurfaceContacts() => Verify();
 
+    [UnityTest]
+    public IEnumerator BothPlayersPickupTimingAndCarryContinuity()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_Demo.unity");
+        yield return new EnterPlayMode();
+        Keys(); yield return Wait(.5f);
+        var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        floor.transform.position = new Vector3(30, -.1f, 30);
+        floor.transform.localScale = new Vector3(20, .2f, 20);
+        var item = UnityEngine.Object.FindObjectsOfType(T("TA.AdaptiveAnimation.AdaptiveSceneProp")).Cast<Component>()
+            .First(c => c.name.StartsWith("Carry_Props_Garbage")).gameObject;
+        Assert.IsNotNull(item);
+        var liftable = item.GetComponent(T("HInteractions.Liftable"));
+        var shape = item.GetComponent<BoxCollider>();
+        var body = item.GetComponent<Rigidbody>();
+        foreach (string name in new[] { "Player1", "Player2" })
+        {
+            var player = GameObject.Find(name);
+            var actor = player.GetComponent(T("HPlayer.InteractionController"));
+            Position(GameObject.Find(name == "Player1" ? "Player2" : "Player1"), new Vector3(35, .35f, 28), Quaternion.identity);
+            Position(player, new Vector3(30, .35f, 28), Quaternion.identity);
+            if (!body.isKinematic) { body.velocity = Vector3.zero; body.angularVelocity = Vector3.zero; }
+            body.isKinematic = true;
+            Position(item, new Vector3(30, shape.size.y * .5f + .01f, 28.6f), Quaternion.identity);
+            yield return Wait(.3f);
+            float start = Time.time, entered = -1, grabbed = -1, completed = -1;
+            Keys(name == "Player1" ? "F" : "RightCtrl");
+            while (Time.time - start < 3f)
+            {
+                yield return null;
+                float elapsed = Time.time - start;
+                if (elapsed > .08f) Keys();
+                if (entered < 0 && (bool)P(actor, "IsPickingUp")) entered = elapsed;
+                if (grabbed < 0 && P(actor, "HeldObject") != null) grabbed = elapsed;
+                if (grabbed >= 0 && !(bool)P(actor, "IsPickingUp")) { completed = elapsed; break; }
+            }
+            Debug.Log("PICKUP_TIMING " + name + " input=" + entered.ToString("F3") + " grab=" + grabbed.ToString("F3") + " ready=" + completed.ToString("F3"));
+            Assert.AreSame(liftable, P(actor, "HeldObject"));
+            Assert.Greater(completed, 0f);
+            Assert.Less(grabbed, .5f, "Generic pickup should reach the grab event promptly");
+            Assert.Less(completed, .85f, "Pickup must resume locomotion without the old long tail");
+            yield return Wait(.25f);
+            CheckContacts(player, item);
+            foreach (string direction in name == "Player1" ? new[] { "W", "D", "A" } : new[] { "UpArrow", "RightArrow", "LeftArrow" })
+            {
+                Vector3 before = player.transform.position;
+                Keys(direction); yield return Wait(.45f);
+                Assert.Greater(Vector3.ProjectOnPlane(player.transform.position - before, Vector3.up).magnitude, .03f);
+                CheckContacts(player, item);
+            }
+            Keys(); yield return Wait(.2f);
+            CooperativeHoseTests.Capture("Temp/PickupPolish-" + name + ".png", player.transform.position + Vector3.up * .6f);
+            Keys(name == "Player1" ? "F" : "RightCtrl"); yield return Wait(.12f);
+            Keys(); yield return Wait(3f);
+            Assert.IsNull(P(actor, "HeldObject"));
+            Assert.IsFalse((bool)P(actor, "IsPickingUp"));
+            Assert.IsFalse((bool)P(actor, "IsPlacingDown"));
+            // Capture a separate pickup so rendering does not bias timing measurements.
+            Position(player, new Vector3(30, .35f, 28), Quaternion.identity);
+            body.isKinematic = true;
+            Position(item, new Vector3(30, shape.size.y * .5f + .01f, 28.6f), Quaternion.identity);
+            yield return Wait(.3f);
+            Keys(name == "Player1" ? "F" : "RightCtrl");
+            for (int frame = 0; frame < 9; frame++)
+            {
+                yield return Wait(.08f);
+                Keys();
+                CapturePickupFrame(player, frame);
+            }
+            yield return Wait(.3f);
+            Assert.AreSame(liftable, P(actor, "HeldObject"));
+            CheckContacts(player, item);
+            Keys(name == "Player1" ? "F" : "RightCtrl"); yield return Wait(.12f);
+            Keys(); yield return Wait(3f);
+            Assert.IsNull(P(actor, "HeldObject"));
+            Assert.IsFalse((bool)P(actor, "IsPickingUp"));
+        }
+    }
+
+    static void CapturePickupFrame(GameObject player, int frame)
+    {
+        var go = new GameObject("PickupTimingCamera");
+        var camera = go.AddComponent<Camera>();
+        var focus = player.transform.position + Vector3.up * .65f + player.transform.forward * .2f;
+        go.transform.position = focus + player.transform.right * 2.5f + player.transform.forward * 1.5f + Vector3.up * .25f;
+        go.transform.LookAt(focus);
+        camera.orthographic = true; camera.orthographicSize = .95f;
+        var rt = new RenderTexture(640, 640, 24);
+        var old = RenderTexture.active;
+        var texture = new Texture2D(640, 640, TextureFormat.RGB24, false);
+        try
+        {
+            camera.targetTexture = rt; camera.Render(); RenderTexture.active = rt;
+            texture.ReadPixels(new Rect(0, 0, 640, 640), 0, 0); texture.Apply();
+            System.IO.File.WriteAllBytes("Temp/PickupSequence-" + player.name + "-" + frame + ".png", texture.EncodeToPNG());
+        }
+        finally
+        {
+            RenderTexture.active = old; camera.targetTexture = null;
+            UnityEngine.Object.Destroy(go); UnityEngine.Object.Destroy(rt); UnityEngine.Object.Destroy(texture);
+        }
+    }
+
     static IEnumerator Verify()
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_Demo.unity");
