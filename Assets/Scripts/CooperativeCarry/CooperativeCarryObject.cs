@@ -50,6 +50,9 @@ namespace TA.AdaptiveAnimation
 
         private BoxCollider shape;
         private OverheadSurvivorGrip overheadGrip;
+        private SideBySideSurvivorGrip sideBySideGrip;
+        private bool UsesSideBySide => sideBySideGrip && sideBySideGrip.isActiveAndEnabled;
+        private bool UsesSurvivorCarry => overheadGrip || UsesSideBySide;
         private float survivorStanceInset;
         private VictimAI survivor;
         private CapsuleCollider survivorCapsule;
@@ -237,8 +240,9 @@ namespace TA.AdaptiveAnimation
             Quaternion startingRotation = Rigidbody.rotation;
             var fr = frontHolder.GetComponent<Rigidbody>(); var br = backHolder.GetComponent<Rigidbody>();
             var positions = new[] { objectPosition, frontPosition, backPosition };
+            Quaternion frontFacing = UsesSideBySide ? objectRotation : objectRotation * Quaternion.Euler(0f, 180f, 0f);
             var rotations = new[] { objectRotation,
-                Quaternion.RotateTowards(fr.rotation, objectRotation * Quaternion.Euler(0f, 180f, 0f), 360f * Time.fixedDeltaTime),
+                Quaternion.RotateTowards(fr.rotation, frontFacing, 360f * Time.fixedDeltaTime),
                 Quaternion.RotateTowards(br.rotation, objectRotation, 360f * Time.fixedDeltaTime) };
             float fraction = throughDoor ? motionGuard.LimitDoorPassage(positions, rotations) :
                 motionGuard.Limit(positions, rotations);
@@ -300,8 +304,11 @@ namespace TA.AdaptiveAnimation
             base.Awake();
             maxHolders = 2;
             shape = GetComponent<BoxCollider>();
-            overheadGrip = GetComponent<OverheadSurvivorGrip>();
-            if (overheadGrip)
+            sideBySideGrip = GetComponent<SideBySideSurvivorGrip>();
+            if (sideBySideGrip && !sideBySideGrip.enabled) sideBySideGrip = null;
+            overheadGrip = sideBySideGrip ? null : GetComponent<OverheadSurvivorGrip>();
+            if (overheadGrip && !overheadGrip.enabled) overheadGrip = null;
+            if (overheadGrip || sideBySideGrip)
             {
                 survivor = GetComponent<VictimAI>();
                 survivorCapsule = GetComponent<CapsuleCollider>();
@@ -317,9 +324,11 @@ namespace TA.AdaptiveAnimation
         public CarryRole RoleAt(Vector3 position)
         {
             var box = shape ? shape : GetComponent<BoxCollider>();
-            Vector3 center = overheadGrip && survivor ? survivor.PickupCenter : PhysicsPoint(box.center);
-            Vector3 forward = Rigidbody ? Rigidbody.rotation * Vector3.forward : transform.forward;
-            return Vector3.Dot(position - center, forward) >= 0f ? CarryRole.Front : CarryRole.Back;
+            Vector3 center = UsesSurvivorCarry && survivor ? survivor.PickupCenter : PhysicsPoint(box.center);
+            Vector3 axis = Rigidbody
+                ? Rigidbody.rotation * (UsesSideBySide ? Vector3.right : Vector3.forward)
+                : (UsesSideBySide ? transform.right : transform.forward);
+            return Vector3.Dot(position - center, axis) >= 0f ? CarryRole.Front : CarryRole.Back;
         }
 
         private Vector3 PhysicsPoint(Vector3 local) => Rigidbody ? Rigidbody.position +
@@ -327,6 +336,18 @@ namespace TA.AdaptiveAnimation
 
         public Vector3 GetStance(CarryRole role, float playerY)
         {
+            if (UsesSideBySide)
+            {
+                float lateralSign = role == CarryRole.Front ? 1f : -1f;
+                Quaternion rot = Rigidbody ? Rigidbody.rotation : transform.rotation;
+                Vector3 centerPos = Rigidbody ? Rigidbody.position : transform.position;
+                Vector3 sidePoint = centerPos + rot * new Vector3(
+                    lateralSign * sideBySideGrip.LateralSpacing,
+                    0f,
+                    -sideBySideGrip.SurvivorForwardOffset);
+                sidePoint.y = playerY;
+                return sidePoint;
+            }
             var box = shape ? shape : GetComponent<BoxCollider>();
             float sign = role == CarryRole.Front ? 1f : -1f;
             float gap = (role == CarryRole.Front) ? frontGap : backGap;
@@ -345,7 +366,7 @@ namespace TA.AdaptiveAnimation
             Vector3 position = player.GetComponent<Rigidbody>().position;
             CarryRole role = AvailableRole(position);
             if (role == CarryRole.Front ? frontHolder : backHolder) return false;
-            if (overheadGrip && survivor)
+            if (UsesSurvivorCarry && survivor)
             {
                 Vector3 center = player.GetComponent<CapsuleCollider>().bounds.center;
                 return (center - survivor.ClosestPickupPoint(center)).sqrMagnitude <= joinDistance * joinDistance;
@@ -353,17 +374,17 @@ namespace TA.AdaptiveAnimation
             return Vector3.Distance(position, GetStance(role, position.y)) <= joinDistance;
         }
 
-        internal float SurvivorJoinDistance => overheadGrip ? joinDistance : 0f;
+        internal float SurvivorJoinDistance => UsesSurvivorCarry ? joinDistance : 0f;
 
         private CarryRole AvailableRole(Vector3 position)
         {
-            if (overheadGrip && frontHolder) return CarryRole.Back;
-            if (overheadGrip && backHolder) return CarryRole.Front;
+            if (UsesSurvivorCarry && frontHolder) return CarryRole.Back;
+            if (UsesSurvivorCarry && backHolder) return CarryRole.Front;
             return RoleAt(position);
         }
 
         public override Vector3 GetGrabPoint(Vector3 handPosition) =>
-            overheadGrip && survivor ? survivor.ClosestPickupPoint(handPosition) : GetComponent<BoxCollider>().ClosestPoint(handPosition);
+            UsesSurvivorCarry && survivor ? survivor.ClosestPickupPoint(handPosition) : GetComponent<BoxCollider>().ClosestPoint(handPosition);
 
         public override void PickUp(IObjectHolder holder, int layer)
         {
@@ -389,7 +410,7 @@ namespace TA.AdaptiveAnimation
         protected override void OnFirstPickup()
         {
             survivorStanceInset = 0f;
-            if (overheadGrip) survivor.ReleaseGroundedFacingForCarry();
+            if (UsesSurvivorCarry && survivor) survivor.ReleaseGroundedFacingForCarry();
             savedKinematic = Rigidbody.isKinematic;
             savedGravity = Rigidbody.useGravity;
             savedInterpolation = Rigidbody.interpolation;
@@ -408,9 +429,10 @@ namespace TA.AdaptiveAnimation
             Rigidbody.useGravity = false;
             Rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
             Rigidbody.constraints = RigidbodyConstraints.None;
-            if (overheadGrip)
+            if (UsesSurvivorCarry)
             {
-                if (survivor.currentState != VictimAI.VictimState.Downed &&
+                if (UsesSideBySide) dynamicOnRelease = true;
+                if (survivor && survivor.currentState != VictimAI.VictimState.Downed &&
                     survivor.currentState != VictimAI.VictimState.Dead) SetDownByBothHolders = false;
                 var holder = frontHolder ? frontHolder : backHolder;
                 restingHeightAboveHolder = Rigidbody.position.y - holder.GetComponent<Rigidbody>().position.y;
@@ -476,7 +498,7 @@ namespace TA.AdaptiveAnimation
             pendingSoloTilt = false;
             // A loaded table must rise through the fixed-step lift below. Snapping
             // to carry height can eject its computers before PhysX can support them.
-            if (supportedLoads.Count > 0 || overheadGrip) return;
+            if (supportedLoads.Count > 0 || UsesSurvivorCarry) return;
             // Attach at the second grab event, not after the rest of the pickup clip.
             Vector3 end = PhysicsPoint(EndLocal(firstRole));
             Vector3 position = end - levelRotation * Vector3.Scale(EndLocal(firstRole), transform.lossyScale);
@@ -544,7 +566,7 @@ namespace TA.AdaptiveAnimation
                 state = CooperativeCarryState.WaitingForPartner;
                 frontEffort = backEffort = Vector3.zero;
                 pendingSoloTilt = false;
-                if (!overheadGrip) BeginSoloTilt(true);
+                if (!UsesSurvivorCarry) BeginSoloTilt(true);
             }
         }
 
@@ -692,9 +714,9 @@ namespace TA.AdaptiveAnimation
                 var solo = frontHolder ? frontHolder : backHolder;
                 if (solo && !solo.IsPickingUp)
                 {
-                    if (overheadGrip)
+                    if (UsesSurvivorCarry)
                     {
-                        // The remaining rescuer supports the survivor while lowering.
+                        // The remaining rescuer supports the survivor while lowering or waiting.
                         // Walking with this load requires both roles.
                         float restY = solo.GetComponent<Rigidbody>().position.y + restingHeightAboveHolder;
                         if (Mathf.Abs(restY - Rigidbody.position.y) > .005f)
@@ -744,7 +766,9 @@ namespace TA.AdaptiveAnimation
             {
                 if (Vector3.Distance(fr.position, GetStance(CarryRole.Front, fr.position.y)) > .03f ||
                     Vector3.Distance(br.position, GetStance(CarryRole.Back, br.position.y)) > .03f) return;
-                float targetY = (fr.position.y + br.position.y) * .5f + carryHeightAbovePlayer;
+                float targetY = UsesSideBySide
+                    ? (fr.position.y + br.position.y) * .5f + restingHeightAboveHolder + sideBySideGrip.CarriedRootHeightOffset
+                    : (fr.position.y + br.position.y) * .5f + carryHeightAbovePlayer;
                 if (overheadGrip)
                 {
                     HasOverheadSupportPose = true;
@@ -937,7 +961,9 @@ namespace TA.AdaptiveAnimation
             Vector3 target = GetStance(role, rb.position.y);
             Vector3 delta = Vector3.ClampMagnitude(target - rb.position, alignmentSpeed * Time.fixedDeltaTime);
             rb.MovePosition(rb.position + SafeDelta(rb, delta));
-            Quaternion rotation = levelRotation * Quaternion.Euler(0f, role == CarryRole.Front ? 180f : 0f, 0f);
+            Quaternion rotation = UsesSideBySide
+                ? levelRotation
+                : levelRotation * Quaternion.Euler(0f, role == CarryRole.Front ? 180f : 0f, 0f);
             rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, rotation, 180f * Time.fixedDeltaTime));
         }
 

@@ -26,8 +26,11 @@ namespace TA.AdaptiveAnimation
         [SerializeField, Range(0f, 20f)] private float maximumHeadLookUp = 8f;
         [SerializeField, Range(0f, 20f)] private float anticipationAngle = 10f;
         [SerializeField, Min(.05f)] private float anticipationDuration = .25f;
+        [Tooltip("Opt-in bent-back leg brace for heavy carry readability (0 = disabled, default for Gameloop_Demo).")]
+        [SerializeField, Range(0f, 1.5f)] private float heavyLegBraceStrength = 0f;
         [SerializeField] private float currentStylizedAngle;
         [SerializeField] private float currentHeadLookUp;
+        internal float HeavyLegBraceWeight { get; private set; }
         private HInteractions.Liftable anticipationObject;
         private float anticipationElapsed;
         [Header("Cooperative effort")]
@@ -188,11 +191,16 @@ namespace TA.AdaptiveAnimation
             currentEffortRotation = Vector3.MoveTowards(currentEffortRotation, targetEffort,
                 Mathf.Max(1f, degreesPerSecond) * Time.deltaTime);
             bodyLean.SetEffort(currentEffortRotation);
+
+            float targetBrace = loadPose && heavyLegBraceStrength > 0f
+                ? Mathf.InverseLerp(20f, 50f, currentLoadKg) * heavyLegBraceStrength : 0f;
+            HeavyLegBraceWeight = Mathf.MoveTowards(HeavyLegBraceWeight, targetBrace, 5f * Time.deltaTime);
         }
 
         private void OnDisable()
         {
             currentAngle = targetAngle = currentLoadKg = 0f;
+            HeavyLegBraceWeight = 0f;
             if (bodyLean) bodyLean.SetAngle(0f);
             currentEffortRotation = Vector3.zero;
             if (bodyLean) bodyLean.SetEffort(Vector3.zero);

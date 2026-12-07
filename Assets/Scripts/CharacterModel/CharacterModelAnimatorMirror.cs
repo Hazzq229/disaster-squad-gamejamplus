@@ -40,6 +40,7 @@ namespace TA.AdaptiveAnimation
         private FreeWalkFootContacts walkFeet;
         private Animator cachedAnimator;
         private HeldObjectGripController gripController;
+        private HeldObjectBodyLeanController leanController;
         private bool armsExtended;
         private float carryStrideYaw;
 
@@ -125,6 +126,7 @@ namespace TA.AdaptiveAnimation
             }
 
             ApplyCarryStrideDirection(mover);
+            ApplySideBySideMirroredUpperBody();
             if (Application.isPlaying && mover && mover.FreeWalkFloorOffset > 0f && sourceAnimator.isActiveAndEnabled)
             {
                 if (walkFeet == null) walkFeet = new FreeWalkFootContacts(transform, bonePairs);
@@ -136,7 +138,10 @@ namespace TA.AdaptiveAnimation
             // different rest proportions. Resolve the same active IK targets on its own bones.
             if (limbs == null || cachedAnimator != sourceAnimator) CacheLimbs();
             if (!sourceAnimator || !sourceAnimator.isActiveAndEnabled) return;
-            if (gripController) ApplyLoweringStance(gripController.LowOverheadSupportWeight);
+            float lowOverhead = gripController ? gripController.LowOverheadSupportWeight : 0f;
+            if (lowOverhead > .001f) ApplyLoweringStance(lowOverhead);
+            else if (leanController && leanController.isActiveAndEnabled && leanController.HeavyLegBraceWeight > .001f)
+                ApplyHeavyBraceStance(leanController.HeavyLegBraceWeight);
             foreach (var limb in limbs)
             {
                 if (!limb.constraint || !limb.constraint.isActiveAndEnabled ||
@@ -175,6 +180,42 @@ namespace TA.AdaptiveAnimation
             }
         }
 
+        private void ApplySideBySideMirroredUpperBody()
+        {
+            if (!sourceAnimator || bonePairs == null) return;
+            var interaction = sourceAnimator.GetComponent<HPlayer.InteractionController>();
+            if (!interaction || !interaction.HeldObject) return;
+            if (!interaction.HeldObject.TryGetComponent<SideBySideSurvivorGrip>(out var sbs) ||
+                !sbs.ShouldMirrorRescuer(interaction)) return;
+            // Respect the Procedural Layer toggle: only mirror when grip/procedural layer is active.
+            if (gripController && !gripController.enabled) return;
+
+            Transform player = sourceAnimator.transform;
+            Quaternion playerRot = player.rotation;
+            Quaternion invPlayerRot = Quaternion.Inverse(playerRot);
+
+            // Capture unmirrored world orientations first so mirroring a parent bone
+            // never double-mirrors its children in the spine chain.
+            var mirroredTargets = new List<(Transform bone, Quaternion rot)>(6);
+            for (int i = 0; i < bonePairs.Length; i++)
+            {
+                Transform target = bonePairs[i].target;
+                if (!target) continue;
+                string n = target.name;
+                if (n != "spine.001" && n != "spine.002" && n != "spine.003" &&
+                    n != "spine.004" && n != "spine.005" && n != "spine.006") continue;
+
+                Vector3 localUp = invPlayerRot * target.up;
+                Vector3 localFwd = invPlayerRot * target.forward;
+                localUp.x = -localUp.x;
+                localFwd.x = -localFwd.x;
+                if (localFwd.sqrMagnitude > 0.0001f && localUp.sqrMagnitude > 0.0001f)
+                    mirroredTargets.Add((target, playerRot * Quaternion.LookRotation(localFwd.normalized, localUp.normalized)));
+            }
+            for (int i = 0; i < mirroredTargets.Count; i++)
+                mirroredTargets[i].bone.rotation = mirroredTargets[i].rot;
+        }
+
         private void RestoreLoweringStance()
         {
             if (!loweringStanceApplied) return;
@@ -202,6 +243,29 @@ namespace TA.AdaptiveAnimation
             if (chest) chest.rotation = Quaternion.AngleAxis(14f * weight, carrier.right) * chest.rotation;
         }
 
+        private void ApplyHeavyBraceStance(float weight)
+        {
+            if (weight <= .001f || !leftLeg.ankle || !rightLeg.ankle ||
+                !leftLeg.thigh || !leftLeg.shin || !rightLeg.thigh || !rightLeg.shin) return;
+
+            var leftFoot = new Pose(leftLeg.ankle.position, leftLeg.ankle.rotation);
+            var rightFoot = new Pose(rightLeg.ankle.position, rightLeg.ankle.rotation);
+            var carrier = sourceAnimator.transform;
+            standingVisualPosition = transform.localPosition;
+            // Lower hips slightly and shift pelvis back while feet stay grounded, bending knees
+            // backward into a readable heavy-load brace stance.
+            float clamped = Mathf.Clamp(weight, 0f, 1.5f);
+            transform.position += (-Vector3.up * .075f - carrier.forward * .055f) * clamped;
+            loweringStanceApplied = true;
+            Vector3 leftTarget = leftFoot.position - carrier.forward * (.04f * clamped);
+            Vector3 rightTarget = rightFoot.position - carrier.forward * (.04f * clamped);
+            SolveContact(leftLeg.thigh, leftLeg.shin, leftLeg.ankle, leftTarget, null, 0f, carrier.forward);
+            SolveContact(rightLeg.thigh, rightLeg.shin, rightLeg.ankle, rightTarget, null, 0f, carrier.forward);
+            leftLeg.ankle.rotation = leftFoot.rotation;
+            rightLeg.ankle.rotation = rightFoot.rotation;
+            if (chest) chest.rotation = Quaternion.AngleAxis(-6f * clamped, carrier.right) * chest.rotation;
+        }
+
         private void ApplyCarryStrideDirection(ThirdPersonPlayerController mover)
         {
             if (!mover || !mover.UsesCarryStrideDirection) { carryStrideYaw = 0f; return; }
@@ -226,6 +290,7 @@ namespace TA.AdaptiveAnimation
         {
             cachedAnimator = sourceAnimator;
             gripController = sourceAnimator ? sourceAnimator.GetComponentInChildren<HeldObjectGripController>() : null;
+            leanController = sourceAnimator ? sourceAnimator.GetComponentInChildren<HeldObjectBodyLeanController>() : null;
             leftLeg = new LegBones();
             rightLeg = new LegBones();
             chest = null;

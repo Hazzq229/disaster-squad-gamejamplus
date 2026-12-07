@@ -26,11 +26,11 @@ public class VictimAI : MonoBehaviour
     private bool IsReaching(HPlayer.InteractionController player) => player && player.PendingPickupObject == liftable;
     private bool AwaitingPickupContact => IsReaching(reachingPlayer) || IsReaching(reachingPartner);
     internal bool CanApproachForPickup(HPlayer.InteractionController player) =>
-        overheadGrip && liftable is TA.AdaptiveAnimation.CooperativeCarryObject team
+        HasTwoPlayerCarryGrip && liftable is TA.AdaptiveAnimation.CooperativeCarryObject team
             ? team.CanJoin(player) : !AwaitingPickupContact || reachingPlayer == player;
     internal void WaitForPickupContact(HPlayer.InteractionController player)
     {
-        if (overheadGrip && IsReaching(reachingPlayer) && reachingPlayer != player)
+        if (HasTwoPlayerCarryGrip && IsReaching(reachingPlayer) && reachingPlayer != player)
             reachingPartner = player;
         else reachingPlayer = player;
         SuspendNavigation();
@@ -99,6 +99,9 @@ public class VictimAI : MonoBehaviour
     private Liftable liftable;
     private TA.AdaptiveAnimation.SurvivorGripProvider cradleGrip;
     private TA.AdaptiveAnimation.OverheadSurvivorGrip overheadGrip;
+    private TA.AdaptiveAnimation.SideBySideSurvivorGrip sideBySideGrip;
+    private bool HasTwoPlayerCarryGrip => (overheadGrip && overheadGrip.isActiveAndEnabled) ||
+        (sideBySideGrip && sideBySideGrip.isActiveAndEnabled);
     private bool carriedOverhead;
     private bool UsesLyingCarryPose => carriedOverhead ||
         (cradleGrip && cradleGrip.isActiveAndEnabled && liftable.IsLifted);
@@ -125,7 +128,10 @@ public class VictimAI : MonoBehaviour
         stepTraversal = new LowObstacleTraversal(body, capsule, lowObstacles);
         liftable = GetComponent<Liftable>();
         cradleGrip = GetComponent<TA.AdaptiveAnimation.SurvivorGripProvider>();
-        overheadGrip = GetComponent<TA.AdaptiveAnimation.OverheadSurvivorGrip>();
+        sideBySideGrip = GetComponent<TA.AdaptiveAnimation.SideBySideSurvivorGrip>();
+        if (sideBySideGrip && !sideBySideGrip.enabled) sideBySideGrip = null;
+        overheadGrip = sideBySideGrip ? null : GetComponent<TA.AdaptiveAnimation.OverheadSurvivorGrip>();
+        if (overheadGrip && !overheadGrip.enabled) overheadGrip = null;
         home = body.position;
         currentHealth = maxHealth;
         calmUntil = Time.time + idleDuration;
@@ -181,7 +187,9 @@ public class VictimAI : MonoBehaviour
             bool previouslyOverhead = carriedOverhead;
             carriedOverhead = overheadGrip && liftable is TA.AdaptiveAnimation.CooperativeCarryObject team &&
                 (liftable.Holders.Count == 2 || team.SetDownByBothHolders);
-            if (currentState != VictimState.Downed && currentState != VictimState.Dead)
+            if (sideBySideGrip && sideBySideGrip.isActiveAndEnabled)
+                ShowState(VictimState.Calm);
+            else if (currentState != VictimState.Downed && currentState != VictimState.Dead)
                 ShowState(VictimState.Cower);
             else if (carriedOverhead && !previouslyOverhead && animator && animator.speed > 0f && animator.HasState(0, Collapse))
                 animator.CrossFade(Collapse, .08f, 0, 1f);
@@ -484,7 +492,7 @@ public class VictimAI : MonoBehaviour
     private void DieFromFire()
     {
         // Both survivor rigs can still transport a body. Safe-zone delivery checks Dead separately.
-        if (!(cradleGrip && cradleGrip.isActiveAndEnabled) && !(overheadGrip && overheadGrip.isActiveAndEnabled))
+        if (!(cradleGrip && cradleGrip.isActiveAndEnabled) && !HasTwoPlayerCarryGrip)
             liftable.enabled = false;
         ShowState(VictimState.Dead);
     }

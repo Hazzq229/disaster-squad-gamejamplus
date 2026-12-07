@@ -11,6 +11,8 @@ namespace TA.AdaptiveAnimation
     {
         [SerializeField] private AnimationClip originalPickup, originalHold;
         [SerializeField] private AnimationClip pickupClip, holdClip, placeClip;
+        [Tooltip("Opt-in playback speed multiplier for CarrySurvivor pickup/place (1 = default Gameloop timing).")]
+        [SerializeField, Min(0.1f)] private float pickupSpeedMultiplier = 1f;
         [Header("Tupai shoulder support, relative to CarryAnchor")]
         [SerializeField] private Vector3 shoulderOffset = new Vector3(.19f, .05f, .325f);
         [SerializeField] private Vector3 shoulderEuler = new Vector3(55f, 0f, 0f);
@@ -23,13 +25,16 @@ namespace TA.AdaptiveAnimation
         private AnimatorOverrideController overrides;
         private readonly List<KeyValuePair<AnimationClip, AnimationClip>> changes = new List<KeyValuePair<AnimationClip, AnimationClip>>(2);
         private bool selected;
+        private bool sideBySideSelected;
+        private bool speedBoostApplied;
         private float holdTime;
         private float liftDuration = .38f;
-        public bool UsesShoulderPose => isActiveAndEnabled && selected;
+        public bool UsesShoulderPose => isActiveAndEnabled && selected && !sideBySideSelected;
+        public bool UsesSideBySidePose => isActiveAndEnabled && selected && sideBySideSelected;
         public AnimationClip SelectedPickup { get; private set; }
         internal Vector3 LeftSupport => leftSupport;
         internal Vector3 RightSupport => rightSupport;
-        internal float LiftDuration => liftDuration;
+        internal float LiftDuration => liftDuration / Mathf.Max(0.1f, pickupSpeedMultiplier);
 
         private void Awake()
         {
@@ -60,18 +65,35 @@ namespace TA.AdaptiveAnimation
             if (!overrides) return;
             bool shoulder = isActiveAndEnabled && item && item.SupportsStableSingleCarry &&
                 item.TryGetComponent<SurvivorGripProvider>(out var grip) && grip.isActiveAndEnabled;
-            if (selected != shoulder) holdTime = 0f;
-            selected = shoulder;
-            SelectedPickup = shoulder ? (placing ? placeClip : pickupClip) : originalPickup;
+            bool sideBySide = !shoulder && isActiveAndEnabled && item &&
+                item.TryGetComponent<SideBySideSurvivorGrip>(out var sbs) && sbs.isActiveAndEnabled;
+            bool usesSurvivorAnim = shoulder || sideBySide;
+            if (selected != usesSurvivorAnim) holdTime = 0f;
+            selected = usesSurvivorAnim;
+            sideBySideSelected = sideBySide;
+            SelectedPickup = usesSurvivorAnim ? (placing ? placeClip : pickupClip) : originalPickup;
             changes.Clear();
             changes.Add(new KeyValuePair<AnimationClip, AnimationClip>(originalPickup, SelectedPickup));
-            changes.Add(new KeyValuePair<AnimationClip, AnimationClip>(originalHold, shoulder ? holdClip : originalHold));
+            changes.Add(new KeyValuePair<AnimationClip, AnimationClip>(originalHold, usesSurvivorAnim ? holdClip : originalHold));
             overrides.ApplyOverrides(changes);
         }
 
         private void Update()
         {
-            if (!selected || !animator || !interaction) return;
+            if (!animator || !interaction) return;
+            bool shouldBoost = selected && interaction.IsPickingUp && pickupSpeedMultiplier > 1.001f;
+            if (shouldBoost)
+            {
+                animator.speed = pickupSpeedMultiplier;
+                speedBoostApplied = true;
+            }
+            else if (speedBoostApplied)
+            {
+                animator.speed = 1f;
+                speedBoostApplied = false;
+            }
+
+            if (!selected) return;
             if (!interaction.HeldObject && !interaction.IsPickingUp)
             {
                 int carryLayer = animator.GetLayerIndex("Carry Layer");
@@ -95,6 +117,11 @@ namespace TA.AdaptiveAnimation
 
         private void OnDisable()
         {
+            if (speedBoostApplied && animator)
+            {
+                animator.speed = 1f;
+                speedBoostApplied = false;
+            }
             if (!overrides || !animator) return;
             PreparePickup(null, false);
         }

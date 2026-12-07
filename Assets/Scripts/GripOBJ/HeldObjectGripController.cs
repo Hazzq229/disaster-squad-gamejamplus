@@ -89,6 +89,15 @@ namespace TA.AdaptiveAnimation
             status = "Pengendali nonaktif";
         }
 
+        private static GripPointProvider FindActiveProvider(Component target)
+        {
+            if (!target) return null;
+            var providers = target.GetComponents<GripPointProvider>();
+            for (int i = 0; i < providers.Length; i++)
+                if (providers[i] && providers[i].isActiveAndEnabled) return providers[i];
+            return providers.Length > 0 ? providers[0] : null;
+        }
+
         private void Update()
         {
             if (!ValidateSetup()) return;
@@ -109,7 +118,7 @@ namespace TA.AdaptiveAnimation
                     return;
                 }
                 trackedObject = held;
-                provider = hasContext ? adaptation.GripProvider : held ? held.GetComponent<GripPointProvider>() : null;
+                provider = hasContext ? adaptation.GripProvider : FindActiveProvider(held);
                 hasSavedTargets = false;
                 hasSavedRotations = false;
                 acceptedReach = false;
@@ -122,7 +131,7 @@ namespace TA.AdaptiveAnimation
             }
             // Mendukung provider yang diaktifkan/dipasang kembali saat uji.
             if (hasContext) provider = adaptation.GripProvider;
-            else if (!provider) provider = held.GetComponent<GripPointProvider>();
+            else if (!provider || !provider.isActiveAndEnabled) provider = FindActiveProvider(held);
             if (!provider || !provider.isActiveAndEnabled)
             {
                 FadeOut("Objek tanpa provider aktif", left, right);
@@ -162,7 +171,7 @@ namespace TA.AdaptiveAnimation
                 rightDistance = Vector3.Distance(right.root.position, rightPoint);
             }
             if (leftLength < 0.0001f || rightLength < 0.0001f ||
-                (!(provider is OverheadSurvivorGrip) &&
+                (!(provider is OverheadSurvivorGrip) && !(provider is SideBySideSurvivorGrip) &&
                  (leftDistance > leftLength * activeRatio || rightDistance > rightLength * activeRatio)))
             {
                 FadeOut("Pegangan di luar jangkauan", left, right);
