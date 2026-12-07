@@ -2425,7 +2425,7 @@ GameObject:
   - component: {fileID: 36390060}
   - component: {fileID: 36390059}
   m_Layer: 5
-  m_Name: Text
+  m_Name: RescuedVictimText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3758,17 +3758,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5022edbcfbc8b65c787f4a631a42d2f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  requireAllFiresExtinguishedToWin: 1
+  requireAllFiresExtinguishedToWin: 0
   maxFireDamageThreshold: 300
   damageIncreaseRate: 2
   currentFireDamage: 0
   hasActiveFire: 0
   activeFires: []
   activeVictims: []
-  stateText: {fileID: 105111826}
-  damageText: {fileID: 352258438}
-  damageSlider: {fileID: 1522855981}
-  victimText: {fileID: 970912256}
+  stateText: {fileID: 1728751407}
+  damageText: {fileID: 0}
+  damageSlider: {fileID: 1563254092}
+  victimRescuedText: {fileID: 36390059}
+  totalVictimText: {fileID: 679956318}
 --- !u!1001 &56411587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4710,6 +4711,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Badak - Survivor
+      objectReference: {fileID: 0}
+    - target: {fileID: 7588275981943458933, guid: 5ba9b5ffbd3d2fd4e9ef5e6814e34ef0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7479,6 +7485,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tupai - Lorong Masuk
       objectReference: {fileID: 0}
+    - target: {fileID: 3231339832207606989, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7780,7 +7791,7 @@ GameObject:
   - component: {fileID: 136471189}
   - component: {fileID: 136471188}
   m_Layer: 5
-  m_Name: Canvas (1)
+  m_Name: CanvasNew
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36076,7 +36087,7 @@ GameObject:
   - component: {fileID: 679956319}
   - component: {fileID: 679956318}
   m_Layer: 5
-  m_Name: VictimRescuedCount
+  m_Name: TotalVictimText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37788,7 +37799,7 @@ GameObject:
   - component: {fileID: 702159681}
   - component: {fileID: 702159680}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: CanvasOld
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -97153,6 +97164,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tupai - Area Kantor
       objectReference: {fileID: 0}
+    - target: {fileID: 3231339832207606989, guid: 2716e3f6c231e1f49a743d84037e5551,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -111783,6 +111799,7 @@ SceneRoots:
   - {fileID: 56291909}
   - {fileID: 1215838962}
   - {fileID: 702159683}
+  - {fileID: 136471187}
   - {fileID: 1204454392}
   - {fileID: 39417868}
   - {fileID: 19752273}
@@ -111806,5 +111823,4 @@ SceneRoots:
   - {fileID: 1886364923}
   - {fileID: 71075021}
   - {fileID: 419747776}
-  - {fileID: 136471187}
   - {fileID: 1639030778}
