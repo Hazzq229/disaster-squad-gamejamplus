@@ -25,12 +25,15 @@ namespace TA.AdaptiveAnimation
         [SerializeField, Min(0.05f)] private float reelStep = 0.5f;
         [Header("Formation and aiming")]
         [SerializeField] private float separation = 1.05f;
+        [SerializeField, Min(1.1f)] private float tetherMultiplier = 1.85f;
         [SerializeField, Min(1)] private int rearGripConnectorDistance = 3;
         [SerializeField] private float handHeight = .40f, handForward = .42f;
-        [SerializeField] private float movementSpeed = 1.6f, aimSpeed = 80f;
+        [SerializeField, Min(.1f)] private float movementSpeed = 2.0f;
+        [SerializeField, Min(10f)] private float aimSpeed = 220f;
+        [SerializeField, Min(30f)] private float bodyTurnSpeed = 540f;
         [SerializeField] private bool showHUD = true;
         [SerializeField] private LineRenderer supportSegment;
-        private float yaw, pitch, pressure, burstNoticeUntil;
+        private float yaw, pressure, burstNoticeUntil;
         private int reelDirection;
         private bool captured, releasing, savedKinematic, savedGravity;
         private CollisionDetectionMode savedCollision;
@@ -57,10 +60,11 @@ namespace TA.AdaptiveAnimation
             Vector3 effort = Vector3.Cross(Vector3.up, GetPlayerVelocity(actor)) * 1.4f;
             return effort / (1f + pressure * .75f);
         }
-        public Vector3 AimDirection => Quaternion.Euler(-pitch, yaw, 0f) * Vector3.forward;
+        public Vector3 AimDirection => FlatRotation * Vector3.forward;
         public bool ReadyToSpray => HasTeam && !FrontPlayer.IsPickingUp && !RearPlayer.IsPickingUp;
         private Quaternion FlatRotation => Quaternion.Euler(0f, yaw, 0f);
         private Vector3 Forward => FlatRotation * Vector3.forward;
+        private float EffectiveBodyTurnSpeed => Mathf.Max(bodyTurnSpeed, aimSpeed * 2f);
         private Vector3 RearStance() => FrontPlayer ? FrontPlayer.transform.position - Forward * separation : Vector3.zero;
 
         private void Awake()
@@ -91,7 +95,7 @@ namespace TA.AdaptiveAnimation
                 body.collisionDetectionMode = CollisionDetectionMode.Discrete;
                 body.isKinematic = true; body.useGravity = false;
                 yaw = grip.Holder.transform.eulerAngles.y;
-                pitch = 0f; captured = true;
+                captured = true;
                 var connector = frontGrip.GetComponent<Connector>();
                 if (connector && connector.IsConnected) connector.Disconnect();
             }
@@ -203,9 +207,8 @@ namespace TA.AdaptiveAnimation
         public void ApplyAim(InteractionController actor, Vector2 input, float dt)
         {
             if (actor != FrontPlayer || !actor || actor.IsPickingUp) return;
-            input = Vector2.ClampMagnitude(input, 1f);
-            yaw = Mathf.Repeat(yaw + input.x * aimSpeed * dt, 360f);
-            pitch = Mathf.Clamp(pitch + input.y * aimSpeed * dt, -65f, 65f);
+            float horizontal = Mathf.Clamp(input.x, -1f, 1f);
+            yaw = Mathf.Repeat(yaw + horizontal * aimSpeed * dt, 360f);
         }
 
         public void StepPressure(bool held, float dt)
@@ -256,7 +259,7 @@ namespace TA.AdaptiveAnimation
             rearRb.velocity = Vector3.zero;
 
             // Rotation of FrontPlayer with nozzle aim
-            frontRb.MoveRotation(Quaternion.RotateTowards(frontRb.rotation, FlatRotation, aimSpeed * Time.fixedDeltaTime));
+            RotateBody(frontRb, FlatRotation, Time.fixedDeltaTime);
 
             var frontInputComp = FrontPlayer.GetComponent<LocalPlayerInput>();
             var frontMover = FrontPlayer.GetComponent<ThirdPersonPlayerController>();
@@ -270,7 +273,7 @@ namespace TA.AdaptiveAnimation
             bool frontActive = frontMove.magnitude > inputThreshold;
             bool rearActive = rearMove.magnitude > inputThreshold;
 
-            float maxTether = separation * 1.35f;
+            float maxTether = separation * Mathf.Max(1.1f, tetherMultiplier);
 
             // Case 1: Both Idle
             if (!frontActive && !rearActive)
@@ -282,7 +285,7 @@ namespace TA.AdaptiveAnimation
                 if (toFront.sqrMagnitude > 0.01f)
                 {
                     Quaternion lookFront = Quaternion.LookRotation(toFront.normalized, Vector3.up);
-                    rearRb.MoveRotation(Quaternion.RotateTowards(rearRb.rotation, lookFront, aimSpeed * Time.fixedDeltaTime));
+                    RotateBody(rearRb, lookFront, Time.fixedDeltaTime);
                 }
                 return;
             }
@@ -292,8 +295,7 @@ namespace TA.AdaptiveAnimation
             {
                 rearVelocity = Vector3.zero;
                 Vector3 desiredFront = new Vector3(frontMove.x, 0f, frontMove.y) * movementSpeed;
-                Vector3 deltaFront = desiredFront * Time.fixedDeltaTime;
-                deltaFront = SafeDelta(frontRb, deltaFront);
+                Vector3 deltaFront = SafeDelta(frontRb, desiredFront * Time.fixedDeltaTime);
 
                 // Tether clamp relative to Rear (Anchor). Players can get as close as they want (no minDistance limit).
                 Vector3 nextFrontPos = frontRb.position + deltaFront;
@@ -302,7 +304,8 @@ namespace TA.AdaptiveAnimation
                 float currentDist = Vector3.Distance(new Vector3(frontRb.position.x, 0f, frontRb.position.z), new Vector3(rearRb.position.x, 0f, rearRb.position.z));
                 if (fromAnchor.magnitude > maxTether && fromAnchor.magnitude > currentDist)
                 {
-                    Vector3 clampedPos = rearRb.position + fromAnchor.normalized * maxTether;
+                    float allowedDist = Mathf.Max(maxTether, currentDist);
+                    Vector3 clampedPos = rearRb.position + fromAnchor.normalized * allowedDist;
                     deltaFront = clampedPos - frontRb.position;
                     deltaFront.y = 0f;
                     deltaFront = SafeDelta(frontRb, deltaFront);
@@ -320,7 +323,7 @@ namespace TA.AdaptiveAnimation
                 if (toFront.sqrMagnitude > 0.01f)
                 {
                     Quaternion lookFront = Quaternion.LookRotation(toFront.normalized, Vector3.up);
-                    rearRb.MoveRotation(Quaternion.RotateTowards(rearRb.rotation, lookFront, aimSpeed * Time.fixedDeltaTime));
+                    RotateBody(rearRb, lookFront, Time.fixedDeltaTime);
                 }
                 return;
             }
@@ -330,8 +333,7 @@ namespace TA.AdaptiveAnimation
             {
                 GroupVelocity = Vector3.zero;
                 Vector3 desiredRear = new Vector3(rearMove.x, 0f, rearMove.y) * movementSpeed;
-                Vector3 deltaRear = desiredRear * Time.fixedDeltaTime;
-                deltaRear = SafeDelta(rearRb, deltaRear);
+                Vector3 deltaRear = SafeDelta(rearRb, desiredRear * Time.fixedDeltaTime);
 
                 // Tether clamp relative to Front (Anchor). Players can get as close as they want (no minDistance limit).
                 Vector3 nextRearPos = rearRb.position + deltaRear;
@@ -340,23 +342,21 @@ namespace TA.AdaptiveAnimation
                 float currentDist = Vector3.Distance(new Vector3(rearRb.position.x, 0f, rearRb.position.z), new Vector3(frontRb.position.x, 0f, frontRb.position.z));
                 if (fromAnchor.magnitude > maxTether && fromAnchor.magnitude > currentDist)
                 {
-                    Vector3 clampedPos = frontRb.position + fromAnchor.normalized * maxTether;
+                    float allowedDist = Mathf.Max(maxTether, currentDist);
+                    Vector3 clampedPos = frontRb.position + fromAnchor.normalized * allowedDist;
                     deltaRear = clampedPos - rearRb.position;
                     deltaRear.y = 0f;
                     deltaRear = SafeDelta(rearRb, deltaRear);
                 }
 
-                // Cable length from hydrant check for Rear (Cause #2 applied to RearPlayer)
+                // Cable length from hydrant check for Rear (smooth arc sliding along max radius)
                 if (cable)
                 {
                     Vector3 rearPos = rearGrip ? rearGrip.transform.position : rearRb.position;
                     float maxRearCable = Mathf.Max(0.5f, cable.CableLength - separation);
-                    float curHydrantDist = Vector3.Distance(cable.SourcePosition, rearPos);
-                    float nextHydrantDist = Vector3.Distance(cable.SourcePosition, rearPos + deltaRear);
-                    if (nextHydrantDist > maxRearCable - .1f && nextHydrantDist > curHydrantDist)
-                    {
-                        deltaRear = Vector3.zero;
-                    }
+                    Vector3 constrained = ConstrainToCableRadius(cable.SourcePosition, rearPos, deltaRear, maxRearCable);
+                    if ((constrained - deltaRear).sqrMagnitude > 0.000001f)
+                        deltaRear = SafeDelta(rearRb, constrained);
                 }
 
                 rearRb.MovePosition(rearRb.position + deltaRear);
@@ -366,7 +366,7 @@ namespace TA.AdaptiveAnimation
                 if (desiredRear.sqrMagnitude > 0.01f)
                 {
                     Quaternion lookDir = Quaternion.LookRotation(desiredRear.normalized, Vector3.up);
-                    rearRb.MoveRotation(Quaternion.RotateTowards(rearRb.rotation, lookDir, aimSpeed * Time.fixedDeltaTime));
+                    RotateBody(rearRb, lookDir, Time.fixedDeltaTime);
                 }
                 return;
             }
@@ -376,23 +376,17 @@ namespace TA.AdaptiveAnimation
                 Vector3 desiredFront = new Vector3(frontMove.x, 0f, frontMove.y) * movementSpeed;
                 Vector3 desiredRear = new Vector3(rearMove.x, 0f, rearMove.y) * movementSpeed;
 
-                Vector3 deltaFront = desiredFront * Time.fixedDeltaTime;
-                Vector3 deltaRear = desiredRear * Time.fixedDeltaTime;
+                Vector3 deltaFront = SafeDelta(frontRb, desiredFront * Time.fixedDeltaTime);
+                Vector3 deltaRear = SafeDelta(rearRb, desiredRear * Time.fixedDeltaTime);
 
-                deltaFront = SafeDelta(frontRb, deltaFront);
-                deltaRear = SafeDelta(rearRb, deltaRear);
-
-                // Cable length from hydrant check for Rear (Cause #2 applied to RearPlayer)
+                // Cable length from hydrant check for Rear (smooth arc sliding along max radius)
                 if (cable)
                 {
                     Vector3 rearPos = rearGrip ? rearGrip.transform.position : rearRb.position;
                     float maxRearCable = Mathf.Max(0.5f, cable.CableLength - separation);
-                    float curHydrantDist = Vector3.Distance(cable.SourcePosition, rearPos);
-                    float nextHydrantDist = Vector3.Distance(cable.SourcePosition, rearPos + deltaRear);
-                    if (nextHydrantDist > maxRearCable - .1f && nextHydrantDist > curHydrantDist)
-                    {
-                        deltaRear = Vector3.zero;
-                    }
+                    Vector3 constrained = ConstrainToCableRadius(cable.SourcePosition, rearPos, deltaRear, maxRearCable);
+                    if ((constrained - deltaRear).sqrMagnitude > 0.000001f)
+                        deltaRear = SafeDelta(rearRb, constrained);
                 }
 
                 // Tether clamp between both moving players. Players can approach each other freely.
@@ -401,29 +395,26 @@ namespace TA.AdaptiveAnimation
                 Vector3 between = nextFront - nextRear;
                 between.y = 0f;
                 float currentDist = Vector3.Distance(new Vector3(frontRb.position.x, 0f, frontRb.position.z), new Vector3(rearRb.position.x, 0f, rearRb.position.z));
+                float allowedTether = Mathf.Max(maxTether, currentDist);
 
-                if (between.magnitude > maxTether && between.magnitude > currentDist)
+                if (between.magnitude > allowedTether && between.magnitude > currentDist)
                 {
-                    float excess = between.magnitude - maxTether;
+                    float excess = between.magnitude - allowedTether;
                     Vector3 pullDir = between.normalized;
 
-                    // If Rear is blocked by cable limit from moving further away from hydrant, Front absorbs the full pull
-                    bool rearBlocked = false;
+                    Vector3 desiredRearAdjust = pullDir * (excess * 0.5f);
+                    Vector3 allowedRearAdjust = desiredRearAdjust;
                     if (cable)
                     {
                         Vector3 rearPos = rearGrip ? rearGrip.transform.position : rearRb.position;
                         float maxRearCable = Mathf.Max(0.5f, cable.CableLength - separation);
-                        float testDist = Vector3.Distance(cable.SourcePosition, rearPos + deltaRear + pullDir * (excess * 0.5f));
-                        float curDist = Vector3.Distance(cable.SourcePosition, rearPos + deltaRear);
-                        if (testDist > maxRearCable - .1f && testDist > curDist)
-                            rearBlocked = true;
+                        Vector3 combinedRear = ConstrainToCableRadius(cable.SourcePosition, rearPos, deltaRear + desiredRearAdjust, maxRearCable);
+                        allowedRearAdjust = combinedRear - deltaRear;
                     }
 
-                    Vector3 adjustFront = rearBlocked ? -pullDir * excess : -pullDir * (excess * 0.5f);
-                    Vector3 adjustRear = rearBlocked ? Vector3.zero : pullDir * (excess * 0.5f);
-
-                    deltaFront += adjustFront; deltaFront.y = 0f; deltaFront = SafeDelta(frontRb, deltaFront);
-                    deltaRear += adjustRear; deltaRear.y = 0f; deltaRear = SafeDelta(rearRb, deltaRear);
+                    Vector3 adjustFront = -(pullDir * excess - allowedRearAdjust);
+                    deltaFront = SafeDelta(frontRb, deltaFront + adjustFront);
+                    deltaRear = SafeDelta(rearRb, deltaRear + allowedRearAdjust);
                 }
 
                 frontRb.MovePosition(frontRb.position + deltaFront);
@@ -436,7 +427,7 @@ namespace TA.AdaptiveAnimation
                 if (desiredRear.sqrMagnitude > 0.01f)
                 {
                     Quaternion lookDir = Quaternion.LookRotation(desiredRear.normalized, Vector3.up);
-                    rearRb.MoveRotation(Quaternion.RotateTowards(rearRb.rotation, lookDir, aimSpeed * Time.fixedDeltaTime));
+                    RotateBody(rearRb, lookDir, Time.fixedDeltaTime);
                 }
             }
         }
@@ -444,43 +435,172 @@ namespace TA.AdaptiveAnimation
         private void MoveSolo(InteractionController actor, Vector2 input)
         {
             var rb = actor.GetComponent<Rigidbody>();
-            Vector3 delta = new Vector3(input.x, 0f, input.y) * movementSpeed * Time.fixedDeltaTime;
-            delta = SafeDelta(rb, delta);
+            rb.velocity = Vector3.zero;
+            Vector3 desired = new Vector3(input.x, 0f, input.y) * movementSpeed;
+            Vector3 delta = SafeDelta(rb, desired * Time.fixedDeltaTime);
             if (cable && actor == FrontPlayer)
             {
-                // Front: limited by total cable length from hydrant.
-                float current = Vector3.Distance(cable.SourcePosition, frontGrip.transform.position);
-                float next    = Vector3.Distance(cable.SourcePosition, frontGrip.transform.position + delta);
-                if (next > cable.CableLength - .1f && next > current) delta = Vector3.zero;
+                // Front: smoothly arcs around total cable length from hydrant.
+                Vector3 constrained = ConstrainToCableRadius(cable.SourcePosition, frontGrip.transform.position, delta, cable.CableLength);
+                if ((constrained - delta).sqrMagnitude > 0.000001f)
+                    delta = SafeDelta(rb, constrained);
             }
             else if (cable && actor == RearPlayer)
             {
-                // Rear: limited by (cable length - front section) from hydrant.
+                // Rear: smoothly arcs around (cable length - front section) from hydrant.
                 float maxRearCable = Mathf.Max(0.5f, cable.CableLength - separation);
-                float current = Vector3.Distance(cable.SourcePosition, rb.position);
-                float next    = Vector3.Distance(cable.SourcePosition, rb.position + delta);
-                if (next > maxRearCable - .1f && next > current) delta = Vector3.zero;
+                Vector3 constrained = ConstrainToCableRadius(cable.SourcePosition, rb.position, delta, maxRearCable);
+                if ((constrained - delta).sqrMagnitude > 0.000001f)
+                    delta = SafeDelta(rb, constrained);
             }
             rb.MovePosition(rb.position + delta);
-            if (actor == FrontPlayer) GroupVelocity = delta / Time.fixedDeltaTime;
-            else rearVelocity = delta / Time.fixedDeltaTime;
+            if (actor == FrontPlayer)
+            {
+                RotateBody(rb, FlatRotation, Time.fixedDeltaTime);
+                GroupVelocity = delta / Time.fixedDeltaTime;
+            }
+            else
+            {
+                if (desired.sqrMagnitude > 0.01f)
+                    RotateBody(rb, Quaternion.LookRotation(desired.normalized, Vector3.up), Time.fixedDeltaTime);
+                rearVelocity = delta / Time.fixedDeltaTime;
+            }
         }
 
         public void MoveTeam(Vector2 input) => MoveSolo(FrontPlayer ? FrontPlayer : RearPlayer, input);
 
+        private void RotateBody(Rigidbody rb, Quaternion target, float dt)
+        {
+            rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, target, EffectiveBodyTurnSpeed * dt));
+        }
+
+        private static Vector3 ConstrainToCableRadius(Vector3 anchorPos, Vector3 currentPos, Vector3 delta, float maxRadius)
+        {
+            delta.y = 0f;
+            if (delta.sqrMagnitude < 0.00000001f) return Vector3.zero;
+            Vector3 curOffset = currentPos - anchorPos;
+            curOffset.y = 0f;
+            Vector3 nextOffset = curOffset + delta;
+            float curDist = curOffset.magnitude;
+            float nextDist = nextOffset.magnitude;
+            float limit = Mathf.Max(maxRadius, curDist);
+            if (nextDist <= limit || nextDist <= curDist) return delta;
+            Vector3 clampedNextOffset = nextOffset * (limit / nextDist);
+            Vector3 result = clampedNextOffset - curOffset;
+            result.y = 0f;
+            return result;
+        }
+
         private Vector3 SafeDelta(Rigidbody body, Vector3 delta)
         {
-            float length = delta.magnitude;
-            if (length < .00001f) return Vector3.zero;
-            foreach (var hit in body.SweepTestAll(delta.normalized, length + .02f, QueryTriggerInteraction.Ignore))
+            delta.y = 0f;
+            if (delta.sqrMagnitude < 0.00000001f) return Vector3.zero;
+
+            Vector3 totalMove = Vector3.zero;
+            Vector3 remaining = delta;
+
+            for (int pass = 0; pass < 2; pass++)
             {
-                if ((cable && hit.transform.IsChildOf(cable.transform)) ||
-                    (FrontPlayer && hit.transform.IsChildOf(FrontPlayer.transform)) ||
-                    (RearPlayer && hit.transform.IsChildOf(RearPlayer.transform))) continue;
-                if (Vector3.Dot(hit.normal, delta.normalized) >= -.01f) continue;
-                length = Mathf.Min(length, Mathf.Max(0f, hit.distance - .02f));
+                float dist = remaining.magnitude;
+                if (dist < 0.00001f) break;
+                Vector3 dir = remaining / dist;
+
+                if (!CastBodyHorizontal(body, totalMove, dir, dist, out float hitDist, out Vector3 hitNormal))
+                {
+                    totalMove += remaining;
+                    break;
+                }
+
+                float safeDist = Mathf.Max(0f, hitDist - 0.02f);
+                totalMove += dir * safeDist;
+                float leftover = dist - safeDist;
+                if (leftover < 0.0001f) break;
+
+                Vector3 flatNormal = new Vector3(hitNormal.x, 0f, hitNormal.z);
+                if (flatNormal.sqrMagnitude < 0.0001f) break;
+                flatNormal.Normalize();
+
+                Vector3 slide = Vector3.ProjectOnPlane(dir * leftover, flatNormal);
+                slide.y = 0f;
+                if (slide.sqrMagnitude < 0.000001f) break;
+                remaining = slide;
             }
-            return delta.normalized * length;
+
+            return totalMove;
+        }
+
+        private bool CastBodyHorizontal(Rigidbody body, Vector3 offset, Vector3 dir, float dist,
+            out float closestDist, out Vector3 closestNormal)
+        {
+            closestDist = float.PositiveInfinity;
+            closestNormal = Vector3.zero;
+            bool blocked = false;
+
+            if (body.TryGetComponent<CapsuleCollider>(out var capsule) && capsule.enabled && !capsule.isTrigger)
+            {
+                Vector3 scale = capsule.transform.lossyScale;
+                int axisIndex = capsule.direction;
+                float radiusScale = Mathf.Max(Mathf.Abs(scale[(axisIndex + 1) % 3]), Mathf.Abs(scale[(axisIndex + 2) % 3]));
+                float radius = Mathf.Max(0.01f, capsule.radius * radiusScale);
+                float halfHeight = capsule.height * Mathf.Abs(scale[axisIndex]) * 0.5f;
+                float halfSegment = Mathf.Max(0f, halfHeight - radius);
+                Vector3 bodyPos = body.position + offset;
+                Quaternion bodyRot = body.rotation;
+                Vector3 worldCenter = bodyPos + bodyRot * Vector3.Scale(capsule.center, scale);
+                Vector3 localAxis = axisIndex == 0 ? Vector3.right : axisIndex == 1 ? Vector3.up : Vector3.forward;
+                Vector3 axis = bodyRot * localAxis * halfSegment;
+                Vector3 p1 = worldCenter - axis;
+                Vector3 p2 = worldCenter + axis;
+                if (axisIndex == 1 && halfSegment > 0.02f)
+                    p1 += Vector3.up * Mathf.Min(0.03f, halfSegment);
+
+                foreach (var hit in Physics.CapsuleCastAll(p1, p2, radius, dir, dist + 0.02f, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    if (ShouldIgnoreSweepHit(body, hit.collider)) continue;
+                    Vector3 normal = hit.normal;
+                    if (hit.distance <= 0.0001f && Physics.ComputePenetration(
+                        capsule, bodyPos, bodyRot,
+                        hit.collider, hit.collider.transform.position, hit.collider.transform.rotation,
+                        out Vector3 sepDir, out _))
+                    {
+                        normal = sepDir;
+                    }
+                    if (normal.y > 0.7f || Vector3.Dot(normal, dir) >= -0.01f) continue;
+                    if (hit.distance < closestDist)
+                    {
+                        closestDist = hit.distance;
+                        closestNormal = normal;
+                        blocked = true;
+                    }
+                }
+                return blocked;
+            }
+
+            if (offset.sqrMagnitude > 0.000001f) return false;
+            foreach (var hit in body.SweepTestAll(dir, dist + 0.02f, QueryTriggerInteraction.Ignore))
+            {
+                if (ShouldIgnoreSweepHit(body, hit.collider)) continue;
+                if (hit.normal.y > 0.7f || Vector3.Dot(hit.normal, dir) >= -0.01f) continue;
+                if (hit.distance < closestDist)
+                {
+                    closestDist = hit.distance;
+                    closestNormal = hit.normal;
+                    blocked = true;
+                }
+            }
+            return blocked;
+        }
+
+        private bool ShouldIgnoreSweepHit(Rigidbody body, Collider other)
+        {
+            if (!other || other.isTrigger) return true;
+            if (other.attachedRigidbody == body || other.transform.IsChildOf(body.transform)) return true;
+            if (cable && other.transform.IsChildOf(cable.transform)) return true;
+            if (frontGrip && other.transform.IsChildOf(frontGrip.transform)) return true;
+            if (rearGrip && other.transform.IsChildOf(rearGrip.transform)) return true;
+            if (FrontPlayer && other.transform.IsChildOf(FrontPlayer.transform)) return true;
+            if (RearPlayer && other.transform.IsChildOf(RearPlayer.transform)) return true;
+            return Physics.GetIgnoreLayerCollision(body.gameObject.layer, other.gameObject.layer);
         }
 
         private void AttachNozzle()
@@ -490,7 +610,7 @@ namespace TA.AdaptiveAnimation
             Vector3 position = leader.GetComponent<Rigidbody>().position + Vector3.up * handHeight + Forward * handForward;
             if (!FrontPlayer) position += Forward * separation;
             frontGrip.Rigidbody.position = position;
-            frontGrip.Rigidbody.rotation = Quaternion.Euler(-pitch, yaw, 0f);
+            frontGrip.Rigidbody.rotation = FlatRotation;
             FollowRearGrip();
         }
 
@@ -634,8 +754,8 @@ namespace TA.AdaptiveAnimation
             bar.width *= pressure / burstPressure;
             GUI.color = pressure > 1f ? Color.red : pressure > .8f ? Color.yellow : Color.cyan;
             GUI.DrawTexture(bar, Texture2D.whiteTexture); GUI.color = saved;
-            GUILayout.Label("P1: F ambil/lepas • WASD jalan • IJKL arah • G tahan tekanan • R/T panjang/pendek");
-            GUILayout.Label("P2: Right Ctrl ambil/lepas • Arrow jalan • - atas / P kiri / [ bawah / ] kanan • Enter tekanan • N/M panjang/pendek");
+            GUILayout.Label("P1: F ambil/lepas • WASD jalan • J/L putar kiri/kanan • G tahan tekanan • R/T panjang/pendek");
+            GUILayout.Label("P2: Right Ctrl ambil/lepas • Arrow jalan • P/] putar kiri/kanan • Enter tekanan • N/M panjang/pendek");
             GUILayout.Label(Time.time < burstNoticeUntil ? "TEKANAN BERLEBIH! Ambil kembali kedua pegangan." :
                 !HasTeam ? "Ambil nozzle depan dan pegangan belakang; air membutuhkan dua pemain." :
                 "Depan memimpin gerak dan arah. Belakang mengatur tekanan dan panjang selang (N/M tap/spam).");

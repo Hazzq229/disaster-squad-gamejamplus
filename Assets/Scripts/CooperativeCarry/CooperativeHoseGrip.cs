@@ -13,7 +13,7 @@ namespace TA.AdaptiveAnimation
         public CooperativeFireHose Hose => hose;
         public CarryRole Role => role;
         public InteractionController Holder => Holders.Count == 1 ? Holders[0] as InteractionController : null;
-        public override float SpeedPenalty => .5f;
+        public override float SpeedPenalty => .15f;
         protected override void Awake() { base.Awake(); maxHolders = 1; }
         public override void PickUp(IObjectHolder holder, int layer)
         {

@@ -315,8 +315,16 @@ public class CooperativeHoseTests
         Call(hose, "ApplyAim", b, Vector2.one, .2f);
         Assert.AreEqual(aim, P(hose, "AimDirection"), "Rear must not steer the nozzle");
         Call(hose, "ApplyAim", a, Vector2.up, .2f);
-        Assert.Greater(((Vector3)P(hose, "AimDirection")).y, .1f);
+        Assert.That(Vector3.Angle(aim, (Vector3)P(hose, "AimDirection")), Is.LessThan(.01f), "Vertical aim input must not pitch the nozzle up");
+        Assert.That(Mathf.Abs(((Vector3)P(hose, "AimDirection")).y), Is.LessThan(.0001f));
         Call(hose, "ApplyAim", a, Vector2.down, .2f);
+        Assert.That(Vector3.Angle(aim, (Vector3)P(hose, "AimDirection")), Is.LessThan(.01f), "Vertical aim input must not pitch the nozzle down");
+        Call(hose, "ApplyAim", a, Vector2.right, .2f);
+        Vector3 turnedRight = (Vector3)P(hose, "AimDirection");
+        Assert.That(Mathf.Abs(turnedRight.y), Is.LessThan(.0001f), "Horizontal turning must remain level");
+        Assert.Greater(Vector3.SignedAngle(aim, turnedRight, Vector3.up), 30f, "Horizontal right aim must turn swiftly");
+        Call(hose, "ApplyAim", a, Vector2.left, .2f);
+        Assert.That(Vector3.Angle(aim, (Vector3)P(hose, "AimDirection")), Is.LessThan(.1f), "Horizontal left aim must return to start");
         Call(hose, "AttachNozzle"); Physics.SyncTransforms();
 
         // Exercise the existing Fire.TryExtinguish path, including an obstruction and a non-fire trigger.

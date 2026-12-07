@@ -375,7 +375,10 @@ public class GameloopMigrationTests
         var hose=C(GameObject.Find("HoseNozzle"),"TA.AdaptiveAnimation.CooperativeFireHose");
         Assert.That((float)F(hose,"handHeight"),Is.EqualTo(.6f).Within(.0001f));
         Assert.That((float)F(hose,"handForward"),Is.EqualTo(.17f).Within(.0001f));
-        Assert.That((float)F(hose,"movementSpeed"),Is.EqualTo(1.6f).Within(.0001f));
+        Assert.That((float)F(hose,"movementSpeed"),Is.EqualTo(2f).Within(.0001f));
+        Assert.That((float)F(hose,"aimSpeed"),Is.EqualTo(220f).Within(.0001f));
+        Assert.That((float)F(hose,"bodyTurnSpeed"),Is.EqualTo(540f).Within(.0001f));
+        Assert.That((float)F(hose,"tetherMultiplier"),Is.EqualTo(1.85f).Within(.0001f));
         PickUpHose();yield return Wait(1.5f);
         Assert.IsTrue((bool)P(hose,"ReadyToSpray"));
         var players=new[]{GameObject.Find("Player1"),GameObject.Find("Player2")};
@@ -389,6 +392,7 @@ public class GameloopMigrationTests
         }
         Keys();yield return Wait(.6f);
         foreach(var player in players)HoseCheck("CheckMovingContacts",player);
+        System.IO.Directory.CreateDirectory("Logs/CodexVerification");
         typeof(GameloopCarryMotionTests).GetMethod("CaptureTable",BindingFlags.Static|BindingFlags.NonPublic)
             .Invoke(null,new object[]{"Logs/CodexVerification/Hose-Demo-aligned.png",players[0].transform.position+Vector3.up*.4f,true});
         Call(C(players[0],"HPlayer.InteractionController"),"ReleaseHeldObject");
@@ -432,7 +436,7 @@ public class GameloopMigrationTests
         var water = C(front, "HGame.Objects.HoseWaterController");
         Assert.IsTrue((bool)P(hose, "ReadyToSpray"));
         // The saved hose initially faces a solid level wall. Turn onto the open road.
-        Keys("L"); yield return Wait(1.6f); Keys(); yield return Wait(.5f);
+        Keys("L"); yield return Wait(.58f); Keys(); yield return Wait(.5f);
         Assert.IsTrue((bool)P(hose, "ReadyToSpray"));
         for (int i = 0; i < 35; i++) Call(hose, "StepPressure", true, .1f);
         Assert.That((float)P(hose, "Pressure"), Is.EqualTo(.7f).Within(.01f));
@@ -497,6 +501,118 @@ public class GameloopMigrationTests
         Assert.AreSame(rearGrip, P(b, "HeldObject"));
         yield return Wait(.8f);
         Assert.IsTrue((bool)P(hose, "ReadyToSpray"));
+    }
+
+    [UnityTest]
+    public IEnumerator DestinationHoseHorizontalOnlyLightTurnAndFreeControl()
+    {
+        EditorSceneManager.OpenScene("Assets/Scenes/Gameloop_Demo_IJUN.unity");
+        yield return new EnterPlayMode();
+        HoseCheck("ResetKeyboard"); yield return Wait(.3f);
+        var p1 = GameObject.Find("Player1"); var p2 = GameObject.Find("Player2");
+        var front = GameObject.Find("HoseNozzle");
+        var hose = C(front, "TA.AdaptiveAnimation.CooperativeFireHose");
+        var fg = C(front, "TA.AdaptiveAnimation.CooperativeHoseGrip");
+        var a = C(p1, "HPlayer.InteractionController");
+        var b = C(p2, "HPlayer.InteractionController");
+        PickUpHose(); yield return Wait(1.0f);
+        Assert.IsTrue((bool)P(hose, "ReadyToSpray"));
+
+        // 1. Vertical aim inputs (keyboard & direct ApplyAim) must never pitch the hose up or down.
+        Vector3 initialAim = (Vector3)P(hose, "AimDirection");
+        Assert.That(Mathf.Abs(initialAim.y), Is.LessThan(.0001f), "Initial hose aim must be horizontal");
+        Keys("I"); yield return Wait(.35f); Keys(); yield return Wait(.05f);
+        Assert.That(Mathf.Abs(((Vector3)P(hose, "AimDirection")).y), Is.LessThan(.0001f), "Up key (I) must not pitch hose");
+        Assert.That(Vector3.Angle(initialAim, (Vector3)P(hose, "AimDirection")), Is.LessThan(.5f));
+        Keys("K"); yield return Wait(.35f); Keys(); yield return Wait(.05f);
+        Assert.That(Mathf.Abs(((Vector3)P(hose, "AimDirection")).y), Is.LessThan(.0001f), "Down key (K) must not pitch hose");
+        Assert.That(Vector3.Angle(initialAim, (Vector3)P(hose, "AimDirection")), Is.LessThan(.5f));
+        Call(hose, "ApplyAim", a, Vector2.up, .5f);
+        Call(hose, "ApplyAim", a, Vector2.down, .5f);
+        Call(hose, "AttachNozzle"); Physics.SyncTransforms();
+        Assert.That(Mathf.Abs(((Vector3)P(hose, "AimDirection")).y), Is.LessThan(.0001f));
+        Assert.That(Mathf.Abs(front.transform.forward.y), Is.LessThan(.01f), "Nozzle transform must stay level");
+
+        // 2. Horizontal turning (L/J) must feel light/responsive, stay level, keep body synced and hands on grip.
+        Vector3 beforeTurn = (Vector3)P(hose, "AimDirection");
+        Keys("L"); yield return Wait(.45f); Keys(); yield return Wait(.1f);
+        Vector3 afterRight = (Vector3)P(hose, "AimDirection");
+        Assert.That(Mathf.Abs(afterRight.y), Is.LessThan(.0001f), "Right turn must stay strictly horizontal");
+        Assert.GreaterOrEqual(Vector3.SignedAngle(beforeTurn, afterRight, Vector3.up), 75f, "Right turn must be light and fast");
+        Assert.Less(Vector3.Angle(p1.transform.forward, afterRight), 5f, "Front player body must stay synced with nozzle");
+        HoseCheck("CheckMovingContacts", p1);
+        HoseCheck("CheckMovingContacts", p2);
+        CooperativeHoseTests.Capture("Temp/HoseLightControl-Verify.png", p1.transform.position + Vector3.up * .4f);
+
+        Keys("J"); yield return Wait(.35f); Keys(); yield return Wait(.1f);
+        Vector3 afterLeft = (Vector3)P(hose, "AimDirection");
+        Assert.That(Mathf.Abs(afterLeft.y), Is.LessThan(.0001f), "Left turn must stay strictly horizontal");
+        Assert.LessOrEqual(Vector3.SignedAngle(afterRight, afterLeft, Vector3.up), -55f, "Left turn must be light and fast");
+        Assert.Less(Vector3.Angle(p1.transform.forward, afterLeft), 5f, "Front player body must stay synced turning left");
+
+        // 3. Generous cooperative tether & smooth wall sliding (diagonal contact must slide, not freeze).
+        var p1Mover = C(p1, "ThirdPersonPlayerController");
+        Vector3 camFwd = (Vector3)Call(p1Mover, "GetCameraRelativeDirection", Vector2.up);
+        Vector3 camRight = (Vector3)Call(p1Mover, "GetCameraRelativeDirection", Vector2.right);
+        for (int i = 0; i < 6; i++) Call(hose, "ApplyReelStep", b, 1);
+        Position(p1, new Vector3(9.0f, .35f, -20.0f), Quaternion.identity);
+        Position(p2, new Vector3(9.0f, .35f, -20.0f) - camFwd * 1.05f, Quaternion.identity);
+        yield return Wait(.15f);
+        var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        wall.name = "HoseWallSlideProbe";
+        try
+        {
+            wall.transform.position = p1.transform.position + camFwd * .55f + Vector3.up * .5f;
+            wall.transform.rotation = Quaternion.LookRotation(camFwd, Vector3.up);
+            wall.transform.localScale = new Vector3(4f, 2f, .2f);
+            Physics.SyncTransforms();
+            Vector3 slideStart = p1.transform.position;
+            Keys("W", "D"); yield return Wait(.45f); Keys(); yield return Wait(.05f);
+            Vector3 slideDelta = p1.transform.position - slideStart;
+            Assert.Greater(Vector3.Dot(slideDelta, camRight), .15f, "Diagonal wall contact must slide smoothly instead of dead-stopping");
+            Assert.Less(Vector3.Dot(slideDelta, camFwd), .30f, "Wall sliding must not penetrate the solid wall");
+        }
+        finally
+        {
+            UnityEngine.Object.Destroy(wall);
+        }
+        yield return Wait(.05f);
+
+        // Front player maneuvering freely beyond old 1.42m tether while Rear stays anchor.
+        Position(p1, new Vector3(9.0f, .35f, -20.5f), Quaternion.identity);
+        Position(p2, new Vector3(9.0f, .35f, -20.5f) + camFwd * 1.05f, Quaternion.identity);
+        yield return Wait(.1f);
+        Keys("S"); yield return Wait(.75f); Keys(); yield return Wait(.05f);
+        float teamDist = Vector3.Distance(
+            new Vector3(p1.transform.position.x, 0f, p1.transform.position.z),
+            new Vector3(p2.transform.position.x, 0f, p2.transform.position.z));
+        Assert.Greater(teamDist, 1.6f, "Expanded tether must allow freer maneuvering around the rear anchor");
+
+        // 4. Solo mode: body rotates smoothly with aim and taut cable slides tangentially instead of freezing.
+        Call(a, "ReleaseHeldObject");
+        yield return Wait(.15f);
+        Call(a, "PickUpObject", fg);
+        yield return Wait(.15f);
+        Vector3 soloAimBefore = (Vector3)P(hose, "AimDirection");
+        Keys("L"); yield return Wait(.35f); Keys(); yield return Wait(.1f);
+        Vector3 soloAimAfter = (Vector3)P(hose, "AimDirection");
+        Assert.GreaterOrEqual(Vector3.SignedAngle(soloAimBefore, soloAimAfter, Vector3.up), 55f, "Solo horizontal turn must be responsive");
+        Assert.Less(Vector3.Angle(p1.transform.forward, soloAimAfter), 5f, "Solo front player body must rotate with nozzle");
+
+        var cable = (Component)F(hose, "cable");
+        Call(cable, "SetCableLength", 3.0f);
+        Vector3 source = (Vector3)P(cable, "SourcePosition");
+        Position(p1, new Vector3(source.x - 2.95f, .35f, source.z), Quaternion.LookRotation(Vector3.left, Vector3.up));
+        Call(hose, "AttachNozzle"); Physics.SyncTransforms();
+        Vector3 arcStart = p1.transform.position;
+        for (int i = 0; i < 12; i++)
+        {
+            Call(hose, "MoveTeam", new Vector2(-.7f, -.7f));
+            yield return Wait(.025f);
+        }
+        float tangentialMove = Mathf.Abs(p1.transform.position.z - arcStart.z);
+        Assert.Greater(tangentialMove, .10f, "Taut cable must allow smooth tangential arc movement instead of freezing");
+        Call(a, "ReleaseHeldObject");
     }
 
     static Transform VisibleBone(GameObject player, string name)
