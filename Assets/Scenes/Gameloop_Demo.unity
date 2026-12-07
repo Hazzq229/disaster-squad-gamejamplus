@@ -100382,11 +100382,13 @@ MonoBehaviour:
   reelSpeed: 1.5
   reelStep: 0.5
   separation: 1.05
+  tetherMultiplier: 1.85
   rearGripConnectorDistance: 3
   handHeight: 0.6
   handForward: 0.17
-  movementSpeed: 1.6
-  aimSpeed: 80
+  movementSpeed: 2
+  aimSpeed: 220
+  bodyTurnSpeed: 540
   showHUD: 1
   supportSegment: {fileID: 1541434721}
 --- !u!114 &1930979152
