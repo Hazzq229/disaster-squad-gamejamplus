@@ -39,6 +39,7 @@ public class MainMenuUIManager : MonoBehaviour
     [Header("Character Selection Button")]
     [SerializeField] private Button characterSelectBackButton;
     [SerializeField] private Button startGameButton;
+    [SerializeField] private Button tutorialButton;
 
     [SerializeField]
     private string[] characterNames =
@@ -50,6 +51,7 @@ public class MainMenuUIManager : MonoBehaviour
     [Header("Scene")]
     [SerializeField] private string gameplaySceneName = "Gameplay";
     [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private string tutorialSceneName = "AdaptiveAnimation_Demo";
 
     [Header("Pause Menu")]
     [SerializeField] private GameObject pausePanel;
@@ -163,7 +165,8 @@ public class MainMenuUIManager : MonoBehaviour
         AddListener(nextCharacterButton, NextCharacter);
         AddListener(previousCharacterButtonP2, PreviousCharacterP2);
         AddListener(nextCharacterButtonP2, NextCharacterP2);
-        AddListener(startGameButton, StartGame);
+        AddListener(startGameButton, StartRealGame);
+        AddListener(tutorialButton, StartTutorial);
         AddListener(characterSelectBackButton, ShowMainMenu);
 
         AddListener(resumeButton, ResumeGame);
@@ -305,7 +308,17 @@ public class MainMenuUIManager : MonoBehaviour
         UpdateCharacterSelectionUI();
     }
 
-    public void StartGame()
+    public void StartRealGame()
+    {
+        StartGame(gameplaySceneName);
+    }
+
+    public void StartTutorial()
+    {
+        StartGame(tutorialSceneName);
+    }
+
+    public void StartGame(string targetSceneName)
     {
         if (characterNames == null || characterNames.Length == 0)
         {
@@ -345,7 +358,7 @@ public class MainMenuUIManager : MonoBehaviour
 
         localCoopJoinManager.PrepareForGameplay();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(gameplaySceneName);
+        SceneManager.LoadScene(targetSceneName);
     }
 
     private void UpdateCharacterSelectionUI()
