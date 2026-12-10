@@ -151,8 +151,13 @@ public class ProceduralShowcaseEvaluationTests
         var actor1 = C(p1, "HPlayer.InteractionController");
         var actor2 = C(p2, "HPlayer.InteractionController");
 
-        // Confirm AdaptiveAnimationManager is NOT attached on Player1 (legacy demo constraint).
-        Assert.IsNull(p1.GetComponent(T("TA.AdaptiveAnimation.AdaptiveAnimationManager")));
+        // Confirm AdaptiveAnimationManager is active on both players in AdaptiveAnimation_Demo.
+        var mgr1 = p1.GetComponent(T("TA.AdaptiveAnimation.AdaptiveAnimationManager")) as Behaviour;
+        var mgr2 = p2.GetComponent(T("TA.AdaptiveAnimation.AdaptiveAnimationManager")) as Behaviour;
+        Assert.NotNull(mgr1, "Player1 must have AdaptiveAnimationManager attached in AdaptiveAnimation_Demo");
+        Assert.NotNull(mgr2, "Player2 must have AdaptiveAnimationManager attached in AdaptiveAnimation_Demo");
+        Assert.IsTrue(mgr1.isActiveAndEnabled, "Player1 AdaptiveAnimationManager must be enabled");
+        Assert.IsTrue(mgr2.isActiveAndEnabled, "Player2 AdaptiveAnimationManager must be enabled");
 
         var report = new System.Text.StringBuilder();
         report.AppendLine("=== ADAPTIVE ANIMATION COMPACT 3-ROOM TUTORIAL EVALUATION (OFF vs ON) ===");

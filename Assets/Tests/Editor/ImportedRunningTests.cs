@@ -53,7 +53,7 @@ public class ImportedRunningTests
             var player = players[i];
             var mover = player.GetComponent(T("ThirdPersonPlayerController"));
             Assert.AreEqual(1f, (float)F(mover, "_moveSpeed"));
-            Assert.AreEqual(1.5f, (float)F(mover, "_unladenWalkSpeedMultiplier"));
+            Assert.AreEqual(1.6f, (float)F(mover, "_unladenWalkSpeedMultiplier"));
             Assert.AreEqual(6f, (float)F(mover, "_dashSpeed"));
             float offset = player.transform.position.y - player.GetComponent<CapsuleCollider>().bounds.min.y;
             var point = new Vector3(100f + i * 5f, 20f + offset + .02f, 100f);
@@ -106,8 +106,8 @@ public class ImportedRunningTests
             float cyclesPerSecond = (animators[i].GetCurrentAnimatorStateInfo(0).normalizedTime - phases[i]) / elapsed;
             float speed = Vector3.ProjectOnPlane(players[i].transform.position - before[i], Vector3.up).magnitude / elapsed;
             TestContext.WriteLine(players[i].name + " speed=" + speed + " cycles/s=" + cyclesPerSecond + " shin swing=" + swing[i]);
-            Assert.That(speed, Is.InRange(1.35f, 1.65f), "Animation replacement must not change physical movement speed");
-            Assert.That(cyclesPerSecond, Is.InRange(2.35f, 2.65f), "The new running cadence must match the 0.60 m procedural gait at 1.5 m/s");
+            Assert.That(speed, Is.EqualTo(1.6f).Within(.15f), "Unladen running reaches its tuned speed");
+            Assert.That(cyclesPerSecond, Is.EqualTo(speed / .60f).Within(.15f), "Running cadence must match distance traveled per 0.60 m stride");
             Assert.That(footCycles[i] / elapsed, Is.EqualTo(cyclesPerSecond).Within(.2f), "Body and procedural feet must share the same steady cadence");
             Assert.Greater(swing[i], 8f, "The visible legs must still take steps");
         }

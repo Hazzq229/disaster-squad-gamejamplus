@@ -106,6 +106,15 @@ namespace TA.AdaptiveAnimation
                 actor.IsPickingUp, provider && provider.isActiveAndEnabled));
         }
 
+        private static GripPointProvider FindActiveProvider(Component target)
+        {
+            if (!target) return null;
+            var providers = target.GetComponents<GripPointProvider>();
+            for (int i = 0; i < providers.Length; i++)
+                if (providers[i] && providers[i].isActiveAndEnabled) return providers[i];
+            return providers.Length > 0 ? providers[0] : null;
+        }
+
         private void BindSource(Component source, bool objectInteraction)
         {
             boundSource = source;
@@ -114,7 +123,7 @@ namespace TA.AdaptiveAnimation
             // Lamp switch stays on the visual; normalized parent owns carry metadata.
             var parent = objectInteraction ? source.GetComponentInParent<AdaptiveSceneProp>() : null;
             metadata = parent ? (Component)parent : source;
-            provider = metadata.GetComponent<GripPointProvider>();
+            provider = FindActiveProvider(metadata);
             load = metadata.GetComponent<CarryAnimationLoad>();
             victim = source.GetComponent<VictimAI>();
             cylinder = metadata.GetComponent<CylinderGripProvider>();

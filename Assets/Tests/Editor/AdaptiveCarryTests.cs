@@ -536,8 +536,9 @@ public class AdaptiveCarryTests
         var interaction = player.GetComponent(T("HPlayer.InteractionController"));
         var lean = player.GetComponent(T("TA.AdaptiveAnimation.HeldObjectBodyLeanController"));
         var grip = player.GetComponentInChildren(T("TA.AdaptiveAnimation.HeldObjectGripController"));
-        Assert.IsNull(player.GetComponent(T("TA.AdaptiveAnimation.AdaptiveAnimationManager")),
-            "The source demo verifies the legacy consumer path without an opted-in context manager");
+        var manager = player.GetComponent(T("TA.AdaptiveAnimation.AdaptiveAnimationManager")) as Behaviour;
+        Assert.IsNotNull(manager, "AdaptiveAnimation_Demo now activates AdaptiveAnimationManager on Player1");
+        Assert.IsTrue(manager.isActiveAndEnabled, "Player1 AdaptiveAnimationManager must be active");
         var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
         floor.name = "CarryContactMatrixFloor";
         floor.transform.position = new Vector3(30f, .4f, 30f);

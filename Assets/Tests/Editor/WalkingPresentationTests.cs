@@ -315,7 +315,7 @@ public class WalkingPresentationTests
             Position(other, new Vector3(35f, .35f, 28f), Quaternion.identity);
             var mover = C(player, "ThirdPersonPlayerController"); var animator = player.GetComponent<Animator>();
             Assert.That((float)P(mover, "BaseMoveSpeed"), Is.EqualTo(1f).Within(.0001f));
-            Assert.That((float)P(mover, "UnladenMoveSpeed"), Is.EqualTo(1.5f).Within(.0001f));
+            Assert.That((float)P(mover, "UnladenMoveSpeed"), Is.EqualTo(1.6f).Within(.0001f));
             yield return Wait(.3f);
             Vector3 otherStart = other.transform.position;
             Keys(slot == 0 ? "D" : "RightArrow"); yield return Wait(.5f);
@@ -324,7 +324,7 @@ public class WalkingPresentationTests
             yield return Wait(.8f);
             float speed = Vector3.ProjectOnPlane(player.GetComponent<Rigidbody>().position - start, Vector3.up).magnitude / (Time.time - started);
             float rate = animator.GetFloat("LocomotionRate");
-            Assert.That(speed, Is.EqualTo(1.5f).Within(.08f), player.name + " steady free-walk speed");
+            Assert.That(speed, Is.EqualTo(1.6f).Within(.08f), player.name + " steady free-walk speed");
             Assert.That(rate, Is.EqualTo(speed).Within(.10f), player.name + " gait rate follows actual free-walk motion");
             Assert.Less(Vector3.Distance(otherStart, other.transform.position), .03f, "Unpaired player remains still");
             Keys(); yield return Wait(.25f);
@@ -437,7 +437,7 @@ public class WalkingPresentationTests
         Position(computer, new Vector3(35f, .75f, 35f), Quaternion.identity);
         Position(player, new Vector3(28f, .35f, 28f), Quaternion.identity);
         Keys("D"); yield return Wait(.5f);
-        Assert.That(((Vector3)P(mover, "LocomotionVelocity")).magnitude, Is.EqualTo(1.5f).Within(.08f));
+        Assert.That(((Vector3)P(mover, "LocomotionVelocity")).magnitude, Is.EqualTo(1.6f).Within(.08f));
         Keys();
         Debug.Log("WALK loaded expected=" + expected + " measured=" + actual + " free=" + P(mover, "UnladenMoveSpeed"));
     }
