@@ -1,5 +1,13 @@
 # Project Lessons & Self-Improvement Log
 
+### [2026-12-10] AdaptiveAnimation_Demo Joystick / Gamepad Input Binding (Direct Editor Play Without MainMenu)
+
+- **User request**: Verify Unity MCP connection and fix joystick/gamepad input in `Assets/Scenes/AdaptiveAnimation_Demo.unity` only, without altering any other mechanics or scenes.
+- **Root cause**: `AdaptiveAnimation_Demo.unity` uses `PlayerManager` (`GameplayPlayerSpawner`) to spawn `Player1` and `Player2`. When launched directly in the Editor without going through `MainMenu`, `LocalCoopSession.GetPlayer(slot).IsJoined` is `false`, so `GameplayPlayerSpawner`'s `#if UNITY_EDITOR` fallback hardcodes `KeyboardWASD`/`KeyboardArrows` paired to `Keyboard.current` and locks `neverAutoSwitchControlSchemes = true`, ignoring connected `Gamepad` devices.
+- **Scoped fix**: Added demo-only `TA.AdaptiveAnimation.DemoGamepadInputBinder` (`[DefaultExecutionOrder(50)]`, pure `UnityEngine.InputSystem`) attached to `PlayerManager` in `Assets/Scenes/AdaptiveAnimation_Demo.unity` only (0 changes to `GameplayPlayerSpawner.cs`, `LocalPlayerInput.cs`, `Controls.inputactions`, or other scenes). It preserves explicit MainMenu gamepad pairings, auto-pairs 1 or 2 connected `Gamepad`s to `Player1`/`Player2` on startup, supports hot-plugging/unplugging (`InputSystem.onDeviceChange`), and allows seamless switching between `Gamepad` and `KeyboardWASD`/`KeyboardArrows`.
+- **Verification**: Added `Assets/Tests/Editor/DemoGamepadInputTests.cs` and ran job `bd4f3e9af6e24aaf84fa575860937173` — **2/2 PASSED** (`HotPlugDualGamepadsAndKeyboardFallbackWorkInDemo` & `PreConnectedGamepadsPairAutomaticallyOnDemoPlay`), confirming 0-pad keyboard isolation, 1-pad & 2-pad hot-plugging, pre-connected startup pairing, independent `Move` action readings with zero cross-talk, and clean keyboard fallback on unplug. Console returned 0 errors; `git status` confirmed only `AdaptiveAnimation_Demo.unity` was modified under `Assets/Scenes/`.
+- **Rule**: When verifying `UnityEngine.InputSystem` actions inside EditMode `[UnityTest]` coroutines that call `EnterPlayMode()`, read action values via a PlayMode `MonoBehaviour.Update()` probe (where `InputState.currentUpdateType` is `Dynamic`) and temporarily set `backgroundBehavior = IgnoreFocus` + `editorInputBehaviorInPlayMode = AllDeviceInputAlwaysGoesToGameView` (restored in TearDown) so unfocused Editor test runs don't read stale `Editor` state buffers.
+
 ### [2026-12-08] AdaptiveAnimation_Demo Door Interaction Point Height Calibration
 
 - **User report**: Doors in `AdaptiveAnimation_Demo.unity` could not be opened by players in Play Mode.

@@ -2977,6 +2977,7 @@ GameObject:
   m_Component:
   - component: {fileID: 311544450}
   - component: {fileID: 311544449}
+  - component: {fileID: 311544451}
   m_Layer: 0
   m_Name: PlayerManager
   m_TagString: Untagged
@@ -3025,6 +3026,21 @@ Transform:
   - {fileID: 1706196766}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &311544451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311544448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6e867f83ec78f46a4bd649c78ce9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stickClaimThreshold: 0.35
+  releaseCooldownSeconds: 1
+  logPairingChanges: 1
 --- !u!1 &329282559
 GameObject:
   m_ObjectHideFlags: 0
