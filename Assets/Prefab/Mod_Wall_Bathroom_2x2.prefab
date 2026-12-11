@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 45985132346220641}
-  m_Layer: 16
+  m_Layer: 0
   m_Name: Mod_Wall_Bathroom_2x2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,11 +103,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Tile_03_Var_01 (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: f5e9c3138858fc843bf250bdca157440,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -186,11 +181,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Tile_03_Var_01 (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: f5e9c3138858fc843bf250bdca157440,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -271,11 +261,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Tile_03_Var_01 (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: f5e9c3138858fc843bf250bdca157440,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -354,11 +339,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Tile_03_Var_01
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: f5e9c3138858fc843bf250bdca157440,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

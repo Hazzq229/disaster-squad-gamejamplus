@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6014579350612218069}
-  m_Layer: 16
+  m_Layer: 0
   m_Name: Mod_Wall_05_2x2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105,11 +105,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (6)
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -188,11 +183,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Tile_15 (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 67ea99ac7bc8a2742ad1ab6f4f8b7ff7,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -273,11 +263,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Tile_15
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 67ea99ac7bc8a2742ad1ab6f4f8b7ff7,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -356,11 +341,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (8)
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -441,11 +421,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (7)
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -524,11 +499,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (5)
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
-        type: 3}
-      propertyPath: m_Layer
-      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

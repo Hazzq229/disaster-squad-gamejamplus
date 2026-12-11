@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4712370465322166183}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: shin.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 7757315142060189272}
   - component: {fileID: 3612187158116994716}
   - component: {fileID: 5950007780682343393}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: CharacterAppearance
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -203,7 +203,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1986154172802891737}
   - component: {fileID: 8670983078071687966}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: LeftArmIK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -259,7 +259,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1592225965654344216}
   - component: {fileID: 5846472148869927627}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cube.088
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -378,7 +378,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8655185779655590431}
   - component: {fileID: 3307024722124106932}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Body_Rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -424,7 +424,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 323593742546260577}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: spine.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -457,7 +457,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4556274948218480119}
   - component: {fileID: 7884526141716383494}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: NurbsPath.010
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -577,7 +577,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6064005580601549900}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: hand.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -608,7 +608,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3546387546157929583}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Knee.IK.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -640,7 +640,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2811772337166032420}
   - component: {fileID: 1490487278548715673}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: sign_p1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -723,7 +723,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2878860319253087553}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Heel.IK.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -754,7 +754,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8937643215596484589}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: forearm.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -786,7 +786,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7473875985084924601}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: spine.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -820,7 +820,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 313858542216318950}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: spine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -856,7 +856,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2230565308120394298}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: RightElbowHint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -887,7 +887,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3474554213694517478}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Knee.IK.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -920,7 +920,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6979317481592937574}
   - component: {fileID: 4626399491694068577}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: eyebrow.010
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1039,7 +1039,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7426837392194103249}
   - component: {fileID: 1324260551563099495}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: retopo.010
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1159,7 +1159,7 @@ GameObject:
   - component: {fileID: 8919677654312771855}
   - component: {fileID: 1452667933767685876}
   - component: {fileID: 4275294800133668484}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cube.083
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1241,7 +1241,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1034475796264150522}
   - component: {fileID: 1401193516333622083}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: ears.009
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1359,7 +1359,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9107156955313322769}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: upper_arm.L.IK_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1390,7 +1390,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5952653879375527305}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: pelvis.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1422,7 +1422,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7014393159172276477}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: forearm.L.IK_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1453,7 +1453,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8710906496646798297}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: upper_arm.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1485,7 +1485,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8938372874400757458}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: toe.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1518,7 +1518,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6959704794501362950}
   - component: {fileID: 1096594430487750728}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cube.085
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1651,7 +1651,7 @@ GameObject:
   - component: {fileID: 7937544792824903767}
   - component: {fileID: 7337170086104439440}
   - component: {fileID: 2165934913866387659}
-  m_Layer: 14
+  m_Layer: 9
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1677,8 +1677,6 @@ Transform:
   - {fileID: 7757315142060189272}
   - {fileID: 2811772337166032420}
   - {fileID: 1007239741486029001}
-  - {fileID: 2504076439247234034}
-  - {fileID: 430364998287404060}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &4044856874927187211
@@ -1971,7 +1969,6 @@ MonoBehaviour:
   maximumHeadLookUp: 8
   anticipationAngle: 10
   anticipationDuration: 0.25
-  heavyLegBraceStrength: 0
   currentStylizedAngle: 0
   currentHeadLookUp: 0
   conflictLeanDegrees: 8
@@ -2086,8 +2083,8 @@ MonoBehaviour:
     - rendererPath: Topi_Pemadam
       mesh: {fileID: 4307623949301106801}
       localBounds:
-        m_Center: {x: 0.0046700835, y: 0.39654744, z: -0.06306684}
-        m_Extent: {x: 0.7176683, y: 0.60973996, z: 0.7734574}
+        m_Center: {x: 0.00467008352, y: 0.396547437, z: -0.06306684}
+        m_Extent: {x: 0.7176683, y: 0.609739959, z: 0.7734574}
 --- !u!114 &7337170086104439440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2137,7 +2134,6 @@ MonoBehaviour:
   pickupClip: {fileID: 7400000, guid: 5356111bd3a9c564ba898d5398875510, type: 2}
   holdClip: {fileID: 7400000, guid: 072ee54a621a92a49918464f7929a0d9, type: 2}
   placeClip: {fileID: 7400000, guid: b99775039f69f754094e509daf3623c3, type: 2}
-  pickupSpeedMultiplier: 1
   shoulderOffset: {x: 0.19, y: 0.05, z: 0.325}
   shoulderEuler: {x: 55, y: 0, z: 0}
   leftSupport: {x: -0.06, y: -0.32, z: -0.12}
@@ -2152,7 +2148,7 @@ GameObject:
   m_Component:
   - component: {fileID: 595978603469053539}
   - component: {fileID: 4480777907003345023}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cube.087
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2270,7 +2266,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5621862734750880344}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Heel.IK.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2302,7 +2298,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4820717192708133355}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: upper_arm.L.IK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2335,7 +2331,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3442703946089887871}
   - component: {fileID: 3018268624569633904}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: ChestLean
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2390,7 +2386,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6401338942634972521}
   - component: {fileID: 3251773967903467017}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cube.082
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2508,7 +2504,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3002849347933111943}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: metarig.009
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2540,7 +2536,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8618053635715616316}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: CarryAnchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2571,7 +2567,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8353718408289808470}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: foot.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2604,7 +2600,7 @@ GameObject:
   m_Component:
   - component: {fileID: 801888279214551413}
   - component: {fileID: 8056412152241766195}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: RightArmIK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2659,7 +2655,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7638224556089124769}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Upper_arm.R.IK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2691,7 +2687,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8941555200947390117}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: shoulder.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2714,124 +2710,6 @@ Transform:
   - {fileID: 8710906496646798297}
   m_Father: {fileID: 7473875985084924601}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &4141368963851182278
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 430364998287404060}
-  - component: {fileID: 9182590024801679490}
-  - component: {fileID: 2330234473618289074}
-  m_Layer: 14
-  m_Name: Spot Light (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &430364998287404060
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4141368963851182278}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.773547, y: -0, z: -0, w: 0.633739}
-  m_LocalPosition: {x: 0, y: 2.24, z: 4.51}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4009482117518662133}
-  m_LocalEulerAnglesHint: {x: 101.346985, y: 0, z: 0}
---- !u!108 &9182590024801679490
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4141368963851182278}
-  m_Enabled: 1
-  serializedVersion: 10
-  m_Type: 2
-  m_Shape: 0
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 20
-  m_Range: 84
-  m_SpotAngle: 109.677086
-  m_InnerSpotAngle: 85.77924
-  m_CookieSize: 10
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 16384
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
---- !u!114 &2330234473618289074
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4141368963851182278}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Version: 3
-  m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
-  m_LightLayerMask: 1
-  m_RenderingLayers: 1
-  m_CustomShadowLayers: 0
-  m_ShadowLayerMask: 1
-  m_ShadowRenderingLayers: 1
-  m_LightCookieSize: {x: 1, y: 1}
-  m_LightCookieOffset: {x: 0, y: 0}
-  m_SoftShadowQuality: 0
 --- !u!1 &4300603227894185390
 GameObject:
   m_ObjectHideFlags: 0
@@ -2841,7 +2719,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6857360568813269510}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Heel.IK.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2875,7 +2753,7 @@ GameObject:
   - component: {fileID: 8026422708300670791}
   - component: {fileID: 7206228139648622664}
   - component: {fileID: 8850082785414640939}
-  m_Layer: 17
+  m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2919,7 +2797,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 1
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -2963,7 +2841,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 381712737208882724}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: spine.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2995,7 +2873,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 252129967415478101}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: hand.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3027,7 +2905,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8758811665290063246}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: hand.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3059,7 +2937,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8804460421691990188}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: spine.006_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3090,7 +2968,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6172691366321225499}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: forearm.L.IK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3122,7 +3000,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9141986423054742045}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: forearm.R.IK_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3153,7 +3031,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2648203741690098364}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: upper_arm.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3186,7 +3064,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7180115255403735324}
   - component: {fileID: 1878136960838370309}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cube.081
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3304,7 +3182,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6503398144018439659}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: knee.IK.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3337,7 +3215,7 @@ GameObject:
   m_Component:
   - component: {fileID: 434879434908002593}
   - component: {fileID: 1154721527451960589}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: hat.011
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3455,7 +3333,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3378698086650763106}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: pelvis.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3486,7 +3364,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3457925678993969937}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: shin.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3519,7 +3397,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2745351251650175336}
   - component: {fileID: 7717231424180411584}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cylinder.018
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3637,7 +3515,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3738280610839916809}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: LeftElbowHint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3668,7 +3546,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1669463600974034160}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: pelvis.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3701,7 +3579,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4615841850217246761}
   - component: {fileID: 1174586872677830286}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cylinder.019
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3819,7 +3697,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1410967008802312818}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: pelvis.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3851,7 +3729,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3289075772332388265}
   - component: {fileID: 1500341150043567431}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cube.086
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3969,7 +3847,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4654233157351791483}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Heel.IK.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4001,7 +3879,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 982142823375843505}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: toe.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4032,7 +3910,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4406313815330923161}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: thigh.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4064,7 +3942,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7891132752241670408}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: forearm.R.IK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4096,7 +3974,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2806653100683523055}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: forearm.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4128,7 +4006,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 796448281095820431}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: hand.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4159,7 +4037,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9091731390718647048}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: RigidHead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4190,7 +4068,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7996366931039400956}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: foot.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4225,7 +4103,7 @@ GameObject:
   - component: {fileID: 6584554326839435724}
   - component: {fileID: 8670887560062724783}
   - component: {fileID: 8907114889616964530}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Carry_Rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4341,7 +4219,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7701483371667332748}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: spine.006
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4373,7 +4251,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1953432286633775545}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: IDLE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4422,7 +4300,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5481335760868351612}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: spine.005
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4454,7 +4332,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3995515815285911094}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: toe.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4487,7 +4365,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8188453927699105112}
   - component: {fileID: 914249410735142171}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Cube.084
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4605,7 +4483,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6790436278019937797}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: thigh.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4639,7 +4517,7 @@ GameObject:
   - component: {fileID: 1481625079955471707}
   - component: {fileID: 3884690410920429599}
   - component: {fileID: 3419089858044561484}
-  m_Layer: 17
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4655,8 +4533,8 @@ RectTransform:
   m_GameObject: {fileID: 8415138605014772043}
   m_LocalRotation: {x: 0.00000061094755, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1007239741486029001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4703,124 +4581,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &8609559943436813639
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2504076439247234034}
-  - component: {fileID: 3926795657188605357}
-  - component: {fileID: 8937208918301452905}
-  m_Layer: 14
-  m_Name: Spot Light
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2504076439247234034
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8609559943436813639}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.773547, y: -0, z: -0, w: 0.633739}
-  m_LocalPosition: {x: 0, y: 5.01, z: -0.18}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4009482117518662133}
-  m_LocalEulerAnglesHint: {x: 101.346985, y: 0, z: 0}
---- !u!108 &3926795657188605357
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8609559943436813639}
-  m_Enabled: 1
-  serializedVersion: 10
-  m_Type: 2
-  m_Shape: 0
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 40
-  m_Range: 84
-  m_SpotAngle: 109.677086
-  m_InnerSpotAngle: 85.77924
-  m_CookieSize: 10
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 16384
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
---- !u!114 &8937208918301452905
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8609559943436813639}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Version: 3
-  m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
-  m_LightLayerMask: 1
-  m_RenderingLayers: 1
-  m_CustomShadowLayers: 0
-  m_ShadowLayerMask: 1
-  m_ShadowRenderingLayers: 1
-  m_LightCookieSize: {x: 1, y: 1}
-  m_LightCookieOffset: {x: 0, y: 0}
-  m_SoftShadowQuality: 0
 --- !u!1 &8635526590944165135
 GameObject:
   m_ObjectHideFlags: 0
@@ -4830,7 +4590,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1345363125682181588}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: shoulder.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4863,7 +4623,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3717293286298904988}
   - component: {fileID: 7489860646541571999}
-  m_Layer: 14
+  m_Layer: 11
   m_Name: Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4915,7 +4675,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1587558695396829975}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: knee.IK.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4946,7 +4706,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1115606500543608530}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Upper_arm.R.IK_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4977,7 +4737,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4339146564950073985}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: spine.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5009,7 +4769,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8046234510967910178}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: RightHandTarget
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5040,7 +4800,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3691479962737334441}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: Bone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5080,7 +4840,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6873339667014440442}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: LeftHandTarget
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5111,7 +4871,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 243286468541316677}
-  m_Layer: 14
+  m_Layer: 0
   m_Name: toe.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5154,12 +4914,12 @@ PrefabInstance:
     - target: {fileID: -9122493202373488409, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_AABB.m_Center.x
-      value: 0.0046700835
+      value: 0.00467008352
       objectReference: {fileID: 0}
     - target: {fileID: -9122493202373488409, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_AABB.m_Center.y
-      value: 0.39654744
+      value: 0.396547437
       objectReference: {fileID: 0}
     - target: {fileID: -9122493202373488409, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
@@ -5174,7 +4934,7 @@ PrefabInstance:
     - target: {fileID: -9122493202373488409, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_AABB.m_Extent.y
-      value: 0.60973996
+      value: 0.609739959
       objectReference: {fileID: 0}
     - target: {fileID: -9122493202373488409, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
@@ -5191,11 +4951,6 @@ PrefabInstance:
       propertyPath: m_Bones.Array.data[0]
       value: 
       objectReference: {fileID: 9091731390718647048}
-    - target: {fileID: -8807622130815216730, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -5245,41 +5000,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8361812131980673248, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -8234595932363654693, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -7921389982832962440, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -7387984973429286362, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -7362152934720943222, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -7331921390459592540, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -7239949695135839331, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: -7092688935168372976, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
@@ -5332,41 +5052,6 @@ PrefabInstance:
       propertyPath: m_Bones.Array.data[0]
       value: 
       objectReference: {fileID: 9091731390718647048}
-    - target: {fileID: -6350489284633771482, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -5835294237401245239, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -5831073569928052060, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -5671956419486904517, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -5562596716199671154, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -5499406232807985714, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -5466651955447016025, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: -5376729235040315114, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_Mesh
@@ -5418,31 +5103,6 @@ PrefabInstance:
       propertyPath: m_Bones.Array.data[0]
       value: 
       objectReference: {fileID: 9091731390718647048}
-    - target: {fileID: -4782185630306515709, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -4449289071060682715, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -4250815553988388779, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -3864744414940245887, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -3211514862005826473, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: -3029661816305332281, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_Mesh
@@ -5494,36 +5154,6 @@ PrefabInstance:
       propertyPath: m_Bones.Array.data[0]
       value: 
       objectReference: {fileID: 9091731390718647048}
-    - target: {fileID: -3022783308674378872, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -2934939005314523735, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -2695820863497951484, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -2527448288968272774, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -2499806710286302454, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -2394347659333038401, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: -2256231334166452266, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_Mesh
@@ -5575,31 +5205,6 @@ PrefabInstance:
       propertyPath: m_Bones.Array.data[0]
       value: 
       objectReference: {fileID: 9091731390718647048}
-    - target: {fileID: -2148239422967954758, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -1921277338014811855, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -1467445110709503893, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -1206900401239732038, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -813804064944163905, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: -621678959037168624, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_Mesh
@@ -5651,80 +5256,10 @@ PrefabInstance:
       propertyPath: m_Bones.Array.data[0]
       value: 
       objectReference: {fileID: 9091731390718647048}
-    - target: {fileID: -542674108588139672, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: -39297300050960960, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 114128050105959905, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 521644749276949925, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_Name
       value: Rubah_P1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 1031981811474372199, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 1135166578737616740, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 1158457013713736786, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 2001059830344936626, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 2112329855082038578, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 2132939507128318806, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 2267327491298001127, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 2500652533140388933, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 2621995695073333867, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 2656800002472625269, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
@@ -5777,86 +5312,6 @@ PrefabInstance:
       propertyPath: m_Bones.Array.data[0]
       value: 
       objectReference: {fileID: 9091731390718647048}
-    - target: {fileID: 2688884537669922169, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 3112962415696543919, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 3115276797812807932, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 3445545888370774745, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 3646966141413135222, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 3728403530898947114, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863580545413705080, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 3962893501256515288, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 4257379081116601669, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 4624806615906991744, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 4655350137983650588, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 5173164010947777953, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 5181551306878818371, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 5457966257292432061, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 5611694678577172608, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 5740470918468239951, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: 6048403832659347761, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_Mesh
@@ -5908,76 +5363,6 @@ PrefabInstance:
       propertyPath: m_Bones.Array.data[0]
       value: 
       objectReference: {fileID: 9091731390718647048}
-    - target: {fileID: 6134088769809149142, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 6214053816655716503, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 6380659698213654514, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 6418764639846873334, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 6469289701085762459, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 7189072423369925797, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 7309151394430322455, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 7602363862507033211, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 7676469902732638562, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 8010050554642266559, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 8027013377723577605, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 8044170627176520327, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 8141953763917502960, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 8524107399386821361, guid: 93672051a82105941bf722da5d8fec4a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: 9015194334696248304, guid: 93672051a82105941bf722da5d8fec4a,
         type: 3}
       propertyPath: m_Mesh

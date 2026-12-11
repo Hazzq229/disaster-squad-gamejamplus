@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5635488773752824169}
   - component: {fileID: 6592581562188374998}
   - component: {fileID: 1436391197362838354}
-  m_Layer: 16
+  m_Layer: 0
   m_Name: Mod_Wall_08_1x1_Var_01 (59)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 8115973699388611509}
   - component: {fileID: 6913066044334806526}
   - component: {fileID: 4927044495961222871}
-  m_Layer: 16
+  m_Layer: 0
   m_Name: Mod_Wall_08_1x1 (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -175,7 +175,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6681886498954684796}
-  m_Layer: 16
+  m_Layer: 0
   m_Name: Mod_Wall_Warehouse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -211,7 +211,7 @@ GameObject:
   - component: {fileID: 1663917040001169344}
   - component: {fileID: 8419335306732947226}
   - component: {fileID: 3917618503315382137}
-  m_Layer: 16
+  m_Layer: 0
   m_Name: Mod_Wall_08_1x1_Var_01 (60)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
