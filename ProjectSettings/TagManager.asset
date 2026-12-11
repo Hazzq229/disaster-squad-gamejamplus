@@ -10,7 +10,7 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Wall
+  - 
   - Water
   - UI
   - Interactable
@@ -21,10 +21,10 @@ TagManager:
   - PlayerBody
   - HeldObject
   - PickupSensor
-  - 
-  - 
-  - 
-  - 
+  - Character
+  - Character 2
+  - Wall
+  - WorldSpace UI
   - 
   - 
   - 

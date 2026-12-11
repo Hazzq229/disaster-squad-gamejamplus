@@ -2845,7 +2845,8 @@ MonoBehaviour:
   stateText: {fileID: 105111826}
   damageText: {fileID: 0}
   damageSlider: {fileID: 1522855981}
-  victimText: {fileID: 970912256}
+  victimRescuedText: {fileID: 0}
+  totalVictimText: {fileID: 0}
 --- !u!1001 &56411587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88030,11 +88031,13 @@ MonoBehaviour:
   reelSpeed: 1.5
   reelStep: 0.5
   separation: 1.05
+  tetherMultiplier: 1.85
   rearGripConnectorDistance: 3
   handHeight: 0.34
   handForward: 0.18
   movementSpeed: 0.75
   aimSpeed: 80
+  bodyTurnSpeed: 540
   showHUD: 1
   supportSegment: {fileID: 1541434721}
 --- !u!114 &1930979152

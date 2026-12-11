@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6032592949001865772}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Mod_WallWindow_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -111,6 +111,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Tile_15
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 67ea99ac7bc8a2742ad1ab6f4f8b7ff7,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -189,6 +194,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -274,6 +284,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Tile_15 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 67ea99ac7bc8a2742ad1ab6f4f8b7ff7,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -353,6 +368,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -422,10 +442,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3218960904888947138, guid: 10b5abbdfd3c2bf4894add866d513e28,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 10b5abbdfd3c2bf4894add866d513e28,
         type: 3}
       propertyPath: m_Name
       value: Mod_Window_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 10b5abbdfd3c2bf4894add866d513e28,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 2458223990565747665, guid: 10b5abbdfd3c2bf4894add866d513e28,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -506,6 +541,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -584,6 +624,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -664,6 +709,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Tile_15 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 67ea99ac7bc8a2742ad1ab6f4f8b7ff7,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -742,6 +792,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -822,6 +877,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mod_Wall_05_1x1 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 056b16b4eac3cd2409072f191df0b1c9,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -891,10 +951,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3218960904888947138, guid: 10b5abbdfd3c2bf4894add866d513e28,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 10b5abbdfd3c2bf4894add866d513e28,
         type: 3}
       propertyPath: m_Name
       value: Mod_Window_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 10b5abbdfd3c2bf4894add866d513e28,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 2458223990565747665, guid: 10b5abbdfd3c2bf4894add866d513e28,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -979,6 +1054,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Mod_Tile_15 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 67ea99ac7bc8a2742ad1ab6f4f8b7ff7,
+        type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
