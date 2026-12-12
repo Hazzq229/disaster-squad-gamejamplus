@@ -47,11 +47,17 @@ public class OtherPropCarryTests
             Position(item, new Vector3(30, shape.size.y * .5f + .01f, 28.6f), Quaternion.identity);
             yield return Wait(.3f);
             float start = Time.time, entered = -1, grabbed = -1, completed = -1;
+            var carrier = player.GetComponent<Rigidbody>();
+            var capsule = player.GetComponent<CapsuleCollider>();
+            bool ignoredBefore = Physics.GetIgnoreCollision(shape, capsule);
+            Vector3 pickupStart = carrier.position;
+            float pickupTravel = 0f;
             Keys(name == "Player1" ? "F" : "RightCtrl");
             while (Time.time - start < 3f)
             {
                 yield return null;
                 float elapsed = Time.time - start;
+                pickupTravel = Mathf.Max(pickupTravel, Vector3.ProjectOnPlane(carrier.position - pickupStart, Vector3.up).magnitude);
                 if (elapsed > .08f) Keys();
                 if (entered < 0 && (bool)P(actor, "IsPickingUp")) entered = elapsed;
                 if (grabbed < 0 && P(actor, "HeldObject") != null) grabbed = elapsed;
@@ -60,9 +66,13 @@ public class OtherPropCarryTests
             Debug.Log("PICKUP_TIMING " + name + " input=" + entered.ToString("F3") + " grab=" + grabbed.ToString("F3") + " ready=" + completed.ToString("F3"));
             Assert.AreSame(liftable, P(actor, "HeldObject"));
             Assert.Greater(completed, 0f);
+            Assert.IsTrue(Physics.GetIgnoreCollision(shape, capsule), "Held bin must be isolated from its carrier");
             Assert.Less(grabbed, .5f, "Generic pickup should reach the grab event promptly");
             Assert.Less(completed, .85f, "Pickup must resume locomotion without the old long tail");
             yield return Wait(.25f);
+            pickupTravel = Mathf.Max(pickupTravel, Vector3.ProjectOnPlane(carrier.position - pickupStart, Vector3.up).magnitude);
+            Debug.Log("Stationary bin pickup " + name + " horizontal displacement=" + pickupTravel);
+            Assert.Less(pickupTravel, .015f, "Picking up the bin without movement input must not push its carrier");
             CheckContacts(player, item);
             foreach (string direction in name == "Player1" ? new[] { "W", "D", "A" } : new[] { "UpArrow", "RightArrow", "LeftArrow" })
             {
@@ -78,6 +88,7 @@ public class OtherPropCarryTests
             Assert.IsNull(P(actor, "HeldObject"));
             Assert.IsFalse((bool)P(actor, "IsPickingUp"));
             Assert.IsFalse((bool)P(actor, "IsPlacingDown"));
+            Assert.AreEqual(ignoredBefore, Physics.GetIgnoreCollision(shape, capsule), "Restore the original collision pair after placement");
             // Capture a separate pickup so rendering does not bias timing measurements.
             Position(player, new Vector3(30, .35f, 28), Quaternion.identity);
             body.isKinematic = true;

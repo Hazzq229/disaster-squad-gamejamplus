@@ -1,5 +1,11 @@
 # Project Lessons & Self-Improvement Log
 
+### [2026-12-12] Stationary pickup must not displace the carrier
+
+- A stationary Rubah moved 2.584 m horizontally during the normal Demo bin pickup. Stable attachment fits a kinematic load to the hands while its solid collider was still resolving contacts with the dynamic carrier. Moving the carrier also moved the parented load. The adaptive context and IK targets were valid even while the whole character drifted.
+- StableCarryAttachment now ignores only active solid collider pairs belonging to the load and its holder during carry. It records newly ignored pairs and restores them on release. Keep trigger detection, world collisions, and existing collision exclusions intact.
+- Job `40ca896ca81d4fe9816b01ce95f9b584` passed all five targeted tests. Both Rubah and Kucing measured 0 m sampled horizontal displacement on stationary bin pickup, retained hand contacts during movement, and restored the collision pair on placement. Computer context, wall stopping, ground pushing and Tupai shoulder carry also passed. Check the physical root as well as hand contacts when testing procedural attachment.
+
 ### [2026-12-10] AdaptiveAnimation_Demo Joystick / Gamepad Input Binding (Direct Editor Play Without MainMenu)
 
 - **User request**: Verify Unity MCP connection and fix joystick/gamepad input in `Assets/Scenes/AdaptiveAnimation_Demo.unity` only, without altering any other mechanics or scenes.

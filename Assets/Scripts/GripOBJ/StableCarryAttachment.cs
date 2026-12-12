@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using HPlayer;
 using TA.AdaptiveAnimation;
@@ -97,6 +98,7 @@ namespace HInteractions
         private bool activeCarry;
         private CarryMotionGuard motionGuard;
         private Rigidbody ownerBody;
+        private readonly List<(Collider load, Collider carrier)> ignoredCarrierContacts = new();
         private SurvivorGripProvider survivorGrip;
         private ThirdPersonPlayerController carrierMovement;
         private Vector3 pickupLocalPosition;
@@ -178,6 +180,23 @@ namespace HInteractions
             transform.SetParent(anchor, true);
             activeCarry = true;
             ownerBody = holder.GetComponent<Rigidbody>();
+            // The fitted load follows the holder. Resolving overlap against its
+            // own carrier would move the carrier, and hence the load, every step.
+            if (ownerBody)
+            {
+                var carrierShapes = ownerBody.GetComponentsInChildren<Collider>();
+                foreach (var load in body.GetComponentsInChildren<Collider>())
+                {
+                    if (!load.enabled || load.isTrigger || load.attachedRigidbody != body) continue;
+                    foreach (var carrier in carrierShapes)
+                    {
+                        if (!carrier.enabled || carrier.isTrigger || carrier.attachedRigidbody != ownerBody ||
+                            Physics.GetIgnoreCollision(load, carrier)) continue;
+                        Physics.IgnoreCollision(load, carrier, true);
+                        ignoredCarrierContacts.Add((load, carrier));
+                    }
+                }
+            }
             motionGuard = new CarryMotionGuard(body, ownerBody);
             survivorGrip = GetComponent<SurvivorGripProvider>();
             if (survivorGrip && survivorGrip.isActiveAndEnabled)
@@ -352,6 +371,9 @@ namespace HInteractions
                 }
             }
             captured = false;
+            foreach (var pair in ignoredCarrierContacts)
+                if (pair.load && pair.carrier) Physics.IgnoreCollision(pair.load, pair.carrier, false);
+            ignoredCarrierContacts.Clear();
             Physics.SyncTransforms();
         }
 
